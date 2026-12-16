@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Türk Dünyası GeoGuessr</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#081321;--panel:#101f32;--line:#263b55;--gold:#f5bd4f;--text:#eef5ff;--muted:#9eb0c7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#17304b 0,#081321 48%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:17px 22px;border-bottom:1px solid var(--line);background:#081321dd;position:sticky;top:0;z-index:10}
+.brand{font-weight:900;letter-spacing:.5px}.brand span{color:var(--gold)}.stats{display:flex;gap:10px}.pill{background:#172a40;border:1px solid var(--line);padding:8px 12px;border-radius:12px;font-size:13px}
+main{max-width:1400px;margin:auto;padding:20px}.intro{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:16px}.intro h1{font-size:clamp(23px,4vw,36px);margin:0 0 5px}.intro p{margin:0;color:var(--muted)}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:800;cursor:pointer;background:var(--gold);color:#172033}.btn.secondary{background:#20364f;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:15px}.card{background:#101f32;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 12px 35px #0003}.cardhead{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.cardhead b{font-size:14px}.hint{color:var(--muted);font-size:12px}
+#pano{height:570px;background:linear-gradient(135deg,#1a3048,#0c1928);display:grid;place-items:center;text-align:center;padding:25px;color:var(--muted)}
+#map{height:480px;background:#dbe5ee}.mapfoot{padding:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+#status{font-size:13px;color:var(--muted);line-height:1.5}.result{padding:14px 16px;border-top:1px solid var(--line);min-height:60px;line-height:1.5}
+.setup{margin:15px 0;background:#13263b;border:1px solid var(--line);padding:14px;border-radius:14px}.setup label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.setuprow{display:flex;gap:8px}.setup input{min-width:0;flex:1;background:#081321;color:white;border:1px solid #38516e;border-radius:9px;padding:11px}.small{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+footer{text-align:center;color:#758aa4;font-size:12px;padding:24px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}#pano{height:420px}#map{height:360px}.intro{align-items:flex-start;flex-direction:column}header{padding:12px}.stats{gap:5px}.pill{padding:7px;font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🌍 TÜRK DÜNYASI <span>GEOGUESSR</span></div><div class="stats"><div class="pill">Tur: <b id="round">0/5</b></div><div class="pill">Puan: <b id="score">0</b></div></div></header>
+<main>
+<section class="intro"><div><h1>Türk Dünyasını keşfet!</h1><p>360° görüntüye bak, haritada tahminini işaretle ve puanını topla.</p></div><div class="controls"><button class="btn secondary" id="newGame">Yeni oyun</button><button class="btn" id="next" disabled>Sonraki konum →</button></div></section>
+<section class="setup"><label for="apiKey">Google Maps API anahtarın</label><div class="setuprow"><input id="apiKey" type="password" placeholder="API anahtarını buraya gir"><button class="btn" id="saveKey">Bağlan</button></div><p class="small">Anahtar bu tarayıcıda saklanır, GitHub'a gönderilmez. Google Cloud'da Maps JavaScript API ve Street View kapsamı etkin olmalıdır. API anahtarını bir ebeveyninle birlikte oluşturup web sitesi kısıtlaması ve kullanım limiti ayarlayın.</p></section>
+<div class="layout">
+<section class="card"><div class="cardhead"><b>📷 360° Sokak Görünümü</b><span class="hint" id="country">Oyun başlamadı</span></div><div id="pano"><div><div style="font-size:42px">🧭</div><b>Oyuna başlamak için API anahtarını bağla</b><p class="small">Görüntüler rastgele seçilen Türk dünyası konumlarından gelir.</p></div></div><div class="result" id="status">Önce Google Maps API anahtarını ekle. Ardından Yeni oyun'a bas.</div></section>
+<section class="card"><div class="cardhead"><b>🗺️ Tahmin haritası</b><span class="hint">Haritaya dokunarak işaretle</span></div><div id="map"></div><div class="mapfoot"><span class="hint" id="picked">Henüz tahmin seçilmedi</span><button class="btn" id="guess" disabled>Tahmin et</button></div><div class="result" id="result">Konumunu seçtiğinde tahminini burada değerlendireceğiz.</div></section>
+</div>
+</main><footer>Türk Dünyası GeoGuessr • Eğitim ve kültür keşif oyunu</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const places=[
+{name:"İstanbul, Türkiye",country:"Türkiye 🇹🇷",lat:41.0082,lng:28.9784},{name:"Kapadokya, Türkiye",country:"Türkiye 🇹🇷",lat:38.6431,lng:34.8289},{name:"Rize, Türkiye",country:"Türkiye 🇹🇷",lat:41.0255,lng:40.5177},{name:"Bakü, Azerbaycan",country:"Azerbaycan 🇦🇿",lat:40.4093,lng:49.8671},{name:"Şeki, Azerbaycan",country:"Azerbaycan 🇦🇿",lat:41.1975,lng:47.1571},{name:"Astana, Kazakistan",country:"Kazakistan 🇰🇿",lat:51.1694,lng:71.4491},{name:"Almatı, Kazakistan",country:"Kazakistan 🇰🇿",lat:43.2389,lng:76.8897},{name:"Semerkant, Özbekistan",country:"Özbekistan 🇺🇿",lat:39.6542,lng:66.9597},{name:"Buhara, Özbekistan",country:"Özbekistan 🇺🇿",lat:39.7681,lng:64.4556},{name:"Bişkek, Kırgızistan",country:"Kırgızistan 🇰🇬",lat:42.8746,lng:74.5698},{name:"Issık Göl, Kırgızistan",country:"Kırgızistan 🇰🇬",lat:42.4403,lng:77.2500},{name:"Aşkabat, Türkmenistan",country:"Türkmenistan 🇹🇲",lat:37.9601,lng:58.3261},{name:"Merv, Türkmenistan",country:"Türkmenistan 🇹🇲",lat:37.6000,lng:62.1833},{name:"Girne, KKTC",country:"KKTC 🇹🇷",lat:35.3417,lng:33.3192},{name:"Budapeşte, Macaristan",country:"Macaristan 🇭🇺",lat:47.4979,lng:19.0402}
+];
+let map=L.map('map').setView([43,58],3),tile=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+let guessMarker=null,answerMarker=null,guessPoint=null,current=null,round=0,score=0,used=[],locked=false,svService=null,sv=null;
+map.on('click',e=>{if(locked||!current)return;guessPoint=e.latlng;if(guessMarker)map.removeLayer(guessMarker);guessMarker=L.marker(e.latlng).addTo(map);document.getElementById('picked').textContent='Tahmin: '+e.latlng.lat.toFixed(2)+', '+e.latlng.lng.toFixed(2);document.getElementById('guess').disabled=false;});
+const $=id=>document.getElementById(id);
+function loadGoogle(key){return new Promise((resolve,reject)=>{if(window.google?.maps){resolve();return}let s=document.createElement('script');s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&v=weekly';s.async=true;s.onload=resolve;s.onerror=()=>reject(Error('Google Maps yüklenemedi. API anahtarını ve etkin API ayarlarını kontrol et.'));document.head.appendChild(s);});}
+$('saveKey').onclick=async()=>{let key=$('apiKey').value.trim();if(!key){$('status').textContent='Önce API anahtarını gir.';return}try{$('status').textContent='Google Maps bağlanıyor…';await loadGoogle(key);localStorage.setItem('tdg_maps_key',key);$('status').textContent='Bağlantı hazır! Yeni oyun düğmesine bas.';$('pano').innerHTML='<div>Bağlantı başarılı. Yeni oyun başlatabilirsin.</div>';}catch(e){$('status').textContent=e.message;}};
+const saved=localStorage.getItem('tdg_maps_key');if(saved)$('apiKey').value=saved;
+function shufflePool(){used=[];return places.slice().sort(()=>Math.random()-.5)}
+async function startRound(){if(!window.google?.maps){$('status').textContent='Önce API anahtarını bağla.';return}if(round>=5){$('status').textContent='Oyun bitti! Toplam puanın: '+score;return}
+locked=false;guessPoint=null;if(guessMarker)map.removeLayer(guessMarker);if(answerMarker)map.removeLayer(answerMarker);$('guess').disabled=true;$('next').disabled=true;$('picked').textContent='Henüz tahmin seçilmedi';$('result').textContent='Haritadan tahminini işaretle.';
+if(!used.length)used=shufflePool();current=used.pop();$('country').textContent=current.country;$('round').textContent=(round+1)+'/5';$('status').textContent='360° görüntü aranıyor: '+current.name+' (yer adı tahmin sırasında gizli).';
+$('pano').innerHTML='';if(!svService)svService=new google.maps.StreetViewService();
+svService.getPanorama({location:{lat:current.lat,lng:current.lng},radius:1500},(data,status)=>{if(status==='OK'){sv=new google.maps.StreetViewPanorama($('pano'),{position:data.location.latLng,pov:{heading:Math.random()*360,pitch:0},zoom:0, addressControl:false,showRoadLabels:false,fullscreenControl:true, motionTracking:false,linksControl:true});$('status').textContent='Görüntü hazır! Çevreyi incele ve haritadan tahmin et.';}else{$('pano').innerHTML='<div><b>Bu noktada Street View görüntüsü bulunamadı.</b><p>Sonraki konum düğmesine basarak başka bir yer deneyebilirsin.</p></div>';$('status').textContent='Bu konumda Street View bulunamadı. Yeni konuma geçebilirsin.';$('next').disabled=false;}});
+}
+$('newGame').onclick=()=>{round=0;score=0;used=shufflePool();$('round').textContent='0/5';$('score').textContent='0';startRound();};
+$('guess').onclick=()=>{if(!current||!guessPoint||locked)return;locked=true;let a=L.latLng(current.lat,current.lng),km=a.distanceTo(guessPoint)/1000;let pts=Math.max(0,Math.round(5000*Math.exp(-km/1500)));score+=pts;round++;$('score').textContent=score.toLocaleString('tr-TR');answerMarker=L.marker(a,{title:'Gerçek konum'}).addTo(map).bindPopup('Gerçek konum: '+current.name).openPopup();let bounds=L.latLngBounds(a,guessPoint);map.fitBounds(bounds.pad(.25));$('result').innerHTML='<b>'+current.name+'</b><br>Tahmin uzaklığı: '+Math.round(km).toLocaleString('tr-TR')+' km<br><b>+'+pts.toLocaleString('tr-TR')+' puan</b>'+(round===5?'<br><br>🏆 Oyun tamamlandı! Toplam: '+score.toLocaleString('tr-TR')+' puan':'');$('status').textContent='Tur tamamlandı. Gerçek konum haritada gösteriliyor.';$('next').disabled=false;$('guess').disabled=true;};
+$('next').onclick=()=>{if(round>=5){$('status').textContent='Oyun tamamlandı. Yeni oyun düğmesiyle tekrar oynayabilirsin.';$('next').disabled=true;return}startRound();};
+</script></body></html>
