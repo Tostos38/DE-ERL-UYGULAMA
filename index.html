@@ -90,7 +90,7 @@ function destroyViewer(){if(viewer){try{viewer.remove()}catch(e){}viewer=null}}
 async function startRound(){
  if(!token){setStatus('Önce Mapillary anahtarını bağla.');return}
  if(youHp<=0||botHp<=0){setStatus('Düello sona erdi. Yeni oyun ile tekrar başlayabilirsin.');return}
- locked=false;guessPoint=null;stopClock();$('timer').textContent='Senin sıran';$('headerTime').textContent='--';if(guessMarker)map.removeLayer(guessMarker);if(answerMarker)map.removeLayer(answerMarker);
+ locked=false;guessPoint=null;current=null;pendingBattle=null;stopClock();$('timer').textContent='Senin sıran';$('headerTime').textContent='--';if(guessMarker)map.removeLayer(guessMarker);if(answerMarker)map.removeLayer(answerMarker);
  $('guess').disabled=true;$('next').disabled=true;$('picked').textContent='Henüz tahmin seçilmedi';$('result').textContent='Haritadan tahminini işaretle.';
  if(!used.length)used=shufflePool();
  let found=null,place=null;
