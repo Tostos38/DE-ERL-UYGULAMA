@@ -43,11 +43,18 @@ body:not(.playing) main{display:none}body:not(.playing) header .stats{display:no
         <label for="authNickname">Oyuncu adın</label><input id="authNickname" maxlength="20" placeholder="Örn. Gezgin38" value="">
         <label for="authEmail" style="margin-top:12px">E-posta adresin</label><input id="authEmail" type="email" autocomplete="email" placeholder="ornek@eposta.com">
         <label for="authPassword" style="margin-top:12px">Şifren</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" placeholder="En az 8 karakter">
+        <div class="setuprow" style="margin-top:8px;flex-wrap:wrap"><button class="btn secondary" id="togglePasswordBtn" type="button">Şifreyi göster</button><button class="btn secondary" id="forgotPasswordBtn" type="button">Şifremi unuttum</button></div>
         <div class="setuprow" style="margin-top:12px"><button class="btn" id="signInBtn">Giriş yap</button><button class="btn secondary" id="signUpBtn">Hesap oluştur</button></div>
+        <button class="btn secondary" id="resendVerifyBtn" type="button" style="display:none;margin-top:10px">Doğrulama e-postasını tekrar gönder</button>
+      </div>
+      <div id="passwordRecoveryPanel" style="display:none;margin-top:14px">
+        <label for="newPassword">Yeni şifren</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="En az 8 karakter">
+        <button class="btn" id="saveNewPasswordBtn" style="margin-top:10px">Yeni şifreyi kaydet</button>
       </div>
       <div id="matchFields" style="display:none">
         <p id="signedInAs" class="small"></p>
-        <div class="setuprow"><button class="btn" id="quickMatchBtn">⚡ Hemen eşleş</button><button class="btn secondary" id="signOutBtn">Çıkış yap</button></div>
+        <label for="profileNickname">Oyuncu adını düzenle</label><input id="profileNickname" maxlength="20" placeholder="Oyuncu adı">
+        <div class="setuprow" style="margin-top:10px;flex-wrap:wrap"><button class="btn secondary" id="saveNicknameBtn">Adı kaydet</button><button class="btn" id="quickMatchBtn">⚡ Hemen eşleş</button><button class="btn secondary" id="signOutBtn">Çıkış yap</button></div>
         <button class="btn secondary" id="cancelMatchBtn" style="display:none;margin-top:10px">Eşleşmeyi iptal et</button>
       </div>
       <p class="small" id="onlineStatus">Hesap oluştur veya giriş yap. Ardından Hemen eşleş düğmesi rakibini otomatik bulur. Oda kodu ve lobi yok.</p>
@@ -240,13 +247,66 @@ $('onlineSide').onclick=showOnlinePanel;
 $('onlineClose').onclick=()=>$('onlinePanel').style.display='none';
 function setOnlineStatus(message){$('onlineStatus').textContent=message}
 function stopOnlinePolling(){if(onlinePoll){clearInterval(onlinePoll);onlinePoll=null}if(matchPoll){clearInterval(matchPoll);matchPoll=null}}
+let pendingVerificationEmail='';
 function updateAuthUI(){
  const signed=!!currentUser;
  $('authFields').style.display=signed?'none':'block';
  $('matchFields').style.display=signed?'block':'none';
  $('profileChip').textContent=signed?'🧭 '+(currentUser.user_metadata?.nickname||'Gezgin'):'🧭 Misafir';
- if(signed)$('signedInAs').textContent='Giriş yapıldı. Rakibini bulmak için Hemen eşleş düğmesine bas.';
+ if(signed){
+  $('signedInAs').textContent='Giriş yapıldı: '+(currentUser.email||'');
+  $('profileNickname').value=currentUser.user_metadata?.nickname||'Gezgin';
+ }
 }
+$('togglePasswordBtn').onclick=()=>{
+ const field=$('authPassword'),show=field.type==='password';
+ field.type=show?'text':'password';
+ $('togglePasswordBtn').textContent=show?'Şifreyi gizle':'Şifreyi göster';
+};
+$('forgotPasswordBtn').onclick=async()=>{
+ const email=$('authEmail').value.trim();
+ if(!email){setOnlineStatus('Şifre sıfırlama bağlantısı için önce e-posta adresini yaz.');return}
+ $('forgotPasswordBtn').disabled=true;
+ try{
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+  if(error)throw error;
+  setOnlineStatus('Şifre sıfırlama bağlantısı gönderme isteği alındı. E-postanı kontrol et.');
+ }catch(e){setOnlineStatus('Şifre sıfırlama isteği gönderilemedi: '+e.message)}
+ finally{$('forgotPasswordBtn').disabled=false}
+};
+$('resendVerifyBtn').onclick=async()=>{
+ if(!pendingVerificationEmail){setOnlineStatus('Önce kayıt sırasında kullandığın e-posta adresini gir.');return}
+ $('resendVerifyBtn').disabled=true;
+ try{
+  const {error}=await supabaseClient.auth.resend({type:'signup',email:pendingVerificationEmail,options:{emailRedirectTo:window.location.origin}});
+  if(error)throw error;
+  setOnlineStatus('Doğrulama e-postası yeniden gönderildi. Gelen kutunu ve spam klasörünü kontrol et.');
+ }catch(e){setOnlineStatus('E-posta yeniden gönderilemedi: '+e.message)}
+ finally{$('resendVerifyBtn').disabled=false}
+};
+$('saveNicknameBtn').onclick=async()=>{
+ const nickname=$('profileNickname').value.trim();
+ if(!nickname||nickname.length>20){setOnlineStatus('Oyuncu adı 1-20 karakter olmalı.');return}
+ $('saveNicknameBtn').disabled=true;
+ try{
+  const {data,error}=await supabaseClient.auth.updateUser({data:{nickname}});
+  if(error)throw error;
+  currentUser=data.user;updateAuthUI();setOnlineStatus('Oyuncu adın güncellendi.');
+ }catch(e){setOnlineStatus('Oyuncu adı güncellenemedi: '+e.message)}
+ finally{$('saveNicknameBtn').disabled=false}
+};
+$('saveNewPasswordBtn').onclick=async()=>{
+ const password=$('newPassword').value;
+ if(password.length<8){setOnlineStatus('Yeni şifre en az 8 karakter olmalı.');return}
+ $('saveNewPasswordBtn').disabled=true;
+ try{
+  const {error}=await supabaseClient.auth.updateUser({password});
+  if(error)throw error;
+  $('newPassword').value='';$('passwordRecoveryPanel').style.display='none';
+  setOnlineStatus('Şifren güncellendi. Güvenliğin için tekrar giriş yapman gerekebilir.');
+ }catch(e){setOnlineStatus('Şifre güncellenemedi: '+e.message)}
+ finally{$('saveNewPasswordBtn').disabled=false}
+};
 async function refreshAuth(){
  const {data,error}=await supabaseClient.auth.getSession();
  if(error)throw error;
@@ -261,11 +321,16 @@ $('signUpBtn').onclick=async()=>{
   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{nickname},emailRedirectTo:window.location.origin}});
   if(error)throw error;
   if(data.session){currentUser=data.user;updateAuthUI();setOnlineStatus('Hesabın oluşturuldu. Şimdi Hemen eşleş düğmesine bas!')}
-  else setOnlineStatus('Kayıt isteği alındı. E-postana gelen doğrulama bağlantısını aç, ardından giriş yap.');
+  else{
+   pendingVerificationEmail=email;
+   $('resendVerifyBtn').style.display='inline-block';
+   setOnlineStatus('Kayıt isteği alındı. E-postana gelen doğrulama bağlantısını aç, ardından giriş yap. E-posta gelmediyse yeniden gönder düğmesini kullan.');
+  }
  }catch(e){setOnlineStatus('Hesap oluşturulamadı: '+e.message)}
  finally{$('signUpBtn').disabled=false}
 };
 $('signInBtn').onclick=async()=>{
+ $('resendVerifyBtn').style.display='none';
  const email=$('authEmail').value.trim(),password=$('authPassword').value;
  if(!email||!password){setOnlineStatus('E-posta ve şifreni gir.');return}
  $('signInBtn').disabled=true;
@@ -389,8 +454,12 @@ async function submitOnlineGuess(){
   await pollOnlineState();
  }catch(e){locked=false;$('guess').disabled=false;$('result').textContent='Tahmin gönderilemedi: '+e.message}
 }
-supabaseClient.auth.onAuthStateChange((_event,session)=>{
+supabaseClient.auth.onAuthStateChange((event,session)=>{
  currentUser=session?.user||null;updateAuthUI();
+ if(event==='PASSWORD_RECOVERY'){
+  $('passwordRecoveryPanel').style.display='block';
+  setOnlineStatus('Yeni şifreni belirle.');
+ }
 });
 refreshAuth().catch(e=>setOnlineStatus('Hesap sistemi yüklenemedi: '+e.message));
 window.addEventListener('beforeunload',stopOnlinePolling);
