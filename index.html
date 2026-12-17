@@ -390,7 +390,7 @@ $('socialPanel').addEventListener('click',async e=>{
    $('socialStatus').textContent=accept?'Arkadaşlık isteği kabul edildi.':'İstek reddedildi.';
    await loadSocialHub();
   }else if(send){
-   const {error}=await supabaseClient.rpc('send_friend_request',{p_nickname:send.dataset.friendName});
+   const {error}=await supabaseClient.rpc('send_friend_request',{p_target_user_id:send.dataset.friendSend});
    if(error)throw error;
    $('socialStatus').textContent='Arkadaşlık isteği gönderildi.';
    send.disabled=true;send.textContent='Gönderildi';
