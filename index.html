@@ -260,7 +260,7 @@ async function joinOnlineRoom(){
  finally{$('joinRoom').disabled=false}
 }
 function enterOnlineGame(data){
- onlineMode=true;onlineRoomCode=data.room_code;onlinePlayerToken=data.player_token;onlinePlayerId=data.player_id;onlineRoomId=data.room_id;onlineRoundId=null;onlineGuessSubmitted=false;
+ gameMode='world';onlineMode=true;onlineRoomCode=data.room_code;onlinePlayerToken=data.player_token;onlinePlayerId=data.player_id;onlineRoomId=data.room_id;onlineRoundId=null;onlineGuessSubmitted=false;
  document.body.classList.add('playing');$('onlinePanel').style.display='none';$('onlineGameInfo').style.display='inline-flex';$('onlineGameCode').textContent=onlineRoomCode;
  $('hostStartRound').style.display=data.player_id?'inline-block':'none';$('hostStartRound').disabled=false;
  $('newGame').style.display='none';$('next').style.display='none';$('guess').disabled=true;
@@ -312,8 +312,8 @@ async function hostStartOnlineRound(){
   const {error}=await supabaseClient.rpc('start_game_round',{p_code:onlineRoomCode,p_token:onlinePlayerToken,p_image_id:String(current.imageId),p_lat:Number(current.lat),p_lng:Number(current.lng)});
   if(error)throw error;
   onlineRoundId=null;onlineGuessSubmitted=false;await pollOnlineState();
- }catch(e){setOnlineStatus('Tur başlatılamadı: '+e.message)}
- finally{$('hostStartRound').disabled=false}
+ }catch(e){setOnlineStatus('Tur başlatılamadı: '+e.message);$('hostStartRound').disabled=false}
+ finally{await pollOnlineState()}
 }
 async function submitOnlineGuess(){
  if(!onlineMode||!guessPoint||onlineGuessSubmitted)return;
