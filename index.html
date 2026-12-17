@@ -151,7 +151,7 @@ let map=L.map('map',{worldCopyJump:true}).setView([20,0],2);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);window.addEventListener('resize',()=>map.invalidateSize({debounceMoveend:true}));
 let guessMarker=null,answerMarker=null,guessPoint=null,current=null,round=0,score=0,botScore=0,youHp=6000,botHp=6000,used=[],locked=false,viewer=null,token='',timeLeft=25,timerId=null,leaguePoints=Number(localStorage.getItem('tdg_league_points')||0),pendingBattle=null;
 const SUPABASE_URL='https://cuxqfnaijbrtfrvgbqgs.supabase.co';
-const SUPABASE_KEY='sb_publishable_BPWgVpMiVoawWXmzGfBXYg_9PhX3F6';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1eHFmbmFpamJydGZydmdicWdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1MzExMzksImV4cCI6MjExMzEwNzEzOX0.XdKDdeN9eZrPQeygv9qaBfJ1a8ApKLO18A-Omz6GjFM';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
 let onlineMode=false,onlineRoomCode='',onlinePlayerToken='',onlinePlayerId='',onlineRoomId='',onlinePoll=null,onlineRoundId=null,onlineGuessSubmitted=false,onlineLastRound=null,matchPoll=null,currentUser=null,onlineStartingRound=false;
 map.on('click',e=>{if(locked||!current||onlineGuessSubmitted)return;guessPoint=e.latlng;if(guessMarker)map.removeLayer(guessMarker);guessMarker=L.marker(e.latlng).addTo(map);$('picked').textContent='Tahmin: '+e.latlng.lat.toFixed(2)+', '+e.latlng.lng.toFixed(2);$('guess').disabled=false;});
