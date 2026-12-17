@@ -34,10 +34,20 @@ body:not(.playing) main{display:none}body:not(.playing) header .stats{display:no
 </style>
 </head>
 <body>
-<section id="homeScreen"><div class="home-top"><div class="home-logo">🌍 <b>TÜRK DÜNYASI <span>GEOGUESSR</span></b></div><nav class="home-nav"><button class="nav-active">ANA SAYFA</button><button data-start>GÜNLÜK MEYDAN OKUMA</button><button data-start>KEŞFET</button><button class="nav-disabled">ARKADAŞLARLA OYNA</button></nav><div class="profile-chip">🧭 Gezgin</div></div><div class="home-layout"><aside class="home-sidebar"><div class="side-label">OYUN MODLARI</div><button class="side-link selected" data-start data-mode="world">🌐　Dünya Keşfi</button><button class="side-link" data-start>📅　Günlük Meydan Okuma</button><button class="side-link" data-start>⚔️　Bilge Bot ile Düello</button><div class="side-divider"></div><div class="side-label">TÜRK DÜNYASI</div><button class="side-link" data-start data-mode="turk">🗺️　Türk Dünyası</button><button class="side-link" data-start data-mode="turk">🏙️　Türkiye Sokakları</button><button class="side-link disabled">👥　Topluluk · Yakında</button></aside><div class="home-content"><div class="welcome-row"><div><div class="eyebrow">YENİ BİR YOLCULUK BAŞLIYOR</div><h1>Dünyayı keşfet. <span>Tahminini yap.</span></h1><p>Türk dünyasından dünyanın dört bir yanına uzanan gerçek sokak görüntülerini keşfet.</p></div><div class="welcome-compass">🧭</div></div><div class="mode-grid"><button class="mode-card" data-start data-mode="world"><div class="mode-art globe-art">🌍</div><div class="mode-copy"><span class="mode-kicker">TEK OYUNCULU</span><h2>Keşif Modu</h2><p>Dünyanın her yerinden mahalle, cadde, köy yolu ve sıradan sokakları keşfet.</p><b>KEŞFET　→</b></div></button><button class="mode-card" data-start><div class="mode-art daily-art">⚡</div><div class="mode-copy"><span class="mode-kicker">HER GÜN YENİ BİR KONUM</span><h2>Günlük Meydan Okuma</h2><p>Bugünün konumunu tahmin et, puanını yükselt.</p><b>OYNA　→</b></div></button><button class="mode-card" data-start><div class="mode-art duel-art">🏆</div><div class="mode-copy"><span class="mode-kicker">REKABETÇİ</span><h2>Bilge Bot ile Düello</h2><p>Her turda botla yarış, dayanıklılığını koru.</p><b>DÜELLOYA BAŞLA　→</b></div></button></div><div class="section-heading"><div><span class="eyebrow">YOLCULUĞUNU SEÇ</span><h2>Öne çıkan keşifler</h2></div><span class="section-note">Türk Dünyası • 15 konum</span></div><div class="feature-grid"><button class="feature-card" data-start data-mode="turk"><div class="feature-visual">🇹🇷</div><div><h3>Türkiye</h3><p>Kapadokya'dan İstanbul'a uzanan keşif.</p><b>OYNAMAYA BAŞLA →</b></div></button><button class="feature-card" data-start><div class="feature-visual feature-world">🏛️</div><div><h3>Türk Dünyası</h3><p>Azerbaycan, Kazakistan, Özbekistan ve daha fazlası.</p><b>KEŞFET →</b></div></button></div><div class="home-footer">TÜRK DÜNYASI GEOGUESSR　•　Her konum yeni bir hikâye.</div></div></div></section>
+<section id="homeScreen"><div class="home-top"><div class="home-logo">🌍 <b>TÜRK DÜNYASI <span>GEOGUESSR</span></b></div><nav class="home-nav"><button class="nav-active">ANA SAYFA</button><button data-start>GÜNLÜK MEYDAN OKUMA</button><button data-start>KEŞFET</button><button id="onlineOpen">ARKADAŞLARLA OYNA</button></nav><div class="profile-chip">🧭 Gezgin</div></div><div class="home-layout"><aside class="home-sidebar"><div class="side-label">OYUN MODLARI</div><button class="side-link selected" data-start data-mode="world">🌐　Dünya Keşfi</button><button class="side-link" data-start>📅　Günlük Meydan Okuma</button><button class="side-link" data-start>⚔️　Bilge Bot ile Düello</button><div class="side-divider"></div><div class="side-label">TÜRK DÜNYASI</div><button class="side-link" data-start data-mode="turk">🗺️　Türk Dünyası</button><button class="side-link" data-start data-mode="turk">🏙️　Türkiye Sokakları</button><button class="side-link" id="onlineSide">👥　Arkadaşlarla Oyna</button></aside><div class="home-content"><div class="welcome-row"><div><div class="eyebrow">YENİ BİR YOLCULUK BAŞLIYOR</div><h1>Dünyayı keşfet. <span>Tahminini yap.</span></h1><p>Türk dünyasından dünyanın dört bir yanına uzanan gerçek sokak görüntülerini keşfet.</p></div><div class="welcome-compass">🧭</div></div><div class="mode-grid"><button class="mode-card" data-start data-mode="world"><div class="mode-art globe-art">🌍</div><div class="mode-copy"><span class="mode-kicker">TEK OYUNCULU</span><h2>Keşif Modu</h2><p>Dünyanın her yerinden mahalle, cadde, köy yolu ve sıradan sokakları keşfet.</p><b>KEŞFET　→</b></div></button><button class="mode-card" data-start><div class="mode-art daily-art">⚡</div><div class="mode-copy"><span class="mode-kicker">HER GÜN YENİ BİR KONUM</span><h2>Günlük Meydan Okuma</h2><p>Bugünün konumunu tahmin et, puanını yükselt.</p><b>OYNA　→</b></div></button><button class="mode-card" data-start><div class="mode-art duel-art">🏆</div><div class="mode-copy"><span class="mode-kicker">REKABETÇİ</span><h2>Bilge Bot ile Düello</h2><p>Her turda botla yarış, dayanıklılığını koru.</p><b>DÜELLOYA BAŞLA　→</b></div></button></div><div id="onlinePanel" class="setup" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div><div class="eyebrow">ÇEVRİM İÇİ ÇOK OYUNCULU</div><h2 style="margin:6px 0">Arkadaşlarınla aynı konumu tahmin et</h2></div>
+        <button class="btn secondary" id="onlineClose">Kapat</button>
+      </div>
+      <label for="onlineNickname">Oyuncu adın</label><input id="onlineNickname" maxlength="20" placeholder="Takma ad" value="Gezgin">
+      <div class="setuprow" style="margin-top:10px"><button class="btn" id="createRoom">Oda oluştur</button></div>
+      <label for="roomCode" style="margin-top:14px">Oda kodu</label><div class="setuprow"><input id="roomCode" maxlength="6" placeholder="Örn. A1B2C3"><button class="btn secondary" id="joinRoom">Odaya katıl</button></div>
+      <p class="small" id="onlineStatus">Oda oluştur veya arkadaşının oda kodunu gir. Aynı Mapillary görüntüsünü birlikte oynayacaksınız.</p>
+    </div>
+    <div class="section-heading"><div><span class="eyebrow">YOLCULUĞUNU SEÇ</span><h2>Öne çıkan keşifler</h2></div><span class="section-note">Türk Dünyası • 15 konum</span></div><div class="feature-grid"><button class="feature-card" data-start data-mode="turk"><div class="feature-visual">🇹🇷</div><div><h3>Türkiye</h3><p>Kapadokya'dan İstanbul'a uzanan keşif.</p><b>OYNAMAYA BAŞLA →</b></div></button><button class="feature-card" data-start><div class="feature-visual feature-world">🏛️</div><div><h3>Türk Dünyası</h3><p>Azerbaycan, Kazakistan, Özbekistan ve daha fazlası.</p><b>KEŞFET →</b></div></button></div><div class="home-footer">TÜRK DÜNYASI GEOGUESSR　•　Her konum yeni bir hikâye.</div></div></div></section>
 <header><div class="brand">🌍 TÜRK DÜNYASI <span>GEOGUESSR</span></div><button class="btn secondary" style="padding:8px 11px" onclick="document.body.classList.remove('playing');window.scrollTo(0,0)">⌂ Ana Sayfa</button><div class="stats"><div class="pill">Tur: <b id="round">0</b></div><div class="pill">Puan: <b id="score">0</b></div><div class="pill">🤖 Bot: <b id="botScore">0</b></div><div class="pill">⏱ <b id="headerTime">--</b></div></div></header>
 <main>
-<section class="intro"><div><h1>Dünyayı keşfet!</h1><p>İstersen Türk dünyasını gez, istersen Dünya Rastgele modunda her kıtadan konumlar bul.</p></div><div class="controls"><button class="btn secondary" id="newGame">Yeni oyun</button><button class="btn" id="next" disabled>Sonraki konum →</button></div></section>
+<section class="intro"><div><h1>Dünyayı keşfet!</h1><p>İstersen Türk dünyasını gez, istersen Dünya Rastgele modunda her kıtadan konumlar bul.</p></div><div class="controls"><span id="onlineGameInfo" class="pill" style="display:none">Oda: <b id="onlineGameCode"></b></span><button class="btn secondary" id="hostStartRound" style="display:none">Yeni çevrim içi tur</button><button class="btn secondary" id="newGame">Yeni oyun</button><button class="btn" id="next" disabled>Sonraki konum →</button></div></section>
 <div class="gamebar"><div class="pill">Zorluk <select id="difficulty"><option value="easy">Kolay</option><option value="normal" selected>Normal</option><option value="hard">Zor</option></select></div><div class="pill">Kalan süre: <span class="timer" id="timer">60</span> sn</div><div class="pill">Rakibin: 🤖 Bilge Bot</div><div class="leaguebox">🏆 Lig: <b id="league">Bronz</b> · Lig puanı: <b id="leaguePoints">0</b></div></div><section class="healthbox"><div class="healthcard"><div class="healthtop"><span>🧭 Senin dayanıklılığın</span><b id="youHp">6000 / 6000</b></div><div class="bar"><i id="youBar"></i></div></div><div class="healthcard"><div class="healthtop"><span>🤖 Rakip dayanıklılığı</span><b id="botHp">6000 / 6000</b></div><div class="bar enemybar"><i id="botBar"></i></div></div></section>
 <div class="layout">
 <section class="card"><div class="cardhead"><b>🌍 Rastgele Sokak Görünümü</b><span class="hint" id="country">Oyun başlamadı</span></div><div id="pano"><div class="empty"><div><div style="font-size:42px">🧭</div><b>Mapillary görüntüleri hazırlanıyor…</b><p class="small">Sokak görüntüleri otomatik yüklenir.</p></div></div></div><div class="result" id="status">Yeni oyun başlatmak için butona bas.</div></section>
@@ -45,7 +55,7 @@ body:not(.playing) main{display:none}body:not(.playing) header .stats{display:no
 </div>
 </main><footer>Türk Dünyası GeoGuessr • Görüntüler Mapillary kullanıcıları tarafından sağlanır. © Mapillary</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.js"></script>
+<script src="https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const places=[
 {name:"İstanbul",site:"İstanbul mahalleleri ve sokakları",country:"Türkiye 🇹🇷",lat:41.015,lng:28.979},
@@ -132,7 +142,11 @@ document.querySelectorAll('[data-start]').forEach(el=>el.addEventListener('click
 let map=L.map('map',{worldCopyJump:true}).setView([20,0],2);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);window.addEventListener('resize',()=>map.invalidateSize({debounceMoveend:true}));
 let guessMarker=null,answerMarker=null,guessPoint=null,current=null,round=0,score=0,botScore=0,youHp=6000,botHp=6000,used=[],locked=false,viewer=null,token='',timeLeft=25,timerId=null,leaguePoints=Number(localStorage.getItem('tdg_league_points')||0),pendingBattle=null;
-map.on('click',e=>{if(locked||!current)return;guessPoint=e.latlng;if(guessMarker)map.removeLayer(guessMarker);guessMarker=L.marker(e.latlng).addTo(map);$('picked').textContent='Tahmin: '+e.latlng.lat.toFixed(2)+', '+e.latlng.lng.toFixed(2);$('guess').disabled=false;});
+const SUPABASE_URL='https://cuxqfnaijbrtfrvgbqgs.supabase.co';
+const SUPABASE_KEY='sb_publishable_BPWgVpMiVoawWXmzGfBXYg_9PhX3F6';
+const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+let onlineMode=false,onlineRoomCode='',onlinePlayerToken='',onlinePlayerId='',onlineRoomId='',onlinePoll=null,onlineRoundId=null,onlineGuessSubmitted=false,onlineLastRound=null;
+map.on('click',e=>{if(locked||!current||onlineGuessSubmitted)return;guessPoint=e.latlng;if(guessMarker)map.removeLayer(guessMarker);guessMarker=L.marker(e.latlng).addTo(map);$('picked').textContent='Tahmin: '+e.latlng.lat.toFixed(2)+', '+e.latlng.lng.toFixed(2);$('guess').disabled=false;});
 function setStatus(t){$('status').textContent=t;}
 function stopClock(){if(timerId){clearInterval(timerId);timerId=null}}
 function updateClock(){$('timer').textContent=timeLeft;$('headerTime').textContent=timeLeft+' sn'}
@@ -206,9 +220,115 @@ async function startRound(){
 function finishRound(hasGuess){if(!current||locked)return;locked=true;const km=hasGuess&&guessPoint?distanceKm(current.lat,current.lng,guessPoint.lat,guessPoint.lng):Infinity;const pts=Number.isFinite(km)?Math.max(0,Math.round(5000*Math.exp(-km/1500))):0;pendingBattle={km,pts,hasGuess};$('guess').disabled=true;$('next').disabled=true;setStatus('Tahminin gönderildi! 🤖 Bilge Bot cevap hazırlıyor. Rakibin 25 saniyesi başladı.');$('result').textContent='Senin tur puanın: '+pts.toLocaleString('tr-TR')+' • Rakibin cevabı bekleniyor…';startClock()}
 function resolveBattle(){if(!pendingBattle||!current)return;const {km,pts,hasGuess}=pendingBattle;pendingBattle=null;const mode=$('difficulty').value;const botPts=Math.max(0,Math.min(5000,Math.round(5000*((mode==='easy'?.42:mode==='hard'?.78:.62)+(Math.random()*.24-.12)))));score+=pts;botScore+=botPts;round++;let damage=0;if(pts>botPts){damage=pts-botPts;botHp=Math.max(0,botHp-damage)}else if(botPts>pts){damage=botPts-pts;youHp=Math.max(0,youHp-damage)}$('round').textContent=round;$('score').textContent=score.toLocaleString('tr-TR');answerMarker=L.marker([current.lat,current.lng],{title:'Gerçek konum'}).addTo(map).bindPopup('📍 '+current.country+' • '+current.site).openPopup();if(hasGuess&&guessPoint)map.fitBounds(L.latLngBounds([current.lat,current.lng],guessPoint).pad(.25));else map.setView([current.lat,current.lng],5);const battle=pts>botPts?'Sen turu kazandın! Rakibin '+damage+' dayanıklılığı azaldı.':botPts>pts?'Bilge Bot turu kazandı! Senin '+damage+' dayanıklılığın azaldı.':'Tur berabere! Hasar yok.';$('result').innerHTML='<b class="historic">📍 Rastgele konum bulundu</b><br>'+current.site+'<br>'+current.country+'<br>Uzaklık: '+(Number.isFinite(km)?Math.round(km)+' km':'Tahmin yok')+'<br><b>Sen: '+pts.toLocaleString('tr-TR')+' puan</b> · <b>Bilge Bot: '+botPts.toLocaleString('tr-TR')+' puan</b><br><br><b>'+battle+'</b>'+(youHp<=0||botHp<=0?'<br><br>🏁 '+(botHp<=0?'KAZANDIN! 🏆':'Bilge Bot kazandı. Rövanşa hazır ol!'):'');setStatus(youHp<=0||botHp<=0?'Düello sona erdi! Yeni oyun ile tekrar başlayabilirsin.':'Sonraki konuma geçmek için düğmeye bas.');$('timer').textContent='Tur bitti';$('headerTime').textContent='--';$('next').disabled=youHp<=0||botHp<=0;$('guess').disabled=true;if(youHp<=0||botHp<=0){leaguePoints=Math.max(0,leaguePoints+(botHp<=0?100:youHp<=0?-50:0));localStorage.setItem('tdg_league_points',String(leaguePoints))}refreshRanks()}
 $('newGame').onclick=()=>{stopClock();round=0;score=0;botScore=0;youHp=6000;botHp=6000;pendingBattle=null;locked=false;used=shufflePool();$('round').textContent='0';$('score').textContent='0';refreshRanks();startRound()};
-$('guess').onclick=()=>{if(!current||!guessPoint||locked)return;finishRound(true)};
-$('next').onclick=()=>{if(youHp<=0||botHp<=0)return;startRound()};
+$('guess').onclick=async()=>{if(!current||!guessPoint||locked)return;if(onlineMode){await submitOnlineGuess();return}finishRound(true)};
+$('next').onclick=()=>{if(onlineMode)return;if(youHp<=0||botHp<=0)return;startRound()};
 $('difficulty').onchange=()=>{if(current&&!locked){setStatus('Zorluk değişti. Tahminini haritada işaretleyebilirsin.')}};
 refreshRanks();
 loadMapillaryToken();
+
+function showOnlinePanel(){document.body.classList.remove('playing');$('onlinePanel').style.display='block';$('onlinePanel').scrollIntoView({behavior:'smooth',block:'center'});}
+$('onlineOpen').onclick=showOnlinePanel;
+$('onlineSide').onclick=showOnlinePanel;
+$('onlineClose').onclick=()=>$('onlinePanel').style.display='none';
+function setOnlineStatus(message){$('onlineStatus').textContent=message}
+function stopOnlinePolling(){if(onlinePoll){clearInterval(onlinePoll);onlinePoll=null}}
+async function createOnlineRoom(){
+ if(!supabaseClient){setOnlineStatus('Çevrim içi bağlantı başlatılamadı. Sayfayı yenileyip tekrar dene.');return}
+ const nickname=$('onlineNickname').value.trim();
+ if(!nickname){setOnlineStatus('Önce bir oyuncu adı yaz.');return}
+ $('createRoom').disabled=true;
+ try{
+  const {data,error}=await supabaseClient.rpc('create_game_room',{p_nickname:nickname});
+  if(error)throw error;
+  enterOnlineGame(data);
+  $('roomCode').value=data.room_code;
+  setOnlineStatus('Oda oluşturuldu! Arkadaşlarına bu kodu gönder: '+data.room_code);
+ }catch(e){setOnlineStatus('Oda oluşturulamadı: '+e.message)}
+ finally{$('createRoom').disabled=false}
+}
+async function joinOnlineRoom(){
+ if(!supabaseClient){setOnlineStatus('Çevrim içi bağlantı başlatılamadı.');return}
+ const nickname=$('onlineNickname').value.trim(),code=$('roomCode').value.trim().toUpperCase();
+ if(!nickname||!code){setOnlineStatus('Oyuncu adını ve oda kodunu gir.');return}
+ $('joinRoom').disabled=true;
+ try{
+  const {data,error}=await supabaseClient.rpc('join_game_room',{p_code:code,p_nickname:nickname});
+  if(error)throw error;
+  enterOnlineGame(data);
+  setOnlineStatus('Odaya katıldın! Oda sahibi turu başlatınca görüntü gelecek.');
+ }catch(e){setOnlineStatus('Odaya katılınamadı: '+e.message)}
+ finally{$('joinRoom').disabled=false}
+}
+function enterOnlineGame(data){
+ onlineMode=true;onlineRoomCode=data.room_code;onlinePlayerToken=data.player_token;onlinePlayerId=data.player_id;onlineRoomId=data.room_id;onlineRoundId=null;onlineGuessSubmitted=false;
+ document.body.classList.add('playing');$('onlinePanel').style.display='none';$('onlineGameInfo').style.display='inline-flex';$('onlineGameCode').textContent=onlineRoomCode;
+ $('hostStartRound').style.display=data.player_id?'inline-block':'none';$('hostStartRound').disabled=false;
+ $('newGame').style.display='none';$('next').style.display='none';$('guess').disabled=true;
+ $('round').textContent='0';$('score').textContent='0';$('botScore').textContent='0';
+ setStatus('Çevrim içi oda '+onlineRoomCode+' hazır. Arkadaşların katılınca oda sahibi turu başlatabilir.');
+ stopOnlinePolling();pollOnlineState();onlinePoll=setInterval(pollOnlineState,1800);
+}
+async function pollOnlineState(){
+ if(!onlineMode||!onlineRoomCode)return;
+ try{
+  const {data,error}=await supabaseClient.rpc('get_game_state',{p_code:onlineRoomCode,p_token:onlinePlayerToken});
+  if(error)throw error;
+  const players=data.players||[];
+  $('country').textContent='Oda '+onlineRoomCode+' • '+players.length+' oyuncu';
+  $('result').innerHTML='<b>Oyuncular</b><br>'+players.map(p=>(p.id===onlinePlayerId?'▶ ':'')+escapeOnlineText(p.nickname)+' · '+Number(p.score).toLocaleString('tr-TR')+' puan').join('<br>');
+  if(data.me?.is_host){$('hostStartRound').style.display='inline-block';$('hostStartRound').disabled=!!(data.round&&data.round.status==='active')}
+  else $('hostStartRound').style.display='none';
+  if(data.round&&data.round.id!==onlineRoundId){
+   onlineRoundId=data.round.id;onlineLastRound=data.round.round_number;onlineGuessSubmitted=false;locked=false;guessPoint=null;
+   if(guessMarker){map.removeLayer(guessMarker);guessMarker=null}if(answerMarker){map.removeLayer(answerMarker);answerMarker=null}
+   $('round').textContent=data.round.round_number;$('guess').disabled=true;$('picked').textContent='Henüz tahmin seçilmedi';
+   current={imageId:data.round.image_id,lat:null,lng:null};
+   $('pano').innerHTML='<div id="mly"></div>';
+   destroyViewer();viewer=new mapillary.Viewer({accessToken:token,container:'mly',imageId:String(data.round.image_id)});
+   setStatus('Aynı sokak görüntüsündesiniz! Haritadan tahminini seç.');
+   $('result').textContent='Haritada konumunu seç ve tahminini gönder.';
+  }
+  if(data.round&&data.round.status==='finished'&&data.answer){
+   current={...current,lat:Number(data.answer.latitude),lng:Number(data.answer.longitude)};
+   if(!answerMarker)answerMarker=L.marker([current.lat,current.lng],{title:'Gerçek konum'}).addTo(map).bindPopup('Gerçek konum').openPopup();
+   if(data.my_guess){$('result').innerHTML='<b>Tur tamamlandı!</b><br>Senin puanın: '+Number(data.my_guess.points).toLocaleString('tr-TR')+'<br>Uzaklık: '+data.my_guess.distance_km+' km<br><br>'+players.map(p=>escapeOnlineText(p.nickname)+' · '+Number(p.score).toLocaleString('tr-TR')+' puan').join('<br>')}
+   setStatus('Tur tamamlandı! Oda sahibi yeni turu başlatabilir.');
+   $('guess').disabled=true;$('hostStartRound').disabled=!data.me?.is_host;
+  }else if(data.round&&data.round.status==='active'){
+   $('guess').disabled=onlineGuessSubmitted||!guessPoint;
+   if(onlineGuessSubmitted)setStatus('Tahminin kaydedildi. Diğer oyuncuların tahminleri bekleniyor.');
+  }
+  if(!data.round&&data.me?.is_host)setStatus('Oyuncular hazır. Yeni çevrim içi tur düğmesine bas.');
+ }catch(e){setOnlineStatus('Oda bağlantısı: '+e.message)}
+}
+function escapeOnlineText(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+async function hostStartOnlineRound(){
+ if(!onlineMode||!onlineRoomCode)return;
+ $('hostStartRound').disabled=true;
+ try{
+  if(!token){await loadMapillaryToken();if(!token)throw new Error('Mapillary bağlantısı hazır değil.')}
+  await startRound();
+  if(!current?.imageId)throw new Error('Bu tur için görüntü bulunamadı. Yeniden dene.');
+  const {error}=await supabaseClient.rpc('start_game_round',{p_code:onlineRoomCode,p_token:onlinePlayerToken,p_image_id:String(current.imageId),p_lat:Number(current.lat),p_lng:Number(current.lng)});
+  if(error)throw error;
+  onlineRoundId=null;onlineGuessSubmitted=false;await pollOnlineState();
+ }catch(e){setOnlineStatus('Tur başlatılamadı: '+e.message)}
+ finally{$('hostStartRound').disabled=false}
+}
+async function submitOnlineGuess(){
+ if(!onlineMode||!guessPoint||onlineGuessSubmitted)return;
+ $('guess').disabled=true;locked=true;
+ try{
+  const {data,error}=await supabaseClient.rpc('submit_game_guess',{p_code:onlineRoomCode,p_token:onlinePlayerToken,p_lat:guessPoint.lat,p_lng:guessPoint.lng});
+  if(error)throw error;
+  onlineGuessSubmitted=true;
+  $('result').textContent='Tahminin kaydedildi! '+Number(data.points).toLocaleString('tr-TR')+' puan. Diğer oyuncular bekleniyor.';
+  setStatus('Tahmin gönderildi. Sonuç, herkes tahminini gönderince açıklanacak.');
+  await pollOnlineState();
+ }catch(e){locked=false;$('guess').disabled=false;$('result').textContent='Tahmin gönderilemedi: '+e.message}
+}
+$('createRoom').onclick=createOnlineRoom;
+$('joinRoom').onclick=joinOnlineRoom;
+$('hostStartRound').onclick=hostStartOnlineRound;
+window.addEventListener('beforeunload',stopOnlinePolling);
 </script></body></html>
