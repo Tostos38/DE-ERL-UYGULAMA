@@ -258,7 +258,7 @@ $('signUpBtn').onclick=async()=>{
  if(!email||password.length<8){setOnlineStatus('Geçerli e-posta ve en az 8 karakterli şifre gir.');return}
  $('signUpBtn').disabled=true;
  try{
-  const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{nickname}}});
+  const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{nickname},emailRedirectTo:window.location.origin}});
   if(error)throw error;
   if(data.session){currentUser=data.user;updateAuthUI();setOnlineStatus('Hesabın oluşturuldu. Şimdi Hemen eşleş düğmesine bas!')}
   else setOnlineStatus('Kayıt isteği alındı. E-postana gelen doğrulama bağlantısını aç, ardından giriş yap.');
