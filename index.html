@@ -199,8 +199,9 @@ function randomGlobalTarget(){
 }
 function shufflePool(){const source=places;return source.map(x=>({...x,name:'Rastgele konum'})).sort(()=>Math.random()-.5)}
 async function findImage(place){
- const jitterLat=(Math.random()-.5)*0.018;
- const jitterLng=(Math.random()-.5)*0.018;
+ const stableSeed=Math.abs(Math.sin(place.lat*917+place.lng*613));
+ const jitterLat=gameMode==='daily'?(stableSeed-.5)*0.018:(Math.random()-.5)*0.018;
+ const jitterLng=gameMode==='daily'?(Math.abs(Math.sin(place.lng*733+place.lat*419))-.5)*0.018:(Math.random()-.5)*0.018;
  const targetLat=Math.max(-85,Math.min(85,place.lat+jitterLat));
  const targetLng=place.lng+jitterLng;
  const half=0.0025;
@@ -217,7 +218,7 @@ async function findImage(place){
  const unique=[...new Map(candidates.map(x=>[String(x.id),x])).values()];
  const panos=unique.filter(x=>x.is_pano);
  const pool=panos.length?panos:unique;
- return pool[Math.floor(Math.random()*pool.length)];
+ return gameMode==='daily'?[...pool].sort((a,b)=>String(a.id).localeCompare(String(b.id)))[0]:pool[Math.floor(Math.random()*pool.length)];
 }
 function distanceKm(lat1,lon1,lat2,lon2){const R=6371,toRad=x=>x*Math.PI/180;const dLat=toRad(lat2-lat1),dLon=toRad(lon2-lon1);const a=Math.sin(dLat/2)**2+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(a))}
 function destroyViewer(){if(viewer){try{viewer.remove()}catch(e){}viewer=null}}
@@ -233,7 +234,7 @@ async function startRound(){
   if(gameMode==='daily')place=dailyTargets[round]||dailyTargets[0];
   else if(gameMode==='streak')place=allKnownPlaces[Math.floor(Math.random()*allKnownPlaces.length)];
   else place=gameMode==='world'?randomGlobalTarget():(used.length?used.pop():shufflePool().pop());
-  $('country').textContent=place.country;
+  $('country').textContent=gameMode==='streak'?'🌍 Ülkeyi tahmin et':place.country;
   try{found=await findImage(place)}catch(e){stopClock();setStatus('Görüntü arama hatası: '+e.message);return}
   if(found)break;
  }
