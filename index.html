@@ -50,7 +50,7 @@ body:not(.playing) main{display:none}body:not(.playing) header .stats{display:no
 .social-muted{color:var(--muted);font-size:12px}
 @media(max-width:700px){.social-grid{grid-template-columns:1fr}.social-stats{grid-template-columns:repeat(3,1fr)}}
 
-.extra-hub{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.extra-card{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.extra-card h3{font-size:14px;margin:0 0 10px}.extra-card input,.extra-card textarea,.extra-card select{width:100%;margin:4px 0 8px;padding:9px;border-radius:8px;border:1px solid #38516e;background:#081321;color:#eef5ff}.extra-card textarea{min-height:64px;resize:vertical}.extra-actions{display:flex;gap:7px;flex-wrap:wrap}.extra-list{font-size:12px;color:var(--muted);max-height:210px;overflow:auto}.extra-list .social-row{gap:7px}.extra-wide{grid-column:1/-1}@media(max-width:700px){.extra-hub{grid-template-columns:1fr}.extra-wide{grid-column:auto}}</style>
+.extra-hub{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.extra-card{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.extra-card h3{font-size:14px;margin:0 0 10px}.extra-card input,.extra-card textarea,.extra-card select{width:100%;margin:4px 0 8px;padding:9px;border-radius:8px;border:1px solid #38516e;background:#081321;color:#eef5ff}.extra-card textarea{min-height:64px;resize:vertical}.extra-actions{display:flex;gap:7px;flex-wrap:wrap}.extra-list{font-size:12px;color:var(--muted);max-height:210px;overflow:auto}.extra-list .social-row{gap:7px}.extra-wide{grid-column:1/-1}@media(max-width:700px){.extra-hub{grid-template-columns:1fr}.extra-wide{grid-column:auto}}.next-feature-grid{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.next-feature-card{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.next-feature-card h3{font-size:14px;margin:0 0 9px}.next-feature-card input,.next-feature-card select,.next-feature-card textarea{width:100%;margin:4px 0 8px;padding:9px;border-radius:8px;border:1px solid #38516e;background:#081321;color:#eef5ff}.next-feature-card button{margin:3px 3px 3px 0}.next-feature-card .small-list{max-height:180px;overflow:auto;font-size:12px;color:var(--muted)}.next-feature-card .small-list>div{padding:7px 0;border-bottom:1px solid var(--line)}@media(max-width:700px){.next-feature-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <section id="homeScreen"><div class="home-top"><div class="home-logo">🌍 <b>TÜRK DÜNYASI <span>GEOGUESSR</span></b></div><nav class="home-nav"><button class="nav-active">ANA SAYFA</button><button data-start data-mode="daily">GÜNLÜK MEYDAN OKUMA</button><button data-start data-mode="world">KEŞFET</button><button id="onlineOpen">ARKADAŞLARLA OYNA</button><button id="socialOpen">SOSYAL MERKEZ</button></nav><div class="profile-chip" id="profileChip">🧭 Misafir</div></div><div class="home-layout"><aside class="home-sidebar"><div class="side-label">OYUN MODLARI</div><button class="side-link selected" data-start data-mode="world">🌐　Dünya Keşfi</button><button class="side-link" data-start data-mode="daily">📅　Günlük Meydan Okuma</button><button class="side-link" data-start data-mode="streak">🔥　Ülke Serisi</button><button class="side-link" data-start>⚔️　Bilge Bot ile Düello</button><div class="side-divider"></div><div class="side-label">TÜRK DÜNYASI</div><button class="side-link" data-start data-mode="turk">🗺️　Türk Dünyası</button><button class="side-link" data-start data-mode="turk">🏙️　Türkiye Sokakları</button><button class="side-link" id="onlineSide">👥　Arkadaşlarla Oyna</button><button class="side-link" id="socialSide">🏅　Sosyal Merkez</button></aside><div class="home-content"><div class="welcome-row"><div><div class="eyebrow">YENİ BİR YOLCULUK BAŞLIYOR</div><h1>Dünyayı keşfet. <span>Tahminini yap.</span></h1><p>Türk dünyasından dünyanın dört bir yanına uzanan gerçek sokak görüntülerini keşfet.</p></div><div class="welcome-compass">🧭</div></div><div class="mode-grid"><button class="mode-card" data-start data-mode="world"><div class="mode-art globe-art">🌍</div><div class="mode-copy"><span class="mode-kicker">TEK OYUNCULU</span><h2>Keşif Modu</h2><p>Dünyanın her yerinden mahalle, cadde, köy yolu ve sıradan sokakları keşfet.</p><b>KEŞFET　→</b></div></button><button class="mode-card" data-start data-mode="daily"><div class="mode-art daily-art">⚡</div><div class="mode-copy"><span class="mode-kicker">HER GÜN YENİ BİR KONUM</span><h2>Günlük Meydan Okuma</h2><p>Bugünün konumunu tahmin et, puanını yükselt.</p><b>OYNA　→</b></div></button><button class="mode-card" data-start data-mode="world"><div class="mode-art duel-art">🏆</div><div class="mode-copy"><span class="mode-kicker">REKABETÇİ</span><h2>Bilge Bot ile Düello</h2><p>Her turda botla yarış, dayanıklılığını koru.</p><b>DÜELLOYA BAŞLA　→</b></div></button><button class="mode-card extra-mode" data-start data-mode="daily"><div class="mode-art daily-art">📅</div><div class="mode-copy"><span class="mode-kicker">HER GÜN YENİ 5 KONUM</span><h2>Günlük Meydan Okuma</h2><p>Herkes için aynı günlük rota. Beş turda en yüksek puanı topla.</p><b>GÜNLÜĞÜ OYNA　→</b></div></button><button class="mode-card extra-mode" data-start data-mode="streak"><div class="mode-art world-art">🔥</div><div class="mode-copy"><span class="mode-kicker">ÜLKE BİLGİNİ DENE</span><h2>Ülke Serisi</h2><p>Sokak görüntüsünün hangi ülkede olduğunu seç. Kaç doğru yapabileceksin?</p><b>SERİYİ BAŞLAT　→</b></div></button></div><div id="onlinePanel" class="setup" style="display:none">
@@ -145,6 +145,70 @@ body:not(.playing) main{display:none}body:not(.playing) header .stats{display:no
     <div class="extra-card extra-wide">
       <h3>📅 Günlük görevler</h3><div id="dailyMissionList" class="extra-list">Görevler hazırlanıyor...</div>
       <p class="social-muted">Görev ilerlemesi, oyun geçmişi ve başarımlarınla hesaplanır.</p>
+    </div>
+  </div>
+
+  <div class="next-feature-grid">
+    <div class="next-feature-card">
+      <h3>🟢 Canlı arkadaş durumu</h3>
+      <div id="presenceList" class="small-list">Durumlar yükleniyor...</div>
+      <button class="btn secondary" id="presenceRefresh">Durumları yenile</button>
+    </div>
+    <div class="next-feature-card">
+      <h3>🏆 Sezon ligi</h3>
+      <div id="seasonSummary" class="small-list">Sezon puanların yükleniyor...</div>
+      <p class="social-muted">Puanına göre Bronz, Gümüş, Altın, Elmas veya Şampiyon ligi.</p>
+    </div>
+    <div class="next-feature-card">
+      <h3>🧭 Hata yaptığın ülkelerde antrenman</h3>
+      <div id="mistakeList" class="small-list">Yanlış cevap verdiğin ülkeler burada listelenir.</div>
+      <button class="btn secondary" id="practiceMistakes">Hata ülkelerini çalış</button>
+    </div>
+    <div class="next-feature-card">
+      <h3>🎬 Maç tekrarları</h3>
+      <div id="replayList" class="small-list">Tamamlanan maçların tur kayıtları.</div>
+    </div>
+    <div class="next-feature-card">
+      <h3>🪪 Profil görünümü</h3>
+      <select id="profileAvatar"><option>🧭</option><option>🌍</option><option>🏔️</option><option>🚀</option><option>🦅</option><option>🏆</option></select>
+      <input id="profileTitle" maxlength="24" placeholder="Profil unvanı (ör. Kaşif)">
+      <button class="btn" id="saveProfileLook">Profili kaydet</button>
+    </div>
+    <div class="next-feature-card">
+      <h3>🛡️ Oyuncu güvenliği</h3>
+      <input id="moderationNickname" maxlength="20" placeholder="Oyuncu adı">
+      <select id="reportReason"><option value="spam">Spam</option><option value="harassment">Rahatsız edici davranış</option><option value="cheating">Hile şüphesi</option><option value="inappropriate_name">Uygunsuz oyuncu adı</option><option value="other">Diğer</option></select>
+      <input id="reportDetails" maxlength="500" placeholder="Açıklama (isteğe bağlı)">
+      <button class="btn secondary" id="reportPlayer">Bildir</button>
+      <button class="btn secondary" id="blockPlayer">Engelle</button>
+      <div id="blockedList" class="small-list"></div>
+    </div>
+    <div class="next-feature-card">
+      <h3>⚙️ Kontrol ve görüntü ayarları</h3>
+      <label>Harita yakınlaştırma</label>
+      <select id="mapZoomSetting"><option value="2">Uzak</option><option value="4" selected>Normal</option><option value="6">Yakın</option></select>
+      <label>Ses</label>
+      <select id="soundSetting"><option value="on">Açık</option><option value="off">Kapalı</option></select>
+      <label>Tahmin kısayolu</label>
+      <select id="guessKeySetting"><option value="Enter">Enter</option><option value="Space">Boşluk</option><option value="g">G</option></select>
+      <button class="btn" id="saveGameSettings">Ayarları kaydet</button>
+    </div>
+    <div class="next-feature-card">
+      <h3>🎉 Arkadaş daveti ve etkinlikler</h3>
+      <select id="inviteFriend"><option value="">Arkadaş seç</option></select>
+      <button class="btn" id="sendPartyInvite">Arkadaşına davet gönder</button>
+      <div id="partyInviteList" class="small-list"></div>
+    </div>
+    <div class="next-feature-card">
+      <h3>🤝 Kulüp görevleri ve anketleri</h3>
+      <select id="clubForMission"><option value="">Kulübünü seç</option></select>
+      <input id="clubMissionTitle" maxlength="100" placeholder="Görev: Örn. 5 oyun tamamla">
+      <input id="clubMissionTarget" type="number" min="1" max="1000" value="5">
+      <button class="btn secondary" id="createClubMission">Görev oluştur</button>
+      <input id="clubPollQuestion" maxlength="180" placeholder="Anket sorusu">
+      <input id="clubPollOptions" maxlength="250" placeholder="Seçenekler, virgülle ayır">
+      <button class="btn secondary" id="createClubPoll">Anket oluştur</button>
+      <div id="clubMissionPollList" class="small-list"></div>
     </div>
   </div>
   <p id="socialStatus" class="social-muted" style="margin:12px 0 0">Sosyal özellikler için hesabına giriş yapmalısın.</p>
@@ -256,6 +320,7 @@ document.querySelectorAll('[data-start]').forEach(el=>el.addEventListener('click
 let map=L.map('map',{worldCopyJump:true}).setView([20,0],2);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);window.addEventListener('resize',()=>map.invalidateSize({debounceMoveend:true}));
 let guessMarker=null,answerMarker=null,guessPoint=null,current=null,round=0,score=0,botScore=0,youHp=6000,botHp=6000,used=[],locked=false,viewer=null,token='',timeLeft=25,timerId=null,leaguePoints=Number(localStorage.getItem('tdg_league_points')||0),pendingBattle=null;
+let gameReplayRounds=[];let presenceTimer=null;
 const SUPABASE_URL='https://cuxqfnaijbrtfrvgbqgs.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1eHFmbmFpamJydGZydmdicWdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1MzExMzksImV4cCI6MjExMzEwNzEzOX0.XdKDdeN9eZrPQeygv9qaBfJ1a8ApKLO18A-Omz6GjFM';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -337,9 +402,9 @@ async function startRound(){
  updateModeBanner();
 }
 function finishRound(hasGuess){if(!current||locked)return;locked=true;const km=hasGuess&&guessPoint?distanceKm(current.lat,current.lng,guessPoint.lat,guessPoint.lng):Infinity;const pts=Number.isFinite(km)?Math.max(0,Math.round(5000*Math.exp(-km/1500))):0;pendingBattle={km,pts,hasGuess};$('guess').disabled=true;$('next').disabled=true;setStatus('Tahminin gönderildi! 🤖 Bilge Bot cevap hazırlıyor. Rakibin 25 saniyesi başladı.');$('result').textContent='Senin tur puanın: '+pts.toLocaleString('tr-TR')+' • Rakibin cevabı bekleniyor…';startClock()}
-function resolveBattle(){if(!pendingBattle||!current)return;const {km,pts,hasGuess}=pendingBattle;pendingBattle=null;const mode=$('difficulty').value;const botPts=Math.max(0,Math.min(5000,Math.round(5000*((mode==='easy'?.42:mode==='hard'?.78:.62)+(Math.random()*.24-.12)))));score+=pts;botScore+=botPts;round++;let damage=0;if(pts>botPts){damage=pts-botPts;botHp=Math.max(0,botHp-damage)}else if(botPts>pts){damage=botPts-pts;youHp=Math.max(0,youHp-damage)}$('round').textContent=round;$('score').textContent=score.toLocaleString('tr-TR');answerMarker=L.marker([current.lat,current.lng],{title:'Gerçek konum'}).addTo(map).bindPopup('📍 '+current.country+' • '+current.site).openPopup();if(hasGuess&&guessPoint)map.fitBounds(L.latLngBounds([current.lat,current.lng],guessPoint).pad(.25));else map.setView([current.lat,current.lng],5);const battle=pts>botPts?'Sen turu kazandın! Rakibin '+damage+' dayanıklılığı azaldı.':botPts>pts?'Bilge Bot turu kazandı! Senin '+damage+' dayanıklılığın azaldı.':'Tur berabere! Hasar yok.';$('result').innerHTML='<b class="historic">📍 Rastgele konum bulundu</b><br>'+current.site+'<br>'+current.country+'<br>Uzaklık: '+(Number.isFinite(km)?Math.round(km)+' km':'Tahmin yok')+'<br><b>Sen: '+pts.toLocaleString('tr-TR')+' puan</b> · <b>Bilge Bot: '+botPts.toLocaleString('tr-TR')+' puan</b><br><br><b>'+battle+'</b>'+(youHp<=0||botHp<=0?'<br><br>🏁 '+(botHp<=0?'KAZANDIN! 🏆':'Bilge Bot kazandı. Rövanşa hazır ol!'):'');setStatus(youHp<=0||botHp<=0?'Düello sona erdi! Yeni oyun ile tekrar başlayabilirsin.':'Sonraki konuma geçmek için düğmeye bas.');$('timer').textContent='Tur bitti';$('headerTime').textContent='--';$('next').disabled=youHp<=0||botHp<=0;$('guess').disabled=true;if(youHp<=0||botHp<=0){recordGameOnce();leaguePoints=Math.max(0,leaguePoints+(botHp<=0?100:youHp<=0?-50:0));localStorage.setItem('tdg_league_points',String(leaguePoints))}if(gameMode==='daily'&&round>=5){recordGameOnce();const best=Math.max(Number(localStorage.getItem('tdg_daily_best')||0),score);localStorage.setItem('tdg_daily_best',String(best));setStatus('🏁 Günlük meydan okuma tamamlandı! Toplam puanın: '+score.toLocaleString('tr-TR')+' · En iyi skorun: '+best.toLocaleString('tr-TR'));$('result').innerHTML='<b>Günlük meydan okuma tamamlandı!</b><br>5 turun toplam puanı: '+score.toLocaleString('tr-TR')+'<br>En iyi skorun: '+best.toLocaleString('tr-TR');}
+function resolveBattle(){if(!pendingBattle||!current)return;const {km,pts,hasGuess}=pendingBattle;gameReplayRounds.push({round_number:round+1,country:current.country,site:current.site||'',answer_lat:Number(current.lat),answer_lng:Number(current.lng),guess_lat:hasGuess&&guessPoint?Number(guessPoint.lat):null,guess_lng:hasGuess&&guessPoint?Number(guessPoint.lng):null,points:pts,distance_km:Number.isFinite(km)?km:null});pendingBattle=null;const mode=$('difficulty').value;const botPts=Math.max(0,Math.min(5000,Math.round(5000*((mode==='easy'?.42:mode==='hard'?.78:.62)+(Math.random()*.24-.12)))));score+=pts;botScore+=botPts;round++;let damage=0;if(pts>botPts){damage=pts-botPts;botHp=Math.max(0,botHp-damage)}else if(botPts>pts){damage=botPts-pts;youHp=Math.max(0,youHp-damage)}$('round').textContent=round;$('score').textContent=score.toLocaleString('tr-TR');answerMarker=L.marker([current.lat,current.lng],{title:'Gerçek konum'}).addTo(map).bindPopup('📍 '+current.country+' • '+current.site).openPopup();if(hasGuess&&guessPoint)map.fitBounds(L.latLngBounds([current.lat,current.lng],guessPoint).pad(.25));else map.setView([current.lat,current.lng],5);const battle=pts>botPts?'Sen turu kazandın! Rakibin '+damage+' dayanıklılığı azaldı.':botPts>pts?'Bilge Bot turu kazandı! Senin '+damage+' dayanıklılığın azaldı.':'Tur berabere! Hasar yok.';$('result').innerHTML='<b class="historic">📍 Rastgele konum bulundu</b><br>'+current.site+'<br>'+current.country+'<br>Uzaklık: '+(Number.isFinite(km)?Math.round(km)+' km':'Tahmin yok')+'<br><b>Sen: '+pts.toLocaleString('tr-TR')+' puan</b> · <b>Bilge Bot: '+botPts.toLocaleString('tr-TR')+' puan</b><br><br><b>'+battle+'</b>'+(youHp<=0||botHp<=0?'<br><br>🏁 '+(botHp<=0?'KAZANDIN! 🏆':'Bilge Bot kazandı. Rövanşa hazır ol!'):'');setStatus(youHp<=0||botHp<=0?'Düello sona erdi! Yeni oyun ile tekrar başlayabilirsin.':'Sonraki konuma geçmek için düğmeye bas.');$('timer').textContent='Tur bitti';$('headerTime').textContent='--';$('next').disabled=youHp<=0||botHp<=0;$('guess').disabled=true;if(youHp<=0||botHp<=0){recordGameOnce();leaguePoints=Math.max(0,leaguePoints+(botHp<=0?100:youHp<=0?-50:0));localStorage.setItem('tdg_league_points',String(leaguePoints))}if(gameMode==='daily'&&round>=5){recordGameOnce();const best=Math.max(Number(localStorage.getItem('tdg_daily_best')||0),score);localStorage.setItem('tdg_daily_best',String(best));setStatus('🏁 Günlük meydan okuma tamamlandı! Toplam puanın: '+score.toLocaleString('tr-TR')+' · En iyi skorun: '+best.toLocaleString('tr-TR'));$('result').innerHTML='<b>Günlük meydan okuma tamamlandı!</b><br>5 turun toplam puanı: '+score.toLocaleString('tr-TR')+'<br>En iyi skorun: '+best.toLocaleString('tr-TR');}
 refreshRanks()}
-$('newGame').onclick=()=>{stopClock();round=0;score=0;botScore=0;gameRecorded=false;youHp=6000;botHp=6000;pendingBattle=null;locked=false;countryStreak=0;if(gameMode==='daily')prepareDailyTargets();used=shufflePool();$('round').textContent='0';$('score').textContent='0';$('guess').style.display=gameMode==='streak'?'none':'inline-block';$('next').disabled=true;updateModeBanner();refreshRanks();startRound()};
+$('newGame').onclick=()=>{gameReplayRounds=[];stopClock();round=0;score=0;botScore=0;gameRecorded=false;youHp=6000;botHp=6000;pendingBattle=null;locked=false;countryStreak=0;if(gameMode==='daily')prepareDailyTargets();used=shufflePool();$('round').textContent='0';$('score').textContent='0';$('guess').style.display=gameMode==='streak'?'none':'inline-block';$('next').disabled=true;updateModeBanner();refreshRanks();startRound()};
 $('guess').onclick=async()=>{if(!current||!guessPoint||locked)return;if(onlineMode){await submitOnlineGuess();return}finishRound(true)};
 $('next').onclick=()=>{if(onlineMode)return;if(youHp<=0||botHp<=0||(gameMode==='daily'&&round>=5))return;startRound()};
 $('difficulty').onchange=()=>{if(current&&!locked){setStatus('Zorluk değişti. Tahminini haritada işaretleyebilirsin.')}};
@@ -368,9 +433,14 @@ async function recordGameOnce(){
  if(gameRecorded||!currentUser||onlineMode)return;
  gameRecorded=true;
  try{
-  const {error}=await supabaseClient.rpc('record_game_result',{p_mode:gameMode,p_score:score});
+  const {data:historyId,error}=await supabaseClient.rpc('record_game_result',{p_mode:gameMode,p_score:score});
   if(error)throw error;
-  if($('socialPanel').style.display==='block')await loadSocialHub();
+  if(historyId&&gameReplayRounds.length){
+   const replayRows=gameReplayRounds.map(r=>({...r,game_history_id:historyId,user_id:currentUser.id}));
+   const replayResult=await supabaseClient.from('game_replay_rounds').insert(replayRows);
+   if(replayResult.error)console.warn('Maç tekrarı kaydedilemedi:',replayResult.error.message);
+  }
+  if($('socialPanel').style.display==='block'){await loadSocialHub();await loadNextFeatures();}
  }catch(e){console.warn('Oyun sonucu kaydedilemedi:',e.message);gameRecorded=false;}
 }
 function showSocialPanel(){
@@ -380,6 +450,7 @@ function showSocialPanel(){
  $('socialPanel').scrollIntoView({behavior:'smooth',block:'start'});
  loadSocialHub();
  loadExtraHub().catch(e=>console.warn('Ek özellikler yüklenemedi:',e.message));
+ loadNextFeatures().catch(e=>console.warn('Yeni özellikler yüklenemedi:',e.message));
 }
 $('socialOpen').onclick=showSocialPanel;
 $('socialSide').onclick=showSocialPanel;
@@ -400,7 +471,7 @@ async function loadSocialHub(){
   const friendIds=(friendRes.data||[]).map(x=>x.friend_id);
   let friends=[];
   if(friendIds.length){const q=await supabaseClient.from('profiles').select('id,nickname,total_score').in('id',friendIds);if(q.error)throw q.error;friends=q.data||[];}
-  $('myFriendsList').innerHTML=friends.length?friends.map(x=>'<div class="social-row"><span>🧭 '+escapeOnlineText(x.nickname)+'</span><b>'+Number(x.total_score||0).toLocaleString('tr-TR')+' puan</b></div>').join(''):'Henüz arkadaşın yok. Oyuncu adıyla arkadaş ekleyebilirsin.';
+  $('myFriendsList').innerHTML=friends.length?friends.map(x=>'<div class="social-row"><span>🧭 '+escapeOnlineText(x.nickname)+'</span><span><b>'+Number(x.total_score||0).toLocaleString('tr-TR')+' puan</b> <button class="btn secondary" data-friend-invite="'+x.id+'">Davet</button></span></div>').join(''):'Henüz arkadaşın yok. Oyuncu adıyla arkadaş ekleyebilirsin.';
   const reqs=requestRes.data||[];
   let senders=[];
   if(reqs.length){const q=await supabaseClient.from('profiles').select('id,nickname').in('id',reqs.map(x=>x.sender_id));if(q.error)throw q.error;senders=q.data||[];}
@@ -492,7 +563,7 @@ $('saveNewPasswordBtn').onclick=async()=>{
 async function refreshAuth(){
  const {data,error}=await supabaseClient.auth.getSession();
  if(error)throw error;
- currentUser=data.session?.user||null;updateAuthUI();if(currentUser&&$('socialPanel').style.display==='block')loadSocialHub();
+ currentUser=data.session?.user||null;updateAuthUI();syncPresenceLoop();if(currentUser&&$('socialPanel').style.display==='block'){loadSocialHub();loadExtraHub();loadNextFeatures();}
 }
 $('signUpBtn').onclick=async()=>{
  const email=$('authEmail').value.trim(),password=$('authPassword').value,nickname=$('authNickname').value.trim();
@@ -637,7 +708,7 @@ async function submitOnlineGuess(){
  }catch(e){locked=false;$('guess').disabled=false;$('result').textContent='Tahmin gönderilemedi: '+e.message}
 }
 supabaseClient.auth.onAuthStateChange((event,session)=>{
- currentUser=session?.user||null;updateAuthUI();
+ currentUser=session?.user||null;updateAuthUI();syncPresenceLoop();
  if(event==='PASSWORD_RECOVERY'){
   $('passwordRecoveryPanel').style.display='block';
   setOnlineStatus('Yeni şifreni belirle.');
@@ -722,5 +793,125 @@ $('chatSend').addEventListener('click',async()=>{
  $('socialStatus').textContent=r.error?'Mesaj gönderilemedi: '+r.error.message:'Mesaj gönderildi.';
  if(!r.error){$('chatText').value='';loadChat();}
 });
+
+
+async function setPlayerPresence(){
+ if(!currentUser)return;
+ const status=document.body.classList.contains('playing')?'in_game':'online';
+ const r=await supabaseClient.from('player_presence').upsert({user_id:currentUser.id,status,game_mode:status==='in_game'?gameMode:null,last_seen:new Date().toISOString()});
+ if(r.error)console.warn('Durum güncellenemedi:',r.error.message);
+}
+async function loadNextFeatures(){
+ if(!currentUser)return;
+ const safe=(v)=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const [friends,season,mistakes,replays,blocked,invites,look,clubs]=await Promise.all([
+  supabaseClient.from('friendships').select('friend_id').eq('user_id',currentUser.id),
+  supabaseClient.from('season_stats').select('season_key,points,games_played').eq('user_id',currentUser.id).order('season_key',{ascending:false}).limit(1).maybeSingle(),
+  supabaseClient.from('country_mistakes').select('country').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100),
+  supabaseClient.from('game_replay_rounds').select('game_history_id,round_number,country,site,points,distance_km,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100),
+  supabaseClient.from('user_blocks').select('blocked_id').eq('blocker_id',currentUser.id),
+  supabaseClient.from('party_invites').select('id,sender_id,receiver_id,status,created_at').or('sender_id.eq.'+currentUser.id+',receiver_id.eq.'+currentUser.id).order('created_at',{ascending:false}).limit(10),
+  supabaseClient.from('profile_customizations').select('avatar,title').eq('user_id',currentUser.id).maybeSingle(),
+  supabaseClient.from('clubs').select('id,name').order('created_at',{ascending:false}).limit(30)
+ ]);
+ for(const r of [friends,season,mistakes,replays,blocked,invites,look,clubs])if(r.error){console.warn('Sosyal özellik:',r.error.message);}
+ const ids=(friends.data||[]).map(x=>x.friend_id);
+ let friendProfiles=[];
+ if(ids.length){const q=await supabaseClient.from('profiles').select('id,nickname').in('id',ids);if(!q.error)friendProfiles=q.data||[];}
+ const fillFriends='<option value="">Arkadaş seç</option>'+friendProfiles.map(x=>'<option value="'+x.id+'">'+safe(x.nickname)+'</option>').join('');
+ $('inviteFriend').innerHTML=fillFriends;
+ $('chatFriend').innerHTML=fillFriends;
+ const presenceIds=ids.concat([currentUser.id]);
+ const pr=await supabaseClient.from('player_presence').select('user_id,status,game_mode,last_seen').in('user_id',presenceIds);
+ const pmap=new Map((pr.data||[]).map(x=>[x.user_id,x]));
+ $('presenceList').innerHTML=friendProfiles.length?friendProfiles.map(x=>{const p=pmap.get(x.id),online=p&&Date.now()-new Date(p.last_seen).getTime()<90000;return '<div>'+safe(x.nickname)+' · '+(online?(p.status==='in_game'?'🎮 Oyunda':'🟢 Çevrim içi'):'⚫ Çevrim dışı')+(online&&p.game_mode?' · '+safe(p.game_mode):'')+'</div>';}).join(''):'Arkadaş eklediğinde çevrim içi durumları burada görünür.';
+ const pts=Number(season.data?.points||0),tier=pts>=50000?'Şampiyon':pts>=25000?'Elmas':pts>=10000?'Altın':pts>=3000?'Gümüş':'Bronz';
+ $('seasonSummary').innerHTML='<div>Sezon: '+safe(season.data?.season_key||'Yeni sezon')+'</div><div>Sezon puanı: <b>'+pts.toLocaleString('tr-TR')+'</b></div><div>Lig: <b>'+tier+'</b></div><div>Oynanan maç: '+Number(season.data?.games_played||0)+'</div>';
+ const counts={};(mistakes.data||[]).forEach(x=>counts[x.country]=(counts[x.country]||0)+1);
+ const miss=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+ $('mistakeList').innerHTML=miss.length?miss.slice(0,12).map(x=>'<div>'+safe(x[0])+' · '+x[1]+' hata</div>').join(''):'Henüz yanlış ülke cevabın kaydedilmedi.';
+ const groups={};(replays.data||[]).forEach(x=>(groups[x.game_history_id]??=[]).push(x));
+ $('replayList').innerHTML=Object.keys(groups).length?Object.entries(groups).map(([id,rs])=>'<details><summary>Maç · '+rs.length+' tur · '+rs.reduce((a,x)=>a+Number(x.points||0),0).toLocaleString('tr-TR')+' puan</summary>'+rs.sort((a,b)=>a.round_number-b.round_number).map(x=>'<div>Tur '+x.round_number+': '+safe(x.country)+' · '+Number(x.points).toLocaleString('tr-TR')+' puan'+(x.distance_km!==null?' · '+Math.round(x.distance_km)+' km':'')+'</div>').join('')+'</details>').join(''):'Henüz kaydedilmiş maç tekrarı yok. Yeni bir Bilge Bot maçını tamamla.';
+ $('blockedList').innerHTML=(blocked.data||[]).length?'<div>Engellenen oyuncu sayısı: '+blocked.data.length+'</div>':'Engellenen oyuncu yok.';
+ $('partyInviteList').innerHTML=(invites.data||[]).map(x=>'<div>'+ (x.sender_id===currentUser.id?'Gönderildi':'Gelen davet') +' · '+safe(x.status)+'</div>').join('')||'Henüz davet yok.';
+ if(look.data){$('profileAvatar').value=look.data.avatar;$('profileTitle').value=look.data.title;}
+ $('clubForMission').innerHTML='<option value="">Kulübünü seç</option>'+(clubs.data||[]).map(x=>'<option value="'+x.id+'">'+safe(x.name)+'</option>').join('');
+ const cm=await supabaseClient.from('club_missions').select('id,club_id,title,target,created_at').order('created_at',{ascending:false}).limit(20);
+ const cp=await supabaseClient.from('club_polls').select('id,club_id,question,options,created_at').order('created_at',{ascending:false}).limit(20);
+ $('clubMissionPollList').innerHTML=[...(cm.data||[]).map(x=>'<div>🎯 '+safe(x.title)+' · hedef '+x.target+'</div>'),...(cp.data||[]).map(x=>'<div>📊 '+safe(x.question)+' · '+(x.options||[]).map(safe).join(' / ')+'</div>')].join('')||'Kulüp görevi ve anketleri burada görünür.';
+ const pending=(invites.data||[]).filter(x=>x.receiver_id===currentUser.id&&x.status==='pending');
+ if(pending.length)$('partyInviteList').innerHTML+=pending.map(x=>'<button class="btn secondary" data-accept-party="'+x.id+'">Davet bildirimi alındı</button>').join('');
+}
+$('presenceRefresh').onclick=loadNextFeatures;
+$('reportPlayer').onclick=async()=>{
+ const nickname=$('moderationNickname').value.trim();if(!nickname)return;
+ const q=await supabaseClient.from('profiles').select('id').eq('nickname',nickname).maybeSingle();
+ if(q.error||!q.data){$('socialStatus').textContent='Oyuncu bulunamadı.';return;}
+ if(q.data.id===currentUser.id){$('socialStatus').textContent='Kendini bildiremezsin.';return;}
+ const r=await supabaseClient.from('player_reports').insert({reporter_id:currentUser.id,reported_id:q.data.id,reason:$('reportReason').value,details:$('reportDetails').value.trim()});
+ $('socialStatus').textContent=r.error?'Bildirim gönderilemedi: '+r.error.message:'Bildirim moderasyon kuyruğuna gönderildi.';
+};
+$('blockPlayer').onclick=async()=>{
+ const nickname=$('moderationNickname').value.trim();if(!nickname)return;
+ const q=await supabaseClient.from('profiles').select('id').eq('nickname',nickname).maybeSingle();
+ if(q.error||!q.data||q.data.id===currentUser.id){$('socialStatus').textContent='Geçerli bir oyuncu adı yaz.';return;}
+ const r=await supabaseClient.from('user_blocks').insert({blocker_id:currentUser.id,blocked_id:q.data.id});
+ $('socialStatus').textContent=r.error?'Engellenemedi: '+r.error.message:'Oyuncu engellendi. Sohbet mesajları karşılıklı gizlendi.';loadNextFeatures();
+};
+$('saveProfileLook').onclick=async()=>{
+ const r=await supabaseClient.from('profile_customizations').upsert({user_id:currentUser.id,avatar:$('profileAvatar').value,title:$('profileTitle').value.trim()||'Gezgin',cover:'🌍'});
+ $('socialStatus').textContent=r.error?'Profil görünümü kaydedilemedi: '+r.error.message:'Profil görünümün kaydedildi.';
+};
+$('saveGameSettings').onclick=async()=>{
+ const settings={mapZoom:Number($('mapZoomSetting').value),sound:$('soundSetting').value,guessKey:$('guessKeySetting').value};
+ localStorage.setItem('tdg_game_settings',JSON.stringify(settings));
+ const r=await supabaseClient.from('player_settings').upsert({user_id:currentUser.id,settings});
+ if(r.error){$('socialStatus').textContent='Ayarlar cihazda kaydedildi; hesaba eşitlenemedi: '+r.error.message;return;}
+ $('socialStatus').textContent='Oyun ayarların kaydedildi.';
+};
+$('sendPartyInvite').onclick=async()=>{
+ const receiver=$('inviteFriend').value;if(!receiver)return;
+ const r=await supabaseClient.from('party_invites').insert({sender_id:currentUser.id,receiver_id:receiver});
+ $('socialStatus').textContent=r.error?'Davet gönderilemedi: '+r.error.message:'Arkadaşına oyun daveti bildirimi gönderildi. (Canlı özel oda bağlantısı henüz tamamlanmadı.)';loadNextFeatures();
+};
+$('myFriendsList').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-friend-invite]');if(!b)return;
+ const r=await supabaseClient.from('party_invites').insert({sender_id:currentUser.id,receiver_id:b.dataset.friendInvite});
+ $('socialStatus').textContent=r.error?'Davet gönderilemedi: '+r.error.message:'Davet bildirimi gönderildi. Canlı oda bağlantısı sonraki aşamada.';loadNextFeatures();
+});
+$('partyInviteList').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-accept-party]');if(!b)return;
+ const r=await supabaseClient.from('party_invites').update({status:'accepted'}).eq('id',b.dataset.acceptParty).eq('receiver_id',currentUser.id);
+ $('socialStatus').textContent=r.error?'Davet yanıtlanamadı: '+r.error.message:'Davet kabul edildi. Canlı oda bağlantısı henüz tamamlanmadı.';loadNextFeatures();
+});
+$('practiceMistakes').onclick=async()=>{
+ const r=await supabaseClient.from('country_mistakes').select('country').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);
+ const unique=[...new Set((r.data||[]).map(x=>x.country))];
+ if(!unique.length){$('socialStatus').textContent='Önce Ülke Serisi modunda birkaç tahmin yap.';return;}
+ const options=unique.map(x=>allKnownPlaces.find(p=>p.country===x)).filter(Boolean);
+ if(!options.length){$('socialStatus').textContent='Antrenman için uygun konum bulunamadı.';return;}
+ const pick=options[Math.floor(Math.random()*options.length)];
+ $('socialStatus').textContent='Antrenman hedefi: '+pick.country+' · '+pick.site+'. Ülke Serisi modunu açıp tekrar çalışabilirsin.';
+ enterGame('streak');
+};
+$('createClubMission').onclick=async()=>{
+ const club=$('clubForMission').value,title=$('clubMissionTitle').value.trim(),target=Number($('clubMissionTarget').value);
+ if(!club||title.length<3||target<1||target>1000){$('socialStatus').textContent='Kulüp, görev adı ve geçerli hedef gerekli.';return;}
+ const r=await supabaseClient.from('club_missions').insert({club_id:club,title,target,created_by:currentUser.id});
+ $('socialStatus').textContent=r.error?'Görev oluşturulamadı: '+r.error.message:'Kulüp görevi oluşturuldu.';loadNextFeatures();
+};
+$('createClubPoll').onclick=async()=>{
+ const club=$('clubForMission').value,question=$('clubPollQuestion').value.trim(),options=$('clubPollOptions').value.split(',').map(x=>x.trim()).filter(Boolean);
+ if(!club||question.length<3||options.length<2||options.length>5){$('socialStatus').textContent='Anket için kulüp, soru ve 2-5 seçenek gerekli.';return;}
+ const r=await supabaseClient.from('club_polls').insert({club_id:club,question,options,created_by:currentUser.id});
+ $('socialStatus').textContent=r.error?'Anket oluşturulamadı: '+r.error.message:'Kulüp anketi oluşturuldu.';loadNextFeatures();
+};
+function syncPresenceLoop(){
+ if(presenceTimer)clearInterval(presenceTimer);
+ if(currentUser){setPlayerPresence();presenceTimer=setInterval(setPlayerPresence,45000);}
+}
+document.addEventListener('visibilitychange',()=>{if(currentUser)setPlayerPresence();});
+window.addEventListener('beforeunload',()=>{if(currentUser)supabaseClient.from('player_presence').update({status:'offline',last_seen:new Date().toISOString()}).eq('user_id',currentUser.id);});
+const oldAuthStateHandler=supabaseClient.auth.onAuthStateChange;
 
 </script></body></html>
