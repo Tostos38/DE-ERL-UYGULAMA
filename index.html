@@ -835,10 +835,13 @@ async function loadNextFeatures(){
  $('blockedList').innerHTML=(blocked.data||[]).length?'<div>Engellenen oyuncu sayısı: '+blocked.data.length+'</div>':'Engellenen oyuncu yok.';
  $('partyInviteList').innerHTML=(invites.data||[]).map(x=>'<div>'+ (x.sender_id===currentUser.id?'Gönderildi':'Gelen davet') +' · '+safe(x.status)+'</div>').join('')||'Henüz davet yok.';
  if(look.data){$('profileAvatar').value=look.data.avatar;$('profileTitle').value=look.data.title;}
- $('clubForMission').innerHTML='<option value="">Kulübünü seç</option>'+(clubs.data||[]).map(x=>'<option value="'+x.id+'">'+safe(x.name)+'</option>').join('');
+ const memberRows=await supabaseClient.from('club_members').select('club_id').eq('user_id',currentUser.id);
+ const memberIds=(memberRows.data||[]).map(x=>x.club_id);
+ const memberClubs=memberIds.length?await supabaseClient.from('clubs').select('id,name').in('id',memberIds):{data:[]};
+ $('clubForMission').innerHTML='<option value="">Kulübünü seç</option>'+(memberClubs.data||[]).map(x=>'<option value="'+x.id+'">'+safe(x.name)+'</option>').join('');
  const cm=await supabaseClient.from('club_missions').select('id,club_id,title,target,created_at').order('created_at',{ascending:false}).limit(20);
  const cp=await supabaseClient.from('club_polls').select('id,club_id,question,options,created_at').order('created_at',{ascending:false}).limit(20);
- $('clubMissionPollList').innerHTML=[...(cm.data||[]).map(x=>'<div>🎯 '+safe(x.title)+' · hedef '+x.target+'</div>'),...(cp.data||[]).map(x=>'<div>📊 '+safe(x.question)+' · '+(x.options||[]).map(safe).join(' / ')+'</div>')].join('')||'Kulüp görevi ve anketleri burada görünür.';
+ $('clubMissionPollList').innerHTML=[...(cm.data||[]).map(x=>'<div>🎯 '+safe(x.title)+' · hedef '+x.target+'</div>'),...(cp.data||[]).map(x=>'<div>📊 '+safe(x.question)+'<br>'+(x.options||[]).map((o,i)=>'<button class="btn secondary" data-poll-vote="'+x.id+'" data-option="'+i+'">'+safe(o)+'</button>').join('')+'</div>')].join('')||'Kulüp görevi ve anketleri burada görünür.';
  const pending=(invites.data||[]).filter(x=>x.receiver_id===currentUser.id&&x.status==='pending');
  if(pending.length)$('partyInviteList').innerHTML+=pending.map(x=>'<button class="btn secondary" data-accept-party="'+x.id+'">Davet bildirimi alındı</button>').join('');
 }
@@ -866,6 +869,7 @@ $('saveGameSettings').onclick=async()=>{
  const settings={mapZoom:Number($('mapZoomSetting').value),sound:$('soundSetting').value,guessKey:$('guessKeySetting').value};
  localStorage.setItem('tdg_game_settings',JSON.stringify(settings));
  const r=await supabaseClient.from('player_settings').upsert({user_id:currentUser.id,settings});
+ map.setZoom(settings.mapZoom);
  if(r.error){$('socialStatus').textContent='Ayarlar cihazda kaydedildi; hesaba eşitlenemedi: '+r.error.message;return;}
  $('socialStatus').textContent='Oyun ayarların kaydedildi.';
 };
@@ -894,6 +898,11 @@ $('practiceMistakes').onclick=async()=>{
  $('socialStatus').textContent='Antrenman hedefi: '+pick.country+' · '+pick.site+'. Ülke Serisi modunu açıp tekrar çalışabilirsin.';
  enterGame('streak');
 };
+$('clubMissionPollList').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-poll-vote]');if(!b)return;
+ const r=await supabaseClient.from('club_poll_votes').insert({poll_id:b.dataset.pollVote,user_id:currentUser.id,option_index:Number(b.dataset.option)});
+ $('socialStatus').textContent=r.error?'Oy kullanılamadı: '+r.error.message:'Anket oyun kaydedildi.';
+});
 $('createClubMission').onclick=async()=>{
  const club=$('clubForMission').value,title=$('clubMissionTitle').value.trim(),target=Number($('clubMissionTarget').value);
  if(!club||title.length<3||target<1||target>1000){$('socialStatus').textContent='Kulüp, görev adı ve geçerli hedef gerekli.';return;}
@@ -906,6 +915,23 @@ $('createClubPoll').onclick=async()=>{
  const r=await supabaseClient.from('club_polls').insert({club_id:club,question,options,created_by:currentUser.id});
  $('socialStatus').textContent=r.error?'Anket oluşturulamadı: '+r.error.message:'Kulüp anketi oluşturuldu.';loadNextFeatures();
 };
+
+try{
+ const saved=JSON.parse(localStorage.getItem('tdg_game_settings')||'{}');
+ if(saved.mapZoom){$('mapZoomSetting').value=String(saved.mapZoom);map.setZoom(Number(saved.mapZoom));}
+ if(saved.sound)$('soundSetting').value=saved.sound;
+ if(saved.guessKey)$('guessKeySetting').value=saved.guessKey;
+}catch{}
+document.addEventListener('keydown',e=>{
+ const tag=e.target?.tagName;
+ if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||e.repeat)return;
+ let s={};try{s=JSON.parse(localStorage.getItem('tdg_game_settings')||'{}')}catch{}
+ const key=s.guessKey||'Enter';
+ if((key==='Enter'&&e.key==='Enter')||(key==='Space'&&e.code==='Space')||(key==='g'&&e.key.toLowerCase()==='g')){
+  if(!$('guess').disabled&&$('guess').style.display!=='none'){e.preventDefault();$('guess').click();}
+ }
+});
+
 function syncPresenceLoop(){
  if(presenceTimer)clearInterval(presenceTimer);
  if(currentUser){setPlayerPresence();presenceTimer=setInterval(setPlayerPresence,45000);}
