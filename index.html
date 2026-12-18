@@ -379,6 +379,7 @@ function showSocialPanel(){
  $('socialPanel').style.display='block';
  $('socialPanel').scrollIntoView({behavior:'smooth',block:'start'});
  loadSocialHub();
+ loadExtraHub().catch(e=>console.warn('Ek özellikler yüklenemedi:',e.message));
 }
 $('socialOpen').onclick=showSocialPanel;
 $('socialSide').onclick=showSocialPanel;
@@ -691,7 +692,7 @@ $('createTournament').addEventListener('click',async()=>{
 });
 $('tournamentList').addEventListener('click',async e=>{
  const b=e.target.closest('[data-join-tour]');if(!b)return;
- const r=await supabaseClient.from('tournament_players').insert({tournament_id:b.dataset.joinTour,user_id:currentUser.id});
+ const r=await supabaseClient.rpc('join_tournament',{p_tournament_id:b.dataset.joinTour});
  $('socialStatus').textContent=r.error?'Turnuvaya katılınamadı: '+r.error.message:'Turnuvaya katılımın kaydedildi.';loadExtraHub();
 });
 $('createClub').addEventListener('click',async()=>{
@@ -708,10 +709,11 @@ $('clubList').addEventListener('click',async e=>{
  $('socialStatus').textContent=r.error?'Kulübe katılınamadı: '+r.error.message:'Kulübe katıldın.';loadExtraHub();
 });
 async function loadChat(){
+ const esc=(v)=>String(v??'').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]));
  const other=$('chatFriend').value;if(!other){$('chatMessages').textContent='Sohbet için arkadaş seç.';return;}
  const r=await supabaseClient.from('chat_messages').select('sender_id,body,created_at').or('and(sender_id.eq.'+currentUser.id+',receiver_id.eq.'+other+'),and(sender_id.eq.'+other+',receiver_id.eq.'+currentUser.id+')').order('created_at',{ascending:true}).limit(60);
  if(r.error){$('chatMessages').textContent='Sohbet yüklenemedi: '+r.error.message;return;}
- $('chatMessages').innerHTML=r.data.map(m=>'<div class="social-row"><span>'+(m.sender_id===currentUser.id?'Sen':'Arkadaş')+': '+safe(m.body)+'</span><small>'+new Date(m.created_at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'</small></div>').join('')||'Henüz mesaj yok.';
+ $('chatMessages').innerHTML=r.data.map(m=>'<div class="social-row"><span>'+(m.sender_id===currentUser.id?'Sen':'Arkadaş')+': '+esc(m.body)+'</span><small>'+new Date(m.created_at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'</small></div>').join('')||'Henüz mesaj yok.';
 }
 $('chatFriend').addEventListener('change',loadChat);
 $('chatSend').addEventListener('click',async()=>{
