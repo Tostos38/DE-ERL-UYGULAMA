@@ -165,7 +165,7 @@ body:not(.playing) main{display:none}body:not(.playing) header .stats{display:no
       <button class="btn secondary" id="practiceMistakes">Hata ülkelerini çalış</button>
     </div>
     <div class="next-feature-card">
-      <h3>🎬 Maç tekrarları</h3>
+      <h3>🎬 Maç tur kayıtları</h3>
       <div id="replayList" class="small-list">Tamamlanan maçların tur kayıtları.</div>
     </div>
     <div class="next-feature-card">
@@ -307,7 +307,7 @@ const worldPlaces=[
 
 const $=id=>document.getElementById(id);
 let gameMode="turk";
-let dailyTargets=[],countryStreak=0,countryChoicesLocked=false,gameRecorded=false;
+let dailyTargets=[],countryStreak=0,countryChoicesLocked=false,gameRecorded=false,practiceCountries=[];
 const allKnownPlaces=[...places,...worldPlaces];
 function seededShuffle(list,seed){let out=list.slice(),state=seed>>>0;for(let i=out.length-1;i>0;i--){state=(state*1664525+1013904223)>>>0;const j=state%(i+1);[out[i],out[j]]=[out[j],out[i]];}return out;}
 function prepareDailyTargets(){const day=new Date().toISOString().slice(0,10);let seed=0;for(let i=0;i<day.length;i++)seed=(seed*31+day.charCodeAt(i))>>>0;dailyTargets=seededShuffle(allKnownPlaces,seed).slice(0,5);}
@@ -385,7 +385,7 @@ async function startRound(){
  const maxAttempts=gameMode==='world'?36:12;
  for(let attempt=0;attempt<maxAttempts;attempt++){
   if(gameMode==='daily')place=dailyTargets[round]||dailyTargets[0];
-  else if(gameMode==='streak')place=allKnownPlaces[Math.floor(Math.random()*allKnownPlaces.length)];
+  else if(gameMode==='streak'){const practicePool=practiceCountries.length?allKnownPlaces.filter(p=>practiceCountries.includes(p.country)):allKnownPlaces;place=practicePool[Math.floor(Math.random()*practicePool.length)];}
   else place=gameMode==='world'?randomGlobalTarget():(used.length?used.pop():shufflePool().pop());
   $('country').textContent=gameMode==='streak'?'🌍 Ülkeyi tahmin et':place.country;
   try{found=await findImage(place)}catch(e){stopClock();setStatus('Görüntü arama hatası: '+e.message);return}
@@ -834,7 +834,7 @@ async function loadNextFeatures(){
  $('replayList').innerHTML=Object.keys(groups).length?Object.entries(groups).map(([id,rs])=>'<details><summary>Maç · '+rs.length+' tur · '+rs.reduce((a,x)=>a+Number(x.points||0),0).toLocaleString('tr-TR')+' puan</summary>'+rs.sort((a,b)=>a.round_number-b.round_number).map(x=>'<div>Tur '+x.round_number+': '+safe(x.country)+' · '+Number(x.points).toLocaleString('tr-TR')+' puan'+(x.distance_km!==null?' · '+Math.round(x.distance_km)+' km':'')+'</div>').join('')+'</details>').join(''):'Henüz kaydedilmiş maç tekrarı yok. Yeni bir Bilge Bot maçını tamamla.';
  $('blockedList').innerHTML=(blocked.data||[]).length?'<div>Engellenen oyuncu sayısı: '+blocked.data.length+'</div>':'Engellenen oyuncu yok.';
  $('partyInviteList').innerHTML=(invites.data||[]).map(x=>'<div>'+ (x.sender_id===currentUser.id?'Gönderildi':'Gelen davet') +' · '+safe(x.status)+'</div>').join('')||'Henüz davet yok.';
- if(look.data){$('profileAvatar').value=look.data.avatar;$('profileTitle').value=look.data.title;}
+ if(look.data){$('profileAvatar').value=look.data.avatar;$('profileTitle').value=look.data.title;$('mySocialProfile').insertAdjacentHTML('afterbegin','<div class="social-stat"><span class="social-muted">Profil</span><b>'+safe(look.data.avatar)+' '+safe(look.data.title)+'</b></div>');}
  const memberRows=await supabaseClient.from('club_members').select('club_id').eq('user_id',currentUser.id);
  const memberIds=(memberRows.data||[]).map(x=>x.club_id);
  const memberClubs=memberIds.length?await supabaseClient.from('clubs').select('id,name').in('id',memberIds):{data:[]};
@@ -894,8 +894,9 @@ $('practiceMistakes').onclick=async()=>{
  if(!unique.length){$('socialStatus').textContent='Önce Ülke Serisi modunda birkaç tahmin yap.';return;}
  const options=unique.map(x=>allKnownPlaces.find(p=>p.country===x)).filter(Boolean);
  if(!options.length){$('socialStatus').textContent='Antrenman için uygun konum bulunamadı.';return;}
+ practiceCountries=unique;
  const pick=options[Math.floor(Math.random()*options.length)];
- $('socialStatus').textContent='Antrenman hedefi: '+pick.country+' · '+pick.site+'. Ülke Serisi modunu açıp tekrar çalışabilirsin.';
+ $('socialStatus').textContent='Hata yaptığın ülkelerden antrenman başladı. İlk hedef: '+pick.country+'.';
  enterGame('streak');
 };
 $('clubMissionPollList').addEventListener('click',async e=>{
