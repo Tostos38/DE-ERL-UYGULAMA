@@ -709,7 +709,7 @@ $('clubList').addEventListener('click',async e=>{
  $('socialStatus').textContent=r.error?'Kulübe katılınamadı: '+r.error.message:'Kulübe katıldın.';loadExtraHub();
 });
 async function loadChat(){
- const esc=(v)=>String(v??'').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]));
+ const esc=(v)=>String(v??'').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const other=$('chatFriend').value;if(!other){$('chatMessages').textContent='Sohbet için arkadaş seç.';return;}
  const r=await supabaseClient.from('chat_messages').select('sender_id,body,created_at').or('and(sender_id.eq.'+currentUser.id+',receiver_id.eq.'+other+'),and(sender_id.eq.'+other+',receiver_id.eq.'+currentUser.id+')').order('created_at',{ascending:true}).limit(60);
  if(r.error){$('chatMessages').textContent='Sohbet yüklenemedi: '+r.error.message;return;}
