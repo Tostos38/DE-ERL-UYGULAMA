@@ -383,7 +383,7 @@ function destroyViewer(){if(viewer){try{viewer.remove()}catch(e){}viewer=null}}
 async function startRound(){
  if(!token){setStatus('Görüntü hizmetine bağlantı kuruluyor. Biraz sonra tekrar dene.');await loadMapillaryToken();if(!token)return;}
  if(youHp<=0||botHp<=0||(gameMode==='daily'&&round>=5)){setStatus(gameMode==='daily'?'Günlük meydan okuma tamamlandı! Yeni günlük rota yarın yenilenir.':'Düello sona erdi. Yeni oyun ile tekrar başlayabilirsin.');return}
- locked=false;guessPoint=null;current=null;pendingBattle=null;stopClock();$('timer').textContent='Senin sıran';$('headerTime').textContent='--';if(guessMarker)map.removeLayer(guessMarker);if(answerMarker)map.removeLayer(answerMarker);
+ locked=false;guessPoint=null;current=null;$('saveLocationBtn').disabled=true;pendingBattle=null;stopClock();$('timer').textContent='Senin sıran';$('headerTime').textContent='--';if(guessMarker)map.removeLayer(guessMarker);if(answerMarker)map.removeLayer(answerMarker);
  $('guess').disabled=true;$('guess').style.display=gameMode==='streak'?'none':'inline-block';$('next').disabled=true;$('picked').textContent='Henüz tahmin seçilmedi';$('result').textContent=gameMode==='streak'?'Görüntünün hangi ülkede olduğunu seç.':'Haritadan tahminini işaretle.';$('countryChoices').style.display='none';$('countryChoices').innerHTML='';countryChoicesLocked=false;
  $('country').textContent='Görüntü aranıyor…';$('pano').innerHTML='<div class="empty">Mapillary üzerinde rastgele konum aranıyor…</div>';
  let found=null,place=null;
@@ -397,7 +397,7 @@ async function startRound(){
   if(found)break;
  }
  if(!found){stopClock();$('pano').innerHTML='<div class="empty"><div><b>Bu turda Mapillary görüntüsü bulunamadı.</b><p>Başka bir rastgele konum denemek için Sonraki konum düğmesine bas.</p></div></div>';setStatus('Mapillary’de görüntü bulunan bir konum bu denemelerde bulunamadı. Tekrar deneyebilirsin.');$('next').disabled=false;return}
- current={...place,lat:found.lat,lng:found.lng,imageId:found.id};
+ current={...place,lat:found.lat,lng:found.lng,imageId:found.id};$('saveLocationBtn').disabled=false;
  $('pano').innerHTML='<div id="mly"></div>';
  try{const {Viewer}=mapillary;destroyViewer();viewer=new Viewer({accessToken:token,container:'mly',imageId:String(found.id)});}
  catch(e){$('pano').innerHTML='<div class="empty">Görüntü açılamadı: '+e.message+'</div>';setStatus('Mapillary görüntüleyicisi başlatılamadı.');$('next').disabled=false;return}
