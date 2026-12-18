@@ -50,7 +50,137 @@ body:not(.playing) main{display:none}body:not(.playing) header .stats{display:no
 .social-muted{color:var(--muted);font-size:12px}
 @media(max-width:700px){.social-grid{grid-template-columns:1fr}.social-stats{grid-template-columns:repeat(3,1fr)}}
 
-.extra-hub{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.extra-card{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.extra-card h3{font-size:14px;margin:0 0 10px}.extra-card input,.extra-card textarea,.extra-card select{width:100%;margin:4px 0 8px;padding:9px;border-radius:8px;border:1px solid #38516e;background:#081321;color:#eef5ff}.extra-card textarea{min-height:64px;resize:vertical}.extra-actions{display:flex;gap:7px;flex-wrap:wrap}.extra-list{font-size:12px;color:var(--muted);max-height:210px;overflow:auto}.extra-list .social-row{gap:7px}.extra-wide{grid-column:1/-1}@media(max-width:700px){.extra-hub{grid-template-columns:1fr}.extra-wide{grid-column:auto}}.next-feature-grid{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.next-feature-card{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.next-feature-card h3{font-size:14px;margin:0 0 9px}.next-feature-card input,.next-feature-card select,.next-feature-card textarea{width:100%;margin:4px 0 8px;padding:9px;border-radius:8px;border:1px solid #38516e;background:#081321;color:#eef5ff}.next-feature-card button{margin:3px 3px 3px 0}.next-feature-card .small-list{max-height:180px;overflow:auto;font-size:12px;color:var(--muted)}.next-feature-card .small-list>div{padding:7px 0;border-bottom:1px solid var(--line)}@media(max-width:700px){.next-feature-grid{grid-template-columns:1fr}}.growth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.growth-card{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.growth-card h3{font-size:14px;margin:0 0 10px}.growth-card .growth-list{font-size:12px;color:var(--muted)}.growth-list>div{padding:7px 0;border-bottom:1px solid var(--line)}.growth-bar{height:7px;background:#20354d;border-radius:99px;overflow:hidden;margin-top:5px}.growth-bar i{display:block;height:100%;background:#36b6a1;border-radius:99px}@media(max-width:700px){.growth-grid{grid-template-columns:1fr}}.save-place-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}</style>
+.extra-hub{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.extra-card{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.extra-card h3{font-size:14px;margin:0 0 10px}.extra-card input,.extra-card textarea,.extra-card select{width:100%;margin:4px 0 8px;padding:9px;border-radius:8px;border:1px solid #38516e;background:#081321;color:#eef5ff}.extra-card textarea{min-height:64px;resize:vertical}.extra-actions{display:flex;gap:7px;flex-wrap:wrap}.extra-list{font-size:12px;color:var(--muted);max-height:210px;overflow:auto}.extra-list .social-row{gap:7px}.extra-wide{grid-column:1/-1}@media(max-width:700px){.extra-hub{grid-template-columns:1fr}.extra-wide{grid-column:auto}}.next-feature-grid{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.next-feature-card{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.next-feature-card h3{font-size:14px;margin:0 0 9px}.next-feature-card input,.next-feature-card select,.next-feature-card textarea{width:100%;margin:4px 0 8px;padding:9px;border-radius:8px;border:1px solid #38516e;background:#081321;color:#eef5ff}.next-feature-card button{margin:3px 3px 3px 0}.next-feature-card .small-list{max-height:180px;overflow:auto;font-size:12px;color:var(--muted)}.next-feature-card .small-list>div{padding:7px 0;border-bottom:1px solid var(--line)}@media(max-width:700px){.next-feature-grid{grid-template-columns:1fr}}.growth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.growth-card{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.growth-card h3{font-size:14px;margin:0 0 10px}.growth-card .growth-list{font-size:12px;color:var(--muted)}.growth-list>div{padding:7px 0;border-bottom:1px solid var(--line)}.growth-bar{height:7px;background:#20354d;border-radius:99px;overflow:hidden;margin-top:5px}.growth-bar i{display:block;height:100%;background:#36b6a1;border-radius:99px}@media(max-width:700px){.growth-grid{grid-template-columns:1fr}}.save-place-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+/* 2026 arayuz yenilemesi */
+:root{
+ --bg:#07111f;--panel:#101f32;--line:#2b4059;--gold:#f4c56a;--text:#f3f7fc;--muted:#a8b8ca;
+ --mint:#7ce0bd;--mint-soft:#173d3c;--surface:#0d1a2a;--surface-raised:#14283d;
+ --shadow:0 18px 48px #0005;
+}
+body{background:radial-gradient(ellipse at 12% -10%,#1c4055 0,transparent 36%),radial-gradient(ellipse at 95% 20%,#183b39 0,transparent 28%),#07111f;letter-spacing:.005em}
+button,input,select,textarea{font:inherit}
+button{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8ce8c9;outline-offset:3px}
+.home-top{height:78px;padding-inline:clamp(14px,3vw,38px);backdrop-filter:blur(18px);background:#07111feF;border-bottom-color:#ffffff20}
+.home-logo{font-size:15px;letter-spacing:.3px}
+.home-nav{gap:4px}
+.home-nav button{font-size:10px;letter-spacing:.45px;padding:11px 13px;transition:background .18s,color .18s,transform .18s}
+.home-nav button:hover{transform:translateY(-1px);background:#ffffff12}
+.home-nav .nav-active{color:var(--mint);box-shadow:inset 0 -2px var(--mint)}
+.profile-chip{border-color:#80d6b04a;background:#80d6b012;color:#d9f8ed}
+.home-layout{grid-template-columns:238px minmax(0,1fr);max-width:1680px}
+.home-sidebar{padding:30px 16px;background:#07111f99;backdrop-filter:blur(12px)}
+.side-link{margin:3px 0;padding:13px 12px;border:1px solid transparent;transition:all .18s}
+.side-link:hover{background:#ffffff0b;border-color:#ffffff16;transform:translateX(2px)}
+.side-link.selected{background:linear-gradient(90deg,#7ce0bd20,#7ce0bd08);border-color:#7ce0bd35;color:#eafff7}
+.home-content{max-width:1380px;padding-top:clamp(26px,4vw,54px)}
+.welcome-row{padding:clamp(18px,3vw,30px);border:1px solid #ffffff18;border-radius:22px;background:linear-gradient(115deg,#17364aee,#10283aab 60%,#143b37aa);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.welcome-row:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff12;border-radius:50%;right:4%;top:-130px;box-shadow:0 0 0 25px #ffffff06,0 0 0 50px #ffffff04;pointer-events:none}
+.welcome-row h1{letter-spacing:-1.8px}
+.welcome-row p{max-width:620px;line-height:1.65}
+.welcome-compass{font-size:clamp(54px,7vw,88px);filter:drop-shadow(0 12px 26px #0009)}
+.mode-grid{gap:16px;margin-top:18px}
+.mode-card{background:linear-gradient(160deg,#19364b,#102238);border-color:#ffffff20;box-shadow:0 8px 24px #0002;min-height:270px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.mode-card:hover,.feature-card:hover{transform:translateY(-5px);border-color:#7ce0bd99;box-shadow:0 18px 38px #0005}
+.mode-art{height:118px;position:relative}
+.mode-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,#07111f35)}
+.mode-copy{padding:17px}
+.mode-copy h2{font-size:20px;letter-spacing:-.3px}
+.mode-copy p{font-size:12px;line-height:1.65;color:#c1cedb}
+.mode-copy>b{display:inline-flex;align-items:center;gap:7px;padding-top:5px}
+.section-heading{margin-top:40px}
+.section-heading h2{letter-spacing:-.5px}
+.feature-grid{gap:16px}
+.feature-card{background:linear-gradient(125deg,#152c42,#102236);border-color:#ffffff20;min-height:122px;box-shadow:0 8px 24px #0002}
+.feature-visual{border:1px solid #ffffff18;box-shadow:inset 0 1px #ffffff12}
+.home-footer{padding-bottom:30px}
+header{padding:13px clamp(12px,2.4vw,28px);backdrop-filter:blur(16px);background:#07111fee;border-bottom-color:#ffffff20}
+.brand{font-size:14px;letter-spacing:.35px}
+.stats{gap:7px}
+.stats .pill{background:#14283d;border-color:#ffffff1c;box-shadow:0 3px 12px #0002}
+main{padding:clamp(12px,2vw,24px)}
+.intro{padding:17px 19px;border:1px solid #ffffff17;border-radius:16px;background:linear-gradient(115deg,#142b40,#0d1c2d);box-shadow:0 8px 28px #0002}
+.intro h1{letter-spacing:-.8px}
+.intro p{line-height:1.55}
+.btn{background:linear-gradient(135deg,#f5d184,#eab85b);box-shadow:0 5px 16px #eab85b25;transition:transform .16s,filter .16s,box-shadow .16s}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 8px 20px #eab85b35}
+.btn.secondary{background:#1a3048;border-color:#ffffff22;box-shadow:none}
+.btn.secondary:hover:not(:disabled){background:#25435e;border-color:#7ce0bd66}
+.layout{gap:17px;align-items:start}
+.card{border-color:#ffffff1c;background:linear-gradient(155deg,#12243a,#0d1a2b);box-shadow:var(--shadow);border-radius:18px}
+.cardhead{padding:14px 17px;background:#ffffff05}
+#pano{min-height:420px}
+#map{border-top:1px solid #ffffff16}
+.mapfoot{background:#0d1b2b}
+.gamebar{align-items:center}
+.gamebar .pill,.leaguebox{background:#13273c;border-color:#ffffff1c}
+.healthcard{background:linear-gradient(135deg,#142a40,#0e1d30);border-color:#ffffff1c;box-shadow:0 6px 20px #0002}
+.mode-banner{border-radius:12px;padding:12px 15px}
+.social-panel{background:linear-gradient(145deg,#142b40,#0d1b2c);border-color:#ffffff20;box-shadow:var(--shadow);padding:clamp(14px,2vw,22px)}
+.social-card,.extra-card,.next-feature-card,.growth-card{background:linear-gradient(145deg,#10243a,#0b1929);border-color:#ffffff18;box-shadow:0 6px 18px #0002}
+.social-card h3,.extra-card h3,.next-feature-card h3,.growth-card h3{letter-spacing:.1px}
+.social-stat{background:#172e45;border-color:#ffffff18}
+.social-stat b{color:#f4cc7b}
+.social-row{border-bottom-color:#ffffff14}
+input,select,textarea{transition:border-color .16s,box-shadow .16s}
+input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shadow:0 0 0 3px #7ce0bd1a}
+.pill{border-color:#ffffff1c}
+@media(max-width:1050px){
+ .home-layout{grid-template-columns:205px minmax(0,1fr)}
+ .mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-content{padding-inline:22px}
+}
+@media(max-width:700px){
+ .home-top{position:sticky;gap:8px;padding:10px 12px}
+ .home-logo{font-size:13px}
+ .home-nav{gap:4px;padding-bottom:2px;scrollbar-width:thin}
+ .home-nav button{font-size:9px;padding:10px 11px}
+ .home-layout{display:block}
+ .home-content{padding:18px 12px}
+ .welcome-row{border-radius:16px;margin-bottom:18px}
+ .welcome-row h1{font-size:30px}
+ .welcome-row p{font-size:12px}
+ .welcome-compass{font-size:48px}
+ .mode-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .mode-card{min-height:235px}
+ .mode-art{height:88px;font-size:54px}
+ .mode-copy{padding:12px}
+ .mode-copy h2{font-size:16px}
+ .mode-copy p{font-size:11px;min-height:48px}
+ .feature-grid{grid-template-columns:1fr;gap:10px}
+ .feature-card{min-height:100px;padding:13px;gap:12px}
+ .feature-visual{width:66px;height:66px;flex-basis:66px;font-size:36px}
+ .section-heading{margin-top:28px}
+ header{gap:8px;flex-wrap:wrap}
+ header .brand{font-size:12px}
+ header>button{font-size:11px}
+ header .stats{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ header .stats .pill{justify-content:center;text-align:center;padding:7px 4px;font-size:10px}
+ main{padding:10px}
+ .intro{padding:14px;gap:12px}
+ .controls{width:100%}
+ .controls .btn{flex:1;padding:10px 8px;font-size:12px}
+ .layout{grid-template-columns:minmax(0,1fr)}
+ #pano{height:48vh;min-height:300px}
+ #map{height:310px}
+ .healthbox{gap:8px}
+ .healthcard{padding:10px}
+ .healthtop{font-size:11px}
+ .social-stats{gap:6px}
+ .social-stat{padding:8px}
+ .social-stat b{font-size:17px}
+}
+@media(max-width:390px){
+ .mode-grid{grid-template-columns:1fr}
+ .mode-card{min-height:unset}
+ .mode-art{height:96px}
+ .mode-copy p{min-height:unset}
+ .welcome-compass{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
 </head>
 <body>
 <section id="homeScreen"><div class="home-top"><div class="home-logo">🌍 <b>TÜRK DÜNYASI <span>GEOGUESSR</span></b></div><nav class="home-nav"><button class="nav-active">ANA SAYFA</button><button data-start data-mode="daily">GÜNLÜK MEYDAN OKUMA</button><button data-start data-mode="world">KEŞFET</button><button id="onlineOpen">ARKADAŞLARLA OYNA</button><button id="socialOpen">SOSYAL MERKEZ</button></nav><div class="profile-chip" id="profileChip">🧭 Misafir</div></div><div class="home-layout"><aside class="home-sidebar"><div class="side-label">OYUN MODLARI</div><button class="side-link selected" data-start data-mode="world">🌐　Dünya Keşfi</button><button class="side-link" data-start data-mode="daily">📅　Günlük Meydan Okuma</button><button class="side-link" data-start data-mode="streak">🔥　Ülke Serisi</button><button class="side-link" data-start>⚔️　Bilge Bot ile Düello</button><div class="side-divider"></div><div class="side-label">TÜRK DÜNYASI</div><button class="side-link" data-start data-mode="turk">🗺️　Türk Dünyası</button><button class="side-link" data-start data-mode="turk">🏙️　Türkiye Sokakları</button><button class="side-link" id="onlineSide">👥　Arkadaşlarla Oyna</button><button class="side-link" id="socialSide">🏅　Sosyal Merkez</button></aside><div class="home-content"><div class="welcome-row"><div><div class="eyebrow">YENİ BİR YOLCULUK BAŞLIYOR</div><h1>Dünyayı keşfet. <span>Tahminini yap.</span></h1><p>Türk dünyasından dünyanın dört bir yanına uzanan gerçek sokak görüntülerini keşfet.</p></div><div class="welcome-compass">🧭</div></div><div class="mode-grid"><button class="mode-card" data-start data-mode="world"><div class="mode-art globe-art">🌍</div><div class="mode-copy"><span class="mode-kicker">TEK OYUNCULU</span><h2>Keşif Modu</h2><p>Dünyanın her yerinden mahalle, cadde, köy yolu ve sıradan sokakları keşfet.</p><b>KEŞFET　→</b></div></button><button class="mode-card" data-start data-mode="daily"><div class="mode-art daily-art">⚡</div><div class="mode-copy"><span class="mode-kicker">HER GÜN YENİ BİR KONUM</span><h2>Günlük Meydan Okuma</h2><p>Bugünün konumunu tahmin et, puanını yükselt.</p><b>OYNA　→</b></div></button><button class="mode-card" data-start data-mode="world"><div class="mode-art duel-art">🏆</div><div class="mode-copy"><span class="mode-kicker">REKABETÇİ</span><h2>Bilge Bot ile Düello</h2><p>Her turda botla yarış, dayanıklılığını koru.</p><b>DÜELLOYA BAŞLA　→</b></div></button><button class="mode-card extra-mode" data-start data-mode="daily"><div class="mode-art daily-art">📅</div><div class="mode-copy"><span class="mode-kicker">HER GÜN YENİ 5 KONUM</span><h2>Günlük Meydan Okuma</h2><p>Herkes için aynı günlük rota. Beş turda en yüksek puanı topla.</p><b>GÜNLÜĞÜ OYNA　→</b></div></button><button class="mode-card extra-mode" data-start data-mode="streak"><div class="mode-art world-art">🔥</div><div class="mode-copy"><span class="mode-kicker">ÜLKE BİLGİNİ DENE</span><h2>Ülke Serisi</h2><p>Sokak görüntüsünün hangi ülkede olduğunu seç. Kaç doğru yapabileceksin?</p><b>SERİYİ BAŞLAT　→</b></div></button></div><div id="onlinePanel" class="setup" style="display:none">
