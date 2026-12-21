@@ -927,7 +927,7 @@ async function loadExtraHub(){
   const tourPlayerRows=tourPlayersResult.data||[];
   const tourCounts=new Map(),joinedTours=new Set();
   tourPlayerRows.forEach(p=>{tourCounts.set(p.tournament_id,(tourCounts.get(p.tournament_id)||0)+1);if(p.user_id===currentUser.id)joinedTours.add(p.tournament_id);});
-  const hostIds=[...new Set((tours.data||[]).map(t=>t.host_id))];
+  const hostIds=[...new Set([...(tours.data||[]).map(t=>t.host_id),...tourPlayerRows.map(p=>p.user_id)])];
   const hostResult=hostIds.length?await supabaseClient.from('profiles').select('id,nickname').in('id',hostIds):{data:[],error:null};
   const hostNames=new Map((hostResult.data||[]).map(p=>[p.id,p.nickname]));
   const currentTimestamp=Date.now(),statusNames={open:'Kayıt açık',live:'Devam ediyor',completed:'Tamamlandı',cancelled:'İptal edildi'};
@@ -984,18 +984,23 @@ $('tournamentList').addEventListener('click',async e=>{
  if(join){const r=await supabaseClient.rpc('join_tournament',{p_tournament_id:join.dataset.joinTour});$('socialStatus').textContent=r.error?'Turnuvaya katılınamadı: '+r.error.message:'Turnuvaya katılımın kaydedildi.';await loadExtraHub();return;}
  if(live){
   if(!currentUser){$('socialStatus').textContent='Turnuvayı başlatmak için giriş yapmalısın.';return;}
-  live.disabled=true;live.textContent='Başlatılıyor…';
-  const r=await supabaseClient.from('tournaments').update({status:'live'}).eq('id',live.dataset.tourLive).eq('host_id',currentUser.id).eq('status','open').select('id,status').maybeSingle();
-  if(r.error){$('socialStatus').textContent='Turnuva başlatılamadı: '+r.error.message;live.disabled=false;live.textContent='Başlat';return;}
-  if(!r.data&&live.textContent!=='Oyuna gir'){$('socialStatus').textContent='Turnuva başlatılamadı. Durum değişmemiş olabilir; listeyi yenileyip kontrol et.';await loadExtraHub();return;}
-  const {data:t,error:te}=await supabaseClient.from('tournaments').select('id,mode,rounds,status').eq('id',live.dataset.tourLive).single();
-  if(te||!t||t.status!=='live'){$('socialStatus').textContent='Turnuva bilgisi alınamadı: '+(te?.message||'Turnuva devam etmiyor.');await loadExtraHub();return;}
+  live.disabled=true;live.textContent='Yükleniyor…';
+  const {data:t,error:te}=await supabaseClient.from('tournaments').select('id,mode,rounds,status,host_id').eq('id',live.dataset.tourLive).single();
+  if(te||!t){$('socialStatus').textContent='Turnuva bilgisi alınamadı: '+(te?.message||'Turnuva bulunamadı.');await loadExtraHub();return;}
+  if(t.status==='open'){
+   if(t.host_id!==currentUser.id){$('socialStatus').textContent='Turnuvayı yalnızca düzenleyen kişi başlatabilir.';await loadExtraHub();return;}
+   const started=await supabaseClient.from('tournaments').update({status:'live'}).eq('id',t.id).eq('host_id',currentUser.id).eq('status','open').select('id').maybeSingle();
+   if(started.error||!started.data){$('socialStatus').textContent='Turnuva başlatılamadı: '+(started.error?.message||'Durum değiştirilemedi.');await loadExtraHub();return;}
+  }else if(t.status!=='live'){
+   $('socialStatus').textContent='Bu turnuva şu anda oynanamaz.';await loadExtraHub();return;
+  }
   const {data:player,error:pe}=await supabaseClient.from('tournament_players').select('score,rounds_completed,finished_at').eq('tournament_id',t.id).eq('user_id',currentUser.id).maybeSingle();
   if(pe||!player){$('socialStatus').textContent='Önce turnuvaya katılmalısın.';await loadExtraHub();return;}
   if(player.finished_at){$('socialStatus').textContent='Bu turnuvayı zaten tamamladın.';await loadExtraHub();return;}
   tournamentRun={id:t.id,roundsTotal:Math.max(1,Number(t.rounds)||3),roundsCompleted:Number(player.rounds_completed)||0,score:Number(player.score)||0};
   gameMode=t.mode==='turk'?'turk':'world';document.body.classList.add('playing');window.scrollTo(0,0);
-  $('newGame').click();$('socialStatus').textContent='Turnuva başladı! '+tournamentRun.roundsTotal+' turda en yüksek puanı toplamaya çalış.';
+  $('newGame').click();$('round').textContent=tournamentRun.roundsCompleted;$('score').textContent=tournamentRun.score.toLocaleString('tr-TR');
+  $('socialStatus').textContent='Turnuva başladı! '+tournamentRun.roundsTotal+' turda en yüksek puanı toplamaya çalış.';
   return;
  }
  if(cancel){const r=await supabaseClient.from('tournaments').update({status:'cancelled',updated_at:new Date().toISOString()}).eq('id',cancel.dataset.tourCancel).eq('host_id',currentUser.id);$('socialStatus').textContent=r.error?'Turnuva iptal edilemedi: '+r.error.message:'Turnuva iptal edildi.';await loadExtraHub();return;}
