@@ -180,6 +180,14 @@ input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shado
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Turnuva merkezi: doluluk ve katilim kartlari */
+.tournament-item{padding:13px;margin:8px 0;background:linear-gradient(135deg,#142b42,#0b1a2b);border:1px solid #ffffff1c;border-radius:13px;box-shadow:0 7px 20px #0002}
+.tournament-item-top,.tournament-item-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tournament-item-top{font-size:13px}.tournament-count{font-size:11px;font-weight:900;color:#8ce8c9;background:#7ce0bd13;border:1px solid #7ce0bd30;border-radius:20px;padding:5px 9px;white-space:nowrap}
+.tournament-progress{height:7px;background:#263b52;border-radius:20px;overflow:hidden;margin:11px 0 9px}.tournament-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#4dbb9b,#9be6b7);transition:width .25s}
+.tournament-item-bottom{font-size:11px;color:var(--muted)}.tournament-item-bottom .btn{font-size:11px;padding:7px 11px}.tournament-item-bottom .btn:disabled{opacity:.65;cursor:default}
+@media(max-width:700px){.tournament-item{padding:11px}.tournament-item-bottom{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -261,7 +269,7 @@ input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shado
     <div class="extra-card">
       <h3>🏆 Turnuvalar</h3>
       <input id="tournamentTitle" maxlength="70" placeholder="Turnuva adı">
-      <select id="tournamentCapacity"><option value="4">4 oyuncu</option><option value="8" selected>8 oyuncu</option><option value="16">16 oyuncu</option><option value="32">32 oyuncu</option></select>
+       <select id="tournamentCapacity"><option value="4">4 oyuncu</option><option value="8" selected>8 oyuncu</option><option value="16">16 oyuncu</option><option value="32">32 oyuncu</option><option value="64">64 oyuncu</option><option value="128">128 oyuncu</option><option value="256">256 oyuncu</option></select>
       <button class="btn" id="createTournament">Turnuva oluştur</button>
       <div id="tournamentList" class="extra-list" style="margin-top:8px">Turnuvalar yükleniyor...</div>
     </div>
@@ -886,7 +894,16 @@ async function loadExtraHub(){
 
  $('dailyMissionList').innerHTML='<div class="social-row"><span>Bugün bir oyun tamamla</span><b>'+(rows.some(x=>new Date(x.created_at).toISOString().slice(0,10)===new Date().toISOString().slice(0,10))?'Tamamlandı':'Bekliyor')+'</b></div><div class="social-row"><span>Bir maçta 5.000 puana ulaş</span><b>'+(rows.some(x=>Number(x.score)>=5000)?'Tamamlandı':'Bekliyor')+'</b></div><div class="social-row"><span>Toplam 10 oyun tamamla</span><b>'+(rows.length>=10?'Tamamlandı':'Bekliyor')+'</b></div>';
  $('customMapList').innerHTML=maps.data.length?maps.data.map(m=>'<div class="social-row"><span><b>'+safe(m.title)+'</b> · '+m.locations.length+' konum</span><span>'+(m.owner_id===currentUser.id?'Senin haritan':'Topluluk')+'</span></div>').join(''):'Henüz harita yok.';
- $('tournamentList').innerHTML=tours.data.length?tours.data.map(t=>'<div class="social-row"><span><b>'+safe(t.title)+'</b> · '+t.capacity+' kişi</span><button class="btn secondary" data-join-tour="'+t.id+'">Katıl</button></div>').join(''):'Açık turnuva yok.';
+  const tourIds=(tours.data||[]).map(t=>t.id);
+  const tourPlayersResult=tourIds.length?await supabaseClient.from('tournament_players').select('tournament_id,user_id').in('tournament_id',tourIds):{data:[],error:null};
+  const tourPlayerRows=tourPlayersResult.data||[];
+  const tourCounts=new Map(),joinedTours=new Set();
+  tourPlayerRows.forEach(p=>{tourCounts.set(p.tournament_id,(tourCounts.get(p.tournament_id)||0)+1);if(p.user_id===currentUser.id)joinedTours.add(p.tournament_id);});
+  $('tournamentList').innerHTML=tours.data.length?tours.data.map(t=>{
+   const count=tourCounts.get(t.id)||0,capacity=Number(t.capacity)||8,full=count>=capacity,joined=joinedTours.has(t.id),percent=Math.min(100,Math.round(count/capacity*100));
+   const action=joined?'Katıldın':full?'Kontenjan dolu':'Katıl';
+   return '<div class="tournament-item"><div class="tournament-item-top"><b>'+safe(t.title)+'</b><span class="tournament-count">'+count+' / '+capacity+'</span></div><div class="tournament-progress"><i style="width:'+percent+'%"></i></div><div class="tournament-item-bottom"><span>'+Math.max(0,capacity-count)+' kişilik yer kaldı</span><button class="btn secondary" data-join-tour="'+t.id+'" '+(full||joined?'disabled':'')+'>'+action+'</button></div></div>';
+  }).join(''):'Açık turnuva yok.';
  $('clubList').innerHTML=clubs.data.length?clubs.data.map(k=>'<div class="social-row"><span><b>'+safe(k.name)+'</b><br>'+safe(k.description)+'</span><button class="btn secondary" data-join-club="'+k.id+'">Katıl</button></div>').join(''):'Henüz kulüp yok.';
  const ids=(friendRows.data||[]).map(x=>x.friend_id);
  if(ids.length){const pr=await supabaseClient.from('profiles').select('id,nickname').in('id',ids);if(!pr.error)$('chatFriend').innerHTML='<option value="">Arkadaş seç</option>'+pr.data.map(p=>'<option value="'+p.id+'">'+safe(p.nickname)+'</option>').join('');}
