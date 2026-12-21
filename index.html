@@ -470,7 +470,7 @@ document.querySelectorAll('[data-start]').forEach(el=>el.addEventListener('click
 let map=L.map('map',{worldCopyJump:true}).setView([20,0],2);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);window.addEventListener('resize',()=>map.invalidateSize({debounceMoveend:true}));
 let guessMarker=null,answerMarker=null,guessPoint=null,current=null,round=0,score=0,botScore=0,youHp=6000,botHp=6000,used=[],seenImageIds=new Set(),locked=false,viewer=null,token='',timeLeft=25,timerId=null,leaguePoints=Number(localStorage.getItem('tdg_league_points')||0),pendingBattle=null;
-let gameReplayRounds=[];let presenceTimer=null;
+let gameReplayRounds=[];let presenceTimer=null;let tournamentRun=null;
 const SUPABASE_URL='https://cuxqfnaijbrtfrvgbqgs.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1eHFmbmFpamJydGZydmdicWdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1MzExMzksImV4cCI6MjExMzEwNzEzOX0.XdKDdeN9eZrPQeygv9qaBfJ1a8ApKLO18A-Omz6GjFM';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -554,12 +554,30 @@ async function startRound(){
  if(gameMode==='streak'){showCountryChoices();$('guess').disabled=true;}
  updateModeBanner();
 }
+async function finishTournamentRound(){
+ if(!tournamentRun||!current||locked||!guessPoint)return;
+ locked=true;$('guess').disabled=true;$('next').disabled=true;
+ const km=distanceKm(current.lat,current.lng,guessPoint.lat,guessPoint.lng);
+ const pts=Math.max(0,Math.round(5000*Math.exp(-km/1500)));
+ tournamentRun.score+=pts;tournamentRun.roundsCompleted++;
+ const final=tournamentRun.roundsCompleted>=tournamentRun.roundsTotal;
+ const patch={score:tournamentRun.score,rounds_completed:tournamentRun.roundsCompleted};
+ if(final)patch.finished_at=new Date().toISOString();
+ const saved=await supabaseClient.from('tournament_players').update(patch).eq('tournament_id',tournamentRun.id).eq('user_id',currentUser.id).select('tournament_id').maybeSingle();
+ if(saved.error||!saved.data){$('result').textContent='Turnuva sonucu kaydedilemedi: '+(saved.error?.message||'Katılımcı kaydı bulunamadı.');$('guess').disabled=false;locked=false;return;}
+ score=tournamentRun.score;round=tournamentRun.roundsCompleted;$('round').textContent=round;$('score').textContent=score.toLocaleString('tr-TR');
+ answerMarker=L.marker([current.lat,current.lng],{title:'Gerçek konum'}).addTo(map).bindPopup('📍 '+current.country+' • '+current.site).openPopup();map.fitBounds(L.latLngBounds([current.lat,current.lng],guessPoint).pad(.25));
+ $('result').innerHTML='<b>Tur '+round+'/'+tournamentRun.roundsTotal+' tamamlandı!</b><br>'+escapeOnlineText(current.site||current.country)+'<br>Uzaklık: '+Math.round(km)+' km<br><b>Bu tur: '+pts.toLocaleString('tr-TR')+' puan</b><br><b>Toplam: '+score.toLocaleString('tr-TR')+' puan</b>'+(final?'<br><br>🏆 Turnuvayı tamamladın! Sonucun sıralamaya kaydedildi.':'');
+ setStatus(final?'Turnuva tamamlandı! Sıralama güncellendi.':'Sonraki tur için Sonraki konum düğmesine bas.');
+ $('next').disabled=final;$('guess').disabled=true;
+ if(final){const doneId=tournamentRun.id;tournamentRun=null;await loadExtraHub();$('socialStatus').textContent='Turnuvayı tamamladın! Sonucun turnuva sıralamasında görünüyor.';}
+}
 function finishRound(hasGuess){if(!current||locked)return;locked=true;const km=hasGuess&&guessPoint?distanceKm(current.lat,current.lng,guessPoint.lat,guessPoint.lng):Infinity;const pts=Number.isFinite(km)?Math.max(0,Math.round(5000*Math.exp(-km/1500))):0;pendingBattle={km,pts,hasGuess};$('guess').disabled=true;$('next').disabled=true;setStatus('Tahminin gönderildi! 🤖 Bilge Bot cevap hazırlıyor. Rakibin 25 saniyesi başladı.');$('result').textContent='Senin tur puanın: '+pts.toLocaleString('tr-TR')+' • Rakibin cevabı bekleniyor…';startClock()}
 function resolveBattle(){if(!pendingBattle||!current)return;const {km,pts,hasGuess}=pendingBattle;gameReplayRounds.push({round_number:round+1,country:current.country,site:current.site||'',answer_lat:Number(current.lat),answer_lng:Number(current.lng),guess_lat:hasGuess&&guessPoint?Number(guessPoint.lat):null,guess_lng:hasGuess&&guessPoint?Number(guessPoint.lng):null,points:pts,distance_km:Number.isFinite(km)?km:null});pendingBattle=null;const mode=$('difficulty').value;const botPts=Math.max(0,Math.min(5000,Math.round(5000*((mode==='easy'?.42:mode==='hard'?.78:.62)+(Math.random()*.24-.12)))));score+=pts;botScore+=botPts;round++;let damage=0;if(pts>botPts){damage=pts-botPts;botHp=Math.max(0,botHp-damage)}else if(botPts>pts){damage=botPts-pts;youHp=Math.max(0,youHp-damage)}$('round').textContent=round;$('score').textContent=score.toLocaleString('tr-TR');$('saveLocationBtn').disabled=false;answerMarker=L.marker([current.lat,current.lng],{title:'Gerçek konum'}).addTo(map).bindPopup('📍 '+current.country+' • '+current.site).openPopup();if(hasGuess&&guessPoint)map.fitBounds(L.latLngBounds([current.lat,current.lng],guessPoint).pad(.25));else map.setView([current.lat,current.lng],5);const battle=pts>botPts?'Sen turu kazandın! Rakibin '+damage+' dayanıklılığı azaldı.':botPts>pts?'Bilge Bot turu kazandı! Senin '+damage+' dayanıklılığın azaldı.':'Tur berabere! Hasar yok.';$('result').innerHTML='<b class="historic">📍 Rastgele konum bulundu</b><br>'+current.site+'<br>'+current.country+'<br>Uzaklık: '+(Number.isFinite(km)?Math.round(km)+' km':'Tahmin yok')+'<br><b>Sen: '+pts.toLocaleString('tr-TR')+' puan</b> · <b>Bilge Bot: '+botPts.toLocaleString('tr-TR')+' puan</b><br><br><b>'+battle+'</b>'+(youHp<=0||botHp<=0?'<br><br>🏁 '+(botHp<=0?'KAZANDIN! 🏆':'Bilge Bot kazandı. Rövanşa hazır ol!'):'');setStatus(youHp<=0||botHp<=0?'Düello sona erdi! Yeni oyun ile tekrar başlayabilirsin.':'Sonraki konuma geçmek için düğmeye bas.');$('timer').textContent='Tur bitti';$('headerTime').textContent='--';$('next').disabled=youHp<=0||botHp<=0;$('guess').disabled=true;if(youHp<=0||botHp<=0){recordGameOnce();leaguePoints=Math.max(0,leaguePoints+(botHp<=0?100:youHp<=0?-50:0));localStorage.setItem('tdg_league_points',String(leaguePoints))}if(gameMode==='daily'&&round>=5){recordGameOnce();const best=Math.max(Number(localStorage.getItem('tdg_daily_best')||0),score);localStorage.setItem('tdg_daily_best',String(best));setStatus('🏁 Günlük meydan okuma tamamlandı! Toplam puanın: '+score.toLocaleString('tr-TR')+' · En iyi skorun: '+best.toLocaleString('tr-TR'));$('result').innerHTML='<b>Günlük meydan okuma tamamlandı!</b><br>5 turun toplam puanı: '+score.toLocaleString('tr-TR')+'<br>En iyi skorun: '+best.toLocaleString('tr-TR');}
 refreshRanks()}
 $('newGame').onclick=()=>{seenImageIds.clear();gameReplayRounds=[];stopClock();round=0;score=0;botScore=0;gameRecorded=false;youHp=6000;botHp=6000;pendingBattle=null;locked=false;countryStreak=0;if(gameMode==='daily')prepareDailyTargets();used=shufflePool();$('round').textContent='0';$('score').textContent='0';$('guess').style.display=gameMode==='streak'?'none':'inline-block';$('next').disabled=true;updateModeBanner();refreshRanks();startRound()};
-$('guess').onclick=async()=>{if(!current||!guessPoint||locked)return;if(onlineMode){await submitOnlineGuess();return}finishRound(true)};
-$('next').onclick=()=>{if(onlineMode)return;if(youHp<=0||botHp<=0||(gameMode==='daily'&&round>=5))return;startRound()};
+$('guess').onclick=async()=>{if(!current||!guessPoint||locked)return;if(tournamentRun){await finishTournamentRound();return}if(onlineMode){await submitOnlineGuess();return}finishRound(true)};
+$('next').onclick=()=>{if(onlineMode)return;if(tournamentRun&&tournamentRun.roundsCompleted<tournamentRun.roundsTotal){startRound();return}if(youHp<=0||botHp<=0||(gameMode==='daily'&&round>=5))return;startRound()};
 $('difficulty').onchange=()=>{if(current&&!locked){setStatus('Zorluk değişti. Tahminini haritada işaretleyebilirsin.')}};
 refreshRanks();
 loadMapillaryToken();
@@ -905,7 +923,7 @@ async function loadExtraHub(){
  $('dailyMissionList').innerHTML='<div class="social-row"><span>Bugün bir oyun tamamla</span><b>'+(rows.some(x=>new Date(x.created_at).toISOString().slice(0,10)===new Date().toISOString().slice(0,10))?'Tamamlandı':'Bekliyor')+'</b></div><div class="social-row"><span>Bir maçta 5.000 puana ulaş</span><b>'+(rows.some(x=>Number(x.score)>=5000)?'Tamamlandı':'Bekliyor')+'</b></div><div class="social-row"><span>Toplam 10 oyun tamamla</span><b>'+(rows.length>=10?'Tamamlandı':'Bekliyor')+'</b></div>';
  $('customMapList').innerHTML=maps.data.length?maps.data.map(m=>'<div class="social-row"><span><b>'+safe(m.title)+'</b> · '+m.locations.length+' konum</span><span>'+(m.owner_id===currentUser.id?'Senin haritan':'Topluluk')+'</span></div>').join(''):'Henüz harita yok.';
   const tourIds=(tours.data||[]).map(t=>t.id);
-  const tourPlayersResult=tourIds.length?await supabaseClient.from('tournament_players').select('tournament_id,user_id').in('tournament_id',tourIds):{data:[],error:null};
+  const tourPlayersResult=tourIds.length?await supabaseClient.from('tournament_players').select('tournament_id,user_id,score,rounds_completed,finished_at').in('tournament_id',tourIds):{data:[],error:null};
   const tourPlayerRows=tourPlayersResult.data||[];
   const tourCounts=new Map(),joinedTours=new Set();
   tourPlayerRows.forEach(p=>{tourCounts.set(p.tournament_id,(tourCounts.get(p.tournament_id)||0)+1);if(p.user_id===currentUser.id)joinedTours.add(p.tournament_id);});
@@ -920,8 +938,12 @@ async function loadExtraHub(){
    const when=t.starts_at?'Başlangıç: '+new Date(t.starts_at).toLocaleString('tr-TR'):'Başlangıç zamanı açıklanmadı';
    const until=deadline?'Katılım bitişi: '+new Date(deadline).toLocaleString('tr-TR'):'Katılım süresi: Yönetici kapatana kadar';
    const action=joined?'Katıldın':full?'Kontenjan dolu':closed?'Katılım kapalı':'Katıl';
-   const manager=isHost?'<div class="extra-actions"><button class="btn secondary" data-tour-live="'+t.id+'" '+(t.status!=='open'?'disabled':'')+'>Başlat</button><button class="btn secondary" data-tour-cancel="'+t.id+'" '+(t.status==='completed'||t.status==='cancelled'?'disabled':'')+'>İptal et</button><button class="btn secondary" data-tour-delete="'+t.id+'">Sil</button></div>':'';
-   return '<div class="tournament-item"><div class="tournament-item-top"><b>'+safe(t.title)+'</b><span class="tournament-count">'+count+' / '+capacity+'</span></div><div class="tournament-progress"><i style="width:'+percent+'%"></i></div><div class="social-muted">Yönetici: <b>'+safe(hostNames.get(t.host_id)||'Oyuncu')+'</b> · '+modeName+' · '+Number(t.rounds||3)+' tur · '+(t.visibility==='private'?'Özel':'Herkese açık')+'</div><div class="social-muted">'+safe(t.description||'Açıklama eklenmemiş.')+'</div><div class="social-muted">'+safe(when)+'<br>'+safe(until)+'<br>Durum: <b>'+safe(statusNames[t.status]||t.status)+'</b></div><div class="tournament-item-bottom"><span>'+Math.max(0,capacity-count)+' kişilik yer kaldı</span><button class="btn secondary" data-join-tour="'+t.id+'" '+(full||joined||closed||t.visibility==='private'&&!isHost?'disabled':'')+'>'+action+'</button></div>'+manager+'</div>';
+   const standings=tourPlayerRows.filter(p=>p.tournament_id===t.id).sort((a,b)=>Number(b.score||0)-Number(a.score||0));
+   const myRow=standings.find(p=>p.user_id===currentUser.id),isFinished=!!myRow?.finished_at;
+   const standingsHtml=standings.length?'<div class="social-muted"><b>🏆 Sıralama</b><br>'+standings.map((p,i)=>(i+1)+'. '+safe(hostNames.get(p.user_id)||'Oyuncu')+' · '+Number(p.score||0).toLocaleString('tr-TR')+' puan · '+Number(p.rounds_completed||0)+'/'+Number(t.rounds||3)+' tur'+(p.finished_at?' ✓':'')).join('<br>')+'</div>':'';
+   const manager=isHost?'<div class="extra-actions"><button class="btn secondary" data-tour-live="'+t.id+'" '+(t.status==='completed'||t.status==='cancelled'||isFinished?'disabled':'')+'>'+(t.status==='open'?'Başlat':t.status==='live'?'Oyuna gir':'Tamamlandı')+'</button><button class="btn secondary" data-tour-cancel="'+t.id+'" '+(t.status==='completed'||t.status==='cancelled'?'disabled':'')+'>İptal et</button><button class="btn secondary" data-tour-delete="'+t.id+'">Sil</button></div>':'';
+   const playButton=t.status==='live'&&joined&&!isFinished?'<button class="btn" data-tour-live="'+t.id+'">Oyuna gir</button>':isFinished?'<span class="social-muted">Turnuvayı tamamladın ✓</span>':'';
+   return '<div class="tournament-item"><div class="tournament-item-top"><b>'+safe(t.title)+'</b><span class="tournament-count">'+count+' / '+capacity+'</span></div><div class="tournament-progress"><i style="width:'+percent+'%"></i></div><div class="social-muted">Yönetici: <b>'+safe(hostNames.get(t.host_id)||'Oyuncu')+'</b> · '+modeName+' · '+Number(t.rounds||3)+' tur · '+(t.visibility==='private'?'Özel':'Herkese açık')+'</div><div class="social-muted">'+safe(t.description||'Açıklama eklenmemiş.')+'</div><div class="social-muted">'+safe(when)+'<br>'+safe(until)+'<br>Durum: <b>'+safe(statusNames[t.status]||t.status)+'</b></div><div class="tournament-item-bottom"><span>'+Math.max(0,capacity-count)+' kişilik yer kaldı</span><button class="btn secondary" data-join-tour="'+t.id+'" '+(full||joined||closed||t.visibility==='private'&&!isHost?'disabled':'')+'>'+action+'</button>'+playButton+'</div>'+standingsHtml+manager+'</div>';
   }).join(''):'Henüz turnuva yok.';
  $('clubList').innerHTML=clubs.data.length?clubs.data.map(k=>'<div class="social-row"><span><b>'+safe(k.name)+'</b><br>'+safe(k.description)+'</span><button class="btn secondary" data-join-club="'+k.id+'">Katıl</button></div>').join(''):'Henüz kulüp yok.';
  const ids=(friendRows.data||[]).map(x=>x.friend_id);
@@ -965,9 +987,16 @@ $('tournamentList').addEventListener('click',async e=>{
   live.disabled=true;live.textContent='Başlatılıyor…';
   const r=await supabaseClient.from('tournaments').update({status:'live'}).eq('id',live.dataset.tourLive).eq('host_id',currentUser.id).eq('status','open').select('id,status').maybeSingle();
   if(r.error){$('socialStatus').textContent='Turnuva başlatılamadı: '+r.error.message;live.disabled=false;live.textContent='Başlat';return;}
-  if(!r.data){$('socialStatus').textContent='Turnuva başlatılamadı. Bu turnuva artık kayıt açık değil veya sen turnuva yöneticisi değilsin. Listeyi yenileyip tekrar kontrol et.';await loadExtraHub();return;}
-  $('socialStatus').textContent='Turnuva durumu DEVAM EDİYOR olarak değiştirildi. Katılım kapatıldı. Not: Şu an otomatik eşleşme ve tur ekranı henüz bağlı değil.';
-  await loadExtraHub();return;
+  if(!r.data&&live.textContent!=='Oyuna gir'){$('socialStatus').textContent='Turnuva başlatılamadı. Durum değişmemiş olabilir; listeyi yenileyip kontrol et.';await loadExtraHub();return;}
+  const {data:t,error:te}=await supabaseClient.from('tournaments').select('id,mode,rounds,status').eq('id',live.dataset.tourLive).single();
+  if(te||!t||t.status!=='live'){$('socialStatus').textContent='Turnuva bilgisi alınamadı: '+(te?.message||'Turnuva devam etmiyor.');await loadExtraHub();return;}
+  const {data:player,error:pe}=await supabaseClient.from('tournament_players').select('score,rounds_completed,finished_at').eq('tournament_id',t.id).eq('user_id',currentUser.id).maybeSingle();
+  if(pe||!player){$('socialStatus').textContent='Önce turnuvaya katılmalısın.';await loadExtraHub();return;}
+  if(player.finished_at){$('socialStatus').textContent='Bu turnuvayı zaten tamamladın.';await loadExtraHub();return;}
+  tournamentRun={id:t.id,roundsTotal:Math.max(1,Number(t.rounds)||3),roundsCompleted:Number(player.rounds_completed)||0,score:Number(player.score)||0};
+  gameMode=t.mode==='turk'?'turk':'world';document.body.classList.add('playing');window.scrollTo(0,0);
+  $('newGame').click();$('socialStatus').textContent='Turnuva başladı! '+tournamentRun.roundsTotal+' turda en yüksek puanı toplamaya çalış.';
+  return;
  }
  if(cancel){const r=await supabaseClient.from('tournaments').update({status:'cancelled',updated_at:new Date().toISOString()}).eq('id',cancel.dataset.tourCancel).eq('host_id',currentUser.id);$('socialStatus').textContent=r.error?'Turnuva iptal edilemedi: '+r.error.message:'Turnuva iptal edildi.';await loadExtraHub();return;}
  if(del){if(!confirm('Bu turnuvayı silmek istediğine emin misin?'))return;const r=await supabaseClient.from('tournaments').delete().eq('id',del.dataset.tourDelete).eq('host_id',currentUser.id);$('socialStatus').textContent=r.error?'Turnuva silinemedi: '+r.error.message:'Turnuva silindi.';await loadExtraHub();}
