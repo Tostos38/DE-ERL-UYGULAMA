@@ -909,10 +909,10 @@ async function loadExtraHub(){
   const hostIds=[...new Set((tours.data||[]).map(t=>t.host_id))];
   const hostResult=hostIds.length?await supabaseClient.from('profiles').select('id,nickname').in('id',hostIds):{data:[],error:null};
   const hostNames=new Map((hostResult.data||[]).map(p=>[p.id,p.nickname]));
-  const now=Date.now(),statusNames={open:'Kayıt açık',live:'Devam ediyor',completed:'Tamamlandı',cancelled:'İptal edildi'};
+  const currentTimestamp=Date.now(),statusNames={open:'Kayıt açık',live:'Devam ediyor',completed:'Tamamlandı',cancelled:'İptal edildi'};
   $('tournamentList').innerHTML=tours.data.length?tours.data.map(t=>{
    const count=tourCounts.get(t.id)||0,capacity=Number(t.capacity)||8,full=count>=capacity,joined=joinedTours.has(t.id),isHost=t.host_id===currentUser.id;
-   const deadline=t.registration_deadline?new Date(t.registration_deadline).getTime():null,closed=t.status!=='open'||(deadline!==null&&deadline<=now);
+   const deadline=t.registration_deadline?new Date(t.registration_deadline).getTime():null,closed=t.status!=='open'||(deadline!==null&&deadline<=currentTimestamp);
    const percent=Math.min(100,Math.round(count/capacity*100)),modeName=t.mode==='turk'?'Türk Dünyası':t.mode==='daily'?'Günlük':'Dünya';
    const when=t.starts_at?'Başlangıç: '+new Date(t.starts_at).toLocaleString('tr-TR'):'Başlangıç zamanı açıklanmadı';
    const until=deadline?'Katılım bitişi: '+new Date(deadline).toLocaleString('tr-TR'):'Katılım süresi: Yönetici kapatana kadar';
