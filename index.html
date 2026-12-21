@@ -234,24 +234,24 @@ input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shado
       <div class="social-search"><input id="friendSearchInput" maxlength="20" placeholder="Oyuncu adını yaz"><button class="btn" id="friendSearchBtn">Bul</button></div>
       <div id="friendSearchResults" class="social-muted" style="margin-top:10px">Oyuncu adını arayabilirsin.</div>
       <h3 style="margin-top:18px">📨 Gelen istekler</h3>
-      <div id="incomingFriendRequests" class="social-muted">Yükleniyor...</div>
+      <div id="incomingFriendRequests" class="social-muted">Hesabına giriş yaptığında yüklenecek.</div>
     </div>
     <div class="social-card">
       <h3>🌐 Arkadaşlarım</h3>
-      <div id="myFriendsList" class="social-muted">Yükleniyor...</div>
+      <div id="myFriendsList" class="social-muted">Hesabına giriş yaptığında yüklenecek.</div>
     </div>
     <div class="social-card" style="grid-column:1/-1">
       <h3>🏆 Genel liderlik tablosu</h3>
-      <div id="globalLeaderboard" class="social-muted">Yükleniyor...</div>
+      <div id="globalLeaderboard" class="social-muted">Hesabına giriş yaptığında yüklenecek.</div>
     </div>
   </div>
 
   <div class="extra-hub">
     <div class="extra-card">
-      <h3>🏅 Başarımlar</h3><div id="achievementList" class="extra-list">Yükleniyor...</div>
+      <h3>🏅 Başarımlar</h3><div id="achievementList" class="extra-list">Hesabına giriş yaptığında yüklenecek.</div>
     </div>
     <div class="extra-card">
-      <h3>📊 Oyun analizlerin</h3><div id="analyticsSummary" class="extra-list">Yükleniyor...</div>
+      <h3>📊 Oyun analizlerin</h3><div id="analyticsSummary" class="extra-list">Hesabına giriş yaptığında yüklenecek.</div>
     </div>
     <div class="extra-card">
       <h3>💬 Arkadaş sohbeti</h3>
@@ -285,19 +285,19 @@ input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shado
       <input id="clubName" maxlength="30" placeholder="Kulüp adı">
       <input id="clubDescription" maxlength="240" placeholder="Kısa açıklama">
       <button class="btn" id="createClub">Kulüp kur</button>
-      <div id="clubList" class="extra-list" style="margin-top:8px">Kulüpler yükleniyor...</div>
+      <div id="clubList" class="extra-list" style="margin-top:8px">Hesabına giriş yaptığında yüklenecek.</div>
     </div>
     <div class="extra-card extra-wide">
-      <h3>📅 Günlük görevler</h3><div id="dailyMissionList" class="extra-list">Görevler hazırlanıyor...</div>
+      <h3>📅 Günlük görevler</h3><div id="dailyMissionList" class="extra-list">Hesabına giriş yaptığında yüklenecek.</div>
       <p class="social-muted">Görev ilerlemesi, oyun geçmişi ve başarımlarınla hesaplanır.</p>
     </div>
   </div>
 
 <div class="growth-grid">
- <div class="growth-card"><h3>📈 Haftalık performans raporu</h3><div id="weeklyReport" class="growth-list">Rapor hazırlanıyor...</div></div>
- <div class="growth-card"><h3>🔥 Günlük keşif serisi</h3><div id="streakReport" class="growth-list">Serin hesaplanıyor...</div></div>
- <div class="growth-card"><h3>📍 Kaydettiğim konumlar</h3><div id="savedPlacesList" class="growth-list">Koleksiyon yükleniyor...</div></div>
- <div class="growth-card"><h3>🎯 Kişisel hedefler</h3><div id="personalGoals" class="growth-list">Hedeflerin hazırlanıyor...</div></div>
+ <div class="growth-card"><h3>📈 Haftalık performans raporu</h3><div id="weeklyReport" class="growth-list">Hesabına giriş yaptığında yüklenecek.</div></div>
+ <div class="growth-card"><h3>🔥 Günlük keşif serisi</h3><div id="streakReport" class="growth-list">Hesabına giriş yaptığında hesaplanacak.</div></div>
+ <div class="growth-card"><h3>📍 Kaydettiğim konumlar</h3><div id="savedPlacesList" class="growth-list">Kaydettiğin konumlar burada görünecek.</div></div>
+ <div class="growth-card"><h3>🎯 Kişisel hedefler</h3><div id="personalGoals" class="growth-list">Hesabına giriş yaptığında yüklenecek.</div></div>
 </div>  <div class="next-feature-grid">
     <div class="next-feature-card">
       <h3>🟢 Canlı arkadaş durumu</h3>
@@ -530,7 +530,7 @@ async function findImage(place){
 function distanceKm(lat1,lon1,lat2,lon2){const R=6371,toRad=x=>x*Math.PI/180;const dLat=toRad(lat2-lat1),dLon=toRad(lon2-lon1);const a=Math.sin(dLat/2)**2+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(a))}
 function destroyViewer(){if(viewer){try{viewer.remove()}catch(e){}viewer=null}}
 async function startRound(){
- document.body.classList.remove('game-active');
+ document.body.classList.remove('game-active');$('reportPanoBtn').disabled=true;
  if(!token){setStatus('Görüntü hizmetine bağlantı kuruluyor. Biraz sonra tekrar dene.');await loadMapillaryToken();if(!token)return;}
  if(youHp<=0||botHp<=0||(gameMode==='daily'&&round>=5)){setStatus(gameMode==='daily'?'Günlük meydan okuma tamamlandı! Yeni günlük rota yarın yenilenir.':'Düello sona erdi. Yeni oyun ile tekrar başlayabilirsin.');return}
  locked=false;guessPoint=null;current=null;$('saveLocationBtn').disabled=true;pendingBattle=null;stopClock();$('timer').textContent='Senin sıran';$('headerTime').textContent='--';if(guessMarker)map.removeLayer(guessMarker);if(answerMarker)map.removeLayer(answerMarker);if(distanceLine){map.removeLayer(distanceLine);distanceLine=null;}
