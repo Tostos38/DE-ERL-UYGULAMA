@@ -51,6 +51,7 @@ body:not(.playing) main{display:none}body:not(.playing) header .stats{display:no
 @media(max-width:700px){.social-grid{grid-template-columns:1fr}.social-stats{grid-template-columns:repeat(3,1fr)}}
 
 .extra-hub{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.extra-card{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.extra-card h3{font-size:14px;margin:0 0 10px}.extra-card input,.extra-card textarea,.extra-card select{width:100%;margin:4px 0 8px;padding:9px;border-radius:8px;border:1px solid #38516e;background:#081321;color:#eef5ff}.extra-card textarea{min-height:64px;resize:vertical}.extra-actions{display:flex;gap:7px;flex-wrap:wrap}.extra-list{font-size:12px;color:var(--muted);max-height:210px;overflow:auto}.extra-list .social-row{gap:7px}.extra-wide{grid-column:1/-1}@media(max-width:700px){.extra-hub{grid-template-columns:1fr}.extra-wide{grid-column:auto}}.next-feature-grid{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.next-feature-card{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.next-feature-card h3{font-size:14px;margin:0 0 9px}.next-feature-card input,.next-feature-card select,.next-feature-card textarea{width:100%;margin:4px 0 8px;padding:9px;border-radius:8px;border:1px solid #38516e;background:#081321;color:#eef5ff}.next-feature-card button{margin:3px 3px 3px 0}.next-feature-card .small-list{max-height:180px;overflow:auto;font-size:12px;color:var(--muted)}.next-feature-card .small-list>div{padding:7px 0;border-bottom:1px solid var(--line)}@media(max-width:700px){.next-feature-grid{grid-template-columns:1fr}}.growth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.growth-card{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.growth-card h3{font-size:14px;margin:0 0 10px}.growth-card .growth-list{font-size:12px;color:var(--muted)}.growth-list>div{padding:7px 0;border-bottom:1px solid var(--line)}.growth-bar{height:7px;background:#20354d;border-radius:99px;overflow:hidden;margin-top:5px}.growth-bar i{display:block;height:100%;background:#36b6a1;border-radius:99px}@media(max-width:700px){.growth-grid{grid-template-columns:1fr}}.save-place-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tournament-item{padding:12px;margin:9px 0;border:1px solid #ffffff18;border-radius:12px;background:#0b1929}.tournament-item-top,.tournament-item-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.tournament-count{font-weight:900;color:var(--mint)}.tournament-progress{height:7px;background:#263b55;border-radius:20px;overflow:hidden;margin:9px 0}.tournament-progress i{display:block;height:100%;background:linear-gradient(90deg,#56c7a2,#a5df82)}.tournament-item .social-muted{margin:6px 0;line-height:1.5}.tournament-item .extra-actions{margin-top:9px}
 /* 2026 arayuz yenilemesi */
 :root{
  --bg:#07111f;--panel:#101f32;--line:#2b4059;--gold:#f4c56a;--text:#f3f7fc;--muted:#a8b8ca;
@@ -269,7 +270,13 @@ input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shado
     <div class="extra-card">
       <h3>🏆 Turnuvalar</h3>
       <input id="tournamentTitle" maxlength="70" placeholder="Turnuva adı">
-       <select id="tournamentCapacity"><option value="4">4 oyuncu</option><option value="8" selected>8 oyuncu</option><option value="16">16 oyuncu</option><option value="32">32 oyuncu</option><option value="64">64 oyuncu</option><option value="128">128 oyuncu</option><option value="256">256 oyuncu</option></select>
+       <textarea id="tournamentDescription" maxlength="400" placeholder="Turnuva açıklaması ve kurallar"></textarea>
+      <select id="tournamentMode"><option value="world">Dünya</option><option value="turk">Türk Dünyası</option><option value="daily">Günlük meydan okuma</option></select>
+      <select id="tournamentCapacity"><option value="4">4 oyuncu</option><option value="8" selected>8 oyuncu</option><option value="16">16 oyuncu</option><option value="32">32 oyuncu</option><option value="64">64 oyuncu</option><option value="128">128 oyuncu</option><option value="256">256 oyuncu</option></select>
+      <label class="social-muted" for="tournamentStartsAt">Turnuva başlangıç tarihi ve saati</label><input id="tournamentStartsAt" type="datetime-local">
+      <label class="social-muted" for="tournamentDeadline">Katılım son tarihi ve saati</label><input id="tournamentDeadline" type="datetime-local">
+      <select id="tournamentRounds"><option value="1">1 tur</option><option value="2">2 tur</option><option value="3" selected>3 tur</option><option value="4">4 tur</option><option value="5">5 tur</option><option value="6">6 tur</option><option value="7">7 tur</option><option value="8">8 tur</option></select>
+      <select id="tournamentVisibility"><option value="public">Herkese açık</option><option value="private">Özel turnuva</option></select>
       <button class="btn" id="createTournament">Turnuva oluştur</button>
       <div id="tournamentList" class="extra-list" style="margin-top:8px">Turnuvalar yükleniyor...</div>
     </div>
@@ -867,7 +874,7 @@ async function loadExtraHub(){
   supabaseClient.from('user_achievements').select('achievement_key,unlocked_at').eq('user_id',currentUser.id).order('unlocked_at',{ascending:false}),
   supabaseClient.from('game_history').select('mode,score,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50),
   supabaseClient.from('custom_maps').select('id,title,description,locations,is_public,created_at,owner_id').order('created_at',{ascending:false}).limit(20),
-  supabaseClient.from('tournaments').select('id,title,capacity,status,host_id,created_at').eq('status','open').order('created_at',{ascending:false}).limit(20),
+  supabaseClient.from('tournaments').select('id,title,description,mode,capacity,status,host_id,starts_at,registration_deadline,rounds,visibility,created_at').order('created_at',{ascending:false}).limit(40),
   supabaseClient.from('clubs').select('id,name,description,owner_id,created_at').order('created_at',{ascending:false}).limit(20),
   supabaseClient.from('friendships').select('friend_id').eq('user_id',currentUser.id)
  ]);
@@ -899,11 +906,20 @@ async function loadExtraHub(){
   const tourPlayerRows=tourPlayersResult.data||[];
   const tourCounts=new Map(),joinedTours=new Set();
   tourPlayerRows.forEach(p=>{tourCounts.set(p.tournament_id,(tourCounts.get(p.tournament_id)||0)+1);if(p.user_id===currentUser.id)joinedTours.add(p.tournament_id);});
+  const hostIds=[...new Set((tours.data||[]).map(t=>t.host_id))];
+  const hostResult=hostIds.length?await supabaseClient.from('profiles').select('id,nickname').in('id',hostIds):{data:[],error:null};
+  const hostNames=new Map((hostResult.data||[]).map(p=>[p.id,p.nickname]));
+  const now=Date.now(),statusNames={open:'Kayıt açık',live:'Devam ediyor',completed:'Tamamlandı',cancelled:'İptal edildi'};
   $('tournamentList').innerHTML=tours.data.length?tours.data.map(t=>{
-   const count=tourCounts.get(t.id)||0,capacity=Number(t.capacity)||8,full=count>=capacity,joined=joinedTours.has(t.id),percent=Math.min(100,Math.round(count/capacity*100));
-   const action=joined?'Katıldın':full?'Kontenjan dolu':'Katıl';
-   return '<div class="tournament-item"><div class="tournament-item-top"><b>'+safe(t.title)+'</b><span class="tournament-count">'+count+' / '+capacity+'</span></div><div class="tournament-progress"><i style="width:'+percent+'%"></i></div><div class="tournament-item-bottom"><span>'+Math.max(0,capacity-count)+' kişilik yer kaldı</span><button class="btn secondary" data-join-tour="'+t.id+'" '+(full||joined?'disabled':'')+'>'+action+'</button></div></div>';
-  }).join(''):'Açık turnuva yok.';
+   const count=tourCounts.get(t.id)||0,capacity=Number(t.capacity)||8,full=count>=capacity,joined=joinedTours.has(t.id),isHost=t.host_id===currentUser.id;
+   const deadline=t.registration_deadline?new Date(t.registration_deadline).getTime():null,closed=t.status!=='open'||(deadline!==null&&deadline<=now);
+   const percent=Math.min(100,Math.round(count/capacity*100)),modeName=t.mode==='turk'?'Türk Dünyası':t.mode==='daily'?'Günlük':'Dünya';
+   const when=t.starts_at?'Başlangıç: '+new Date(t.starts_at).toLocaleString('tr-TR'):'Başlangıç zamanı açıklanmadı';
+   const until=deadline?'Katılım bitişi: '+new Date(deadline).toLocaleString('tr-TR'):'Katılım süresi: Yönetici kapatana kadar';
+   const action=joined?'Katıldın':full?'Kontenjan dolu':closed?'Katılım kapalı':'Katıl';
+   const manager=isHost?'<div class="extra-actions"><button class="btn secondary" data-tour-live="'+t.id+'" '+(t.status!=='open'?'disabled':'')+'>Başlat</button><button class="btn secondary" data-tour-cancel="'+t.id+'" '+(t.status==='completed'||t.status==='cancelled'?'disabled':'')+'>İptal et</button><button class="btn secondary" data-tour-delete="'+t.id+'">Sil</button></div>':'';
+   return '<div class="tournament-item"><div class="tournament-item-top"><b>'+safe(t.title)+'</b><span class="tournament-count">'+count+' / '+capacity+'</span></div><div class="tournament-progress"><i style="width:'+percent+'%"></i></div><div class="social-muted">Yönetici: <b>'+safe(hostNames.get(t.host_id)||'Oyuncu')+'</b> · '+modeName+' · '+Number(t.rounds||3)+' tur · '+(t.visibility==='private'?'Özel':'Herkese açık')+'</div><div class="social-muted">'+safe(t.description||'Açıklama eklenmemiş.')+'</div><div class="social-muted">'+safe(when)+'<br>'+safe(until)+'<br>Durum: <b>'+safe(statusNames[t.status]||t.status)+'</b></div><div class="tournament-item-bottom"><span>'+Math.max(0,capacity-count)+' kişilik yer kaldı</span><button class="btn secondary" data-join-tour="'+t.id+'" '+(full||joined||closed||t.visibility==='private'&&!isHost?'disabled':'')+'>'+action+'</button></div>'+manager+'</div>';
+  }).join(''):'Henüz turnuva yok.';
  $('clubList').innerHTML=clubs.data.length?clubs.data.map(k=>'<div class="social-row"><span><b>'+safe(k.name)+'</b><br>'+safe(k.description)+'</span><button class="btn secondary" data-join-club="'+k.id+'">Katıl</button></div>').join(''):'Henüz kulüp yok.';
  const ids=(friendRows.data||[]).map(x=>x.friend_id);
  if(ids.length){const pr=await supabaseClient.from('profiles').select('id,nickname').in('id',ids);if(!pr.error)$('chatFriend').innerHTML='<option value="">Arkadaş seç</option>'+pr.data.map(p=>'<option value="'+p.id+'">'+safe(p.nickname)+'</option>').join('');}
@@ -921,17 +937,29 @@ $('saveCustomMap').addEventListener('click',async()=>{
  if(!r.error){$('customMapTitle').value='';$('customMapLocations').value='';loadExtraHub();}
 });
 $('createTournament').addEventListener('click',async()=>{
+ if(!currentUser){$('socialStatus').textContent='Turnuva oluşturmak için giriş yapmalısın.';return;}
  const title=$('tournamentTitle').value.trim(),capacity=Number($('tournamentCapacity').value);
+ const startsRaw=$('tournamentStartsAt').value,deadlineRaw=$('tournamentDeadline').value;
+ const startsAt=startsRaw?new Date(startsRaw).toISOString():null,deadline=deadlineRaw?new Date(deadlineRaw).toISOString():null;
  if(title.length<3){$('socialStatus').textContent='Turnuva adı en az 3 karakter olmalı.';return;}
- const r=await supabaseClient.from('tournaments').insert({host_id:currentUser.id,title,capacity}).select('id').single();
+ if(startsAt&&new Date(startsAt).getTime()<=Date.now()){$('socialStatus').textContent='Başlangıç zamanı gelecekte olmalı.';return;}
+ if(deadline&&new Date(deadline).getTime()<=Date.now()){$('socialStatus').textContent='Katılım bitiş zamanı gelecekte olmalı.';return;}
+ if(startsAt&&deadline&&new Date(deadline)>=new Date(startsAt)){$('socialStatus').textContent='Katılım süresi, turnuva başlangıcından önce bitmeli.';return;}
+ const payload={host_id:currentUser.id,title,capacity,description:$('tournamentDescription').value.trim(),mode:$('tournamentMode').value,starts_at:startsAt,registration_deadline:deadline,rounds:Number($('tournamentRounds').value),visibility:$('tournamentVisibility').value};
+ const r=await supabaseClient.from('tournaments').insert(payload).select('id').single();
  if(r.error){$('socialStatus').textContent='Turnuva oluşturulamadı: '+r.error.message;return;}
- await supabaseClient.from('tournament_players').insert({tournament_id:r.data.id,user_id:currentUser.id});
- $('socialStatus').textContent='Turnuva kaydı oluşturuldu. Eşleşme ağacı ve maç başlatma sistemi sonraki aşamada bağlanacak.';loadExtraHub();
+ const joined=await supabaseClient.from('tournament_players').insert({tournament_id:r.data.id,user_id:currentUser.id});
+ if(joined.error){$('socialStatus').textContent='Turnuva oluşturuldu ancak yönetici katılımcı olarak eklenemedi: '+joined.error.message;await loadExtraHub();return;}
+ $('socialStatus').textContent='Turnuva oluşturuldu! Artık turnuva yöneticisi sensin. Katılım ve başlangıç bilgilerini kartından yönetebilirsin.';
+ $('tournamentTitle').value='';$('tournamentDescription').value='';$('tournamentStartsAt').value='';$('tournamentDeadline').value='';
+ await loadExtraHub();
 });
 $('tournamentList').addEventListener('click',async e=>{
- const b=e.target.closest('[data-join-tour]');if(!b)return;
- const r=await supabaseClient.rpc('join_tournament',{p_tournament_id:b.dataset.joinTour});
- $('socialStatus').textContent=r.error?'Turnuvaya katılınamadı: '+r.error.message:'Turnuvaya katılımın kaydedildi.';loadExtraHub();
+ const join=e.target.closest('[data-join-tour]'),live=e.target.closest('[data-tour-live]'),cancel=e.target.closest('[data-tour-cancel]'),del=e.target.closest('[data-tour-delete]');
+ if(join){const r=await supabaseClient.rpc('join_tournament',{p_tournament_id:join.dataset.joinTour});$('socialStatus').textContent=r.error?'Turnuvaya katılınamadı: '+r.error.message:'Turnuvaya katılımın kaydedildi.';await loadExtraHub();return;}
+ if(live){const r=await supabaseClient.from('tournaments').update({status:'live',updated_at:new Date().toISOString()}).eq('id',live.dataset.tourLive).eq('host_id',currentUser.id).eq('status','open');$('socialStatus').textContent=r.error?'Turnuva başlatılamadı: '+r.error.message:'Turnuva başlatıldı. Katılım kapatıldı.';await loadExtraHub();return;}
+ if(cancel){const r=await supabaseClient.from('tournaments').update({status:'cancelled',updated_at:new Date().toISOString()}).eq('id',cancel.dataset.tourCancel).eq('host_id',currentUser.id);$('socialStatus').textContent=r.error?'Turnuva iptal edilemedi: '+r.error.message:'Turnuva iptal edildi.';await loadExtraHub();return;}
+ if(del){if(!confirm('Bu turnuvayı silmek istediğine emin misin?'))return;const r=await supabaseClient.from('tournaments').delete().eq('id',del.dataset.tourDelete).eq('host_id',currentUser.id);$('socialStatus').textContent=r.error?'Turnuva silinemedi: '+r.error.message:'Turnuva silindi.';await loadExtraHub();}
 });
 $('createClub').addEventListener('click',async()=>{
  const name=$('clubName').value.trim(),description=$('clubDescription').value.trim();
