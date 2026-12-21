@@ -960,7 +960,15 @@ $('createTournament').addEventListener('click',async()=>{
 $('tournamentList').addEventListener('click',async e=>{
  const join=e.target.closest('[data-join-tour]'),live=e.target.closest('[data-tour-live]'),cancel=e.target.closest('[data-tour-cancel]'),del=e.target.closest('[data-tour-delete]');
  if(join){const r=await supabaseClient.rpc('join_tournament',{p_tournament_id:join.dataset.joinTour});$('socialStatus').textContent=r.error?'Turnuvaya katılınamadı: '+r.error.message:'Turnuvaya katılımın kaydedildi.';await loadExtraHub();return;}
- if(live){const r=await supabaseClient.from('tournaments').update({status:'live',updated_at:new Date().toISOString()}).eq('id',live.dataset.tourLive).eq('host_id',currentUser.id).eq('status','open');$('socialStatus').textContent=r.error?'Turnuva başlatılamadı: '+r.error.message:'Turnuva başlatıldı. Katılım kapatıldı.';await loadExtraHub();return;}
+ if(live){
+  if(!currentUser){$('socialStatus').textContent='Turnuvayı başlatmak için giriş yapmalısın.';return;}
+  live.disabled=true;live.textContent='Başlatılıyor…';
+  const r=await supabaseClient.from('tournaments').update({status:'live'}).eq('id',live.dataset.tourLive).eq('host_id',currentUser.id).eq('status','open').select('id,status').maybeSingle();
+  if(r.error){$('socialStatus').textContent='Turnuva başlatılamadı: '+r.error.message;live.disabled=false;live.textContent='Başlat';return;}
+  if(!r.data){$('socialStatus').textContent='Turnuva başlatılamadı. Bu turnuva artık kayıt açık değil veya sen turnuva yöneticisi değilsin. Listeyi yenileyip tekrar kontrol et.';await loadExtraHub();return;}
+  $('socialStatus').textContent='Turnuva durumu DEVAM EDİYOR olarak değiştirildi. Katılım kapatıldı. Not: Şu an otomatik eşleşme ve tur ekranı henüz bağlı değil.';
+  await loadExtraHub();return;
+ }
  if(cancel){const r=await supabaseClient.from('tournaments').update({status:'cancelled',updated_at:new Date().toISOString()}).eq('id',cancel.dataset.tourCancel).eq('host_id',currentUser.id);$('socialStatus').textContent=r.error?'Turnuva iptal edilemedi: '+r.error.message:'Turnuva iptal edildi.';await loadExtraHub();return;}
  if(del){if(!confirm('Bu turnuvayı silmek istediğine emin misin?'))return;const r=await supabaseClient.from('tournaments').delete().eq('id',del.dataset.tourDelete).eq('host_id',currentUser.id);$('socialStatus').textContent=r.error?'Turnuva silinemedi: '+r.error.message:'Turnuva silindi.';await loadExtraHub();}
 });
