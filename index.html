@@ -469,7 +469,7 @@ function enterGame(mode='world'){gameMode=mode;document.body.classList.add('play
 document.querySelectorAll('[data-start]').forEach(el=>el.addEventListener('click',()=>enterGame(el.dataset.mode||'world')));
 let map=L.map('map',{worldCopyJump:true}).setView([20,0],2);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);window.addEventListener('resize',()=>map.invalidateSize({debounceMoveend:true}));
-let guessMarker=null,answerMarker=null,guessPoint=null,current=null,round=0,score=0,botScore=0,youHp=6000,botHp=6000,used=[],locked=false,viewer=null,token='',timeLeft=25,timerId=null,leaguePoints=Number(localStorage.getItem('tdg_league_points')||0),pendingBattle=null;
+let guessMarker=null,answerMarker=null,guessPoint=null,current=null,round=0,score=0,botScore=0,youHp=6000,botHp=6000,used=[],seenImageIds=new Set(),locked=false,viewer=null,token='',timeLeft=25,timerId=null,leaguePoints=Number(localStorage.getItem('tdg_league_points')||0),pendingBattle=null;
 let gameReplayRounds=[];let presenceTimer=null;
 const SUPABASE_URL='https://cuxqfnaijbrtfrvgbqgs.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1eHFmbmFpamJydGZydmdicWdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1MzExMzksImV4cCI6MjExMzEwNzEzOX0.XdKDdeN9eZrPQeygv9qaBfJ1a8ApKLO18A-Omz6GjFM';
@@ -519,9 +519,11 @@ async function findImage(place){
  }).filter(Boolean);
  if(!candidates.length)return null;
  const unique=[...new Map(candidates.map(x=>[String(x.id),x])).values()];
- const panos=unique.filter(x=>x.is_pano);
- const pool=panos.length?panos:unique;
- return gameMode==='daily'?[...pool].sort((a,b)=>String(a.id).localeCompare(String(b.id)))[0]:pool[Math.floor(Math.random()*pool.length)];
+ // Mapillary aynı fotoğrafı yakın koordinatlarda tekrar döndürebilir. Önceki turlarda gösterilenleri ele.
+ const fresh=unique.filter(x=>!seenImageIds.has(String(x.id)));
+ if(!fresh.length)return null;
+ const pool=gameMode==='daily'?[...fresh].sort((a,b)=>String(a.id).localeCompare(String(b.id))):fresh;
+ return pool[Math.floor(Math.random()*pool.length)];
 }
 function distanceKm(lat1,lon1,lat2,lon2){const R=6371,toRad=x=>x*Math.PI/180;const dLat=toRad(lat2-lat1),dLon=toRad(lon2-lon1);const a=Math.sin(dLat/2)**2+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(a))}
 function destroyViewer(){if(viewer){try{viewer.remove()}catch(e){}viewer=null}}
@@ -542,6 +544,7 @@ async function startRound(){
   if(found)break;
  }
  if(!found){stopClock();$('pano').innerHTML='<div class="empty"><div><b>Bu turda Mapillary görüntüsü bulunamadı.</b><p>Başka bir rastgele konum denemek için Sonraki konum düğmesine bas.</p></div></div>';setStatus('Mapillary’de görüntü bulunan bir konum bu denemelerde bulunamadı. Tekrar deneyebilirsin.');$('next').disabled=false;return}
+ seenImageIds.add(String(found.id));
  current={...place,lat:found.lat,lng:found.lng,imageId:found.id};$('saveLocationBtn').disabled=false;
  $('pano').innerHTML='<div id="mly"></div>';
  try{const {Viewer}=mapillary;destroyViewer();viewer=new Viewer({accessToken:token,container:'mly',imageId:String(found.id)});}
@@ -554,7 +557,7 @@ async function startRound(){
 function finishRound(hasGuess){if(!current||locked)return;locked=true;const km=hasGuess&&guessPoint?distanceKm(current.lat,current.lng,guessPoint.lat,guessPoint.lng):Infinity;const pts=Number.isFinite(km)?Math.max(0,Math.round(5000*Math.exp(-km/1500))):0;pendingBattle={km,pts,hasGuess};$('guess').disabled=true;$('next').disabled=true;setStatus('Tahminin gönderildi! 🤖 Bilge Bot cevap hazırlıyor. Rakibin 25 saniyesi başladı.');$('result').textContent='Senin tur puanın: '+pts.toLocaleString('tr-TR')+' • Rakibin cevabı bekleniyor…';startClock()}
 function resolveBattle(){if(!pendingBattle||!current)return;const {km,pts,hasGuess}=pendingBattle;gameReplayRounds.push({round_number:round+1,country:current.country,site:current.site||'',answer_lat:Number(current.lat),answer_lng:Number(current.lng),guess_lat:hasGuess&&guessPoint?Number(guessPoint.lat):null,guess_lng:hasGuess&&guessPoint?Number(guessPoint.lng):null,points:pts,distance_km:Number.isFinite(km)?km:null});pendingBattle=null;const mode=$('difficulty').value;const botPts=Math.max(0,Math.min(5000,Math.round(5000*((mode==='easy'?.42:mode==='hard'?.78:.62)+(Math.random()*.24-.12)))));score+=pts;botScore+=botPts;round++;let damage=0;if(pts>botPts){damage=pts-botPts;botHp=Math.max(0,botHp-damage)}else if(botPts>pts){damage=botPts-pts;youHp=Math.max(0,youHp-damage)}$('round').textContent=round;$('score').textContent=score.toLocaleString('tr-TR');$('saveLocationBtn').disabled=false;answerMarker=L.marker([current.lat,current.lng],{title:'Gerçek konum'}).addTo(map).bindPopup('📍 '+current.country+' • '+current.site).openPopup();if(hasGuess&&guessPoint)map.fitBounds(L.latLngBounds([current.lat,current.lng],guessPoint).pad(.25));else map.setView([current.lat,current.lng],5);const battle=pts>botPts?'Sen turu kazandın! Rakibin '+damage+' dayanıklılığı azaldı.':botPts>pts?'Bilge Bot turu kazandı! Senin '+damage+' dayanıklılığın azaldı.':'Tur berabere! Hasar yok.';$('result').innerHTML='<b class="historic">📍 Rastgele konum bulundu</b><br>'+current.site+'<br>'+current.country+'<br>Uzaklık: '+(Number.isFinite(km)?Math.round(km)+' km':'Tahmin yok')+'<br><b>Sen: '+pts.toLocaleString('tr-TR')+' puan</b> · <b>Bilge Bot: '+botPts.toLocaleString('tr-TR')+' puan</b><br><br><b>'+battle+'</b>'+(youHp<=0||botHp<=0?'<br><br>🏁 '+(botHp<=0?'KAZANDIN! 🏆':'Bilge Bot kazandı. Rövanşa hazır ol!'):'');setStatus(youHp<=0||botHp<=0?'Düello sona erdi! Yeni oyun ile tekrar başlayabilirsin.':'Sonraki konuma geçmek için düğmeye bas.');$('timer').textContent='Tur bitti';$('headerTime').textContent='--';$('next').disabled=youHp<=0||botHp<=0;$('guess').disabled=true;if(youHp<=0||botHp<=0){recordGameOnce();leaguePoints=Math.max(0,leaguePoints+(botHp<=0?100:youHp<=0?-50:0));localStorage.setItem('tdg_league_points',String(leaguePoints))}if(gameMode==='daily'&&round>=5){recordGameOnce();const best=Math.max(Number(localStorage.getItem('tdg_daily_best')||0),score);localStorage.setItem('tdg_daily_best',String(best));setStatus('🏁 Günlük meydan okuma tamamlandı! Toplam puanın: '+score.toLocaleString('tr-TR')+' · En iyi skorun: '+best.toLocaleString('tr-TR'));$('result').innerHTML='<b>Günlük meydan okuma tamamlandı!</b><br>5 turun toplam puanı: '+score.toLocaleString('tr-TR')+'<br>En iyi skorun: '+best.toLocaleString('tr-TR');}
 refreshRanks()}
-$('newGame').onclick=()=>{gameReplayRounds=[];stopClock();round=0;score=0;botScore=0;gameRecorded=false;youHp=6000;botHp=6000;pendingBattle=null;locked=false;countryStreak=0;if(gameMode==='daily')prepareDailyTargets();used=shufflePool();$('round').textContent='0';$('score').textContent='0';$('guess').style.display=gameMode==='streak'?'none':'inline-block';$('next').disabled=true;updateModeBanner();refreshRanks();startRound()};
+$('newGame').onclick=()=>{seenImageIds.clear();gameReplayRounds=[];stopClock();round=0;score=0;botScore=0;gameRecorded=false;youHp=6000;botHp=6000;pendingBattle=null;locked=false;countryStreak=0;if(gameMode==='daily')prepareDailyTargets();used=shufflePool();$('round').textContent='0';$('score').textContent='0';$('guess').style.display=gameMode==='streak'?'none':'inline-block';$('next').disabled=true;updateModeBanner();refreshRanks();startRound()};
 $('guess').onclick=async()=>{if(!current||!guessPoint||locked)return;if(onlineMode){await submitOnlineGuess();return}finishRound(true)};
 $('next').onclick=()=>{if(onlineMode)return;if(youHp<=0||botHp<=0||(gameMode==='daily'&&round>=5))return;startRound()};
 $('difficulty').onchange=()=>{if(current&&!locked){setStatus('Zorluk değişti. Tahminini haritada işaretleyebilirsin.')}};
