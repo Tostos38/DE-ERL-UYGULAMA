@@ -224,8 +224,7 @@ body.playing #friendGameDock{display:block}
         <button class="btn secondary" id="onlineClose">Kapat</button>
       </div>
       <div id="authFields">
-        <button class="btn secondary" id="googleSignInBtn" type="button" style="width:100%;margin:4px 0 14px">🌐 Google ile devam et</button>
-        <div class="small" style="text-align:center;margin-bottom:12px">veya e-posta ile</div>
+        <div class="small" style="text-align:center;margin-bottom:12px">E-posta ile giriş veya hesap oluştur</div>
         <label for="authNickname">Oyuncu adın</label><input id="authNickname" maxlength="20" placeholder="Örn. Gezgin38" value="">
         <label for="authEmail" style="margin-top:12px">E-posta adresin</label><input id="authEmail" type="email" autocomplete="email" placeholder="ornek@eposta.com">
         <label for="authPassword" style="margin-top:12px">Şifren</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" placeholder="En az 8 karakter">
@@ -944,20 +943,6 @@ $('signUpBtn').onclick=async()=>{
   }
  }catch(e){setOnlineStatus('Hesap oluşturulamadı: '+e.message)}
  finally{$('signUpBtn').disabled=false}
-};
-$('googleSignInBtn').onclick=async()=>{
- const btn=$('googleSignInBtn');
- btn.disabled=true;
- try{
-  const {error}=await supabaseClient.auth.signInWithOAuth({
-   provider:'google',
-   options:{redirectTo:window.location.origin}
-  });
-  if(error)throw error;
- }catch(e){
-  setOnlineStatus('Google ile giriş başlatılamadı: '+e.message);
-  btn.disabled=false;
- }
 };
 $('signInBtn').onclick=async()=>{
  $('resendVerifyBtn').style.display='none';
