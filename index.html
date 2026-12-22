@@ -1288,7 +1288,12 @@ async function loadNextFeatures(){
  const groups={};(replays.data||[]).forEach(x=>(groups[x.game_history_id]??=[]).push(x));
  $('replayList').innerHTML=Object.keys(groups).length?Object.entries(groups).map(([id,rs])=>'<details><summary>Maç · '+rs.length+' tur · '+rs.reduce((a,x)=>a+Number(x.points||0),0).toLocaleString('tr-TR')+' puan</summary>'+rs.sort((a,b)=>a.round_number-b.round_number).map(x=>'<div>Tur '+x.round_number+': '+safe(x.country)+' · '+Number(x.points).toLocaleString('tr-TR')+' puan'+(x.distance_km!==null?' · '+Math.round(x.distance_km)+' km':'')+'</div>').join('')+'</details>').join(''):'Henüz kaydedilmiş maç tekrarı yok. Yeni bir Bilge Bot maçını tamamla.';
  $('blockedList').innerHTML=(blocked.data||[]).length?'<div>Engellenen oyuncu sayısı: '+blocked.data.length+'</div>':'Engellenen oyuncu yok.';
- $('partyInviteList').innerHTML=(invites.data||[]).map(x=>'<div>'+ (x.sender_id===currentUser.id?'Gönderildi':'Gelen davet') +' · '+safe(x.status)+'</div>').join('')||'Henüz davet yok.';
+ $('partyInviteList').innerHTML=(invites.data||[]).map(x=>{
+  if(x.receiver_id===currentUser.id&&x.status==='pending')return '<div class="social-row"><span>🎮 Arkadaşından maç isteği</span><button class="btn" data-accept-party="'+x.id+'">Kabul et ve oyna</button></div>';
+  const label=x.sender_id===currentUser.id?'Gönderdiğin maç isteği':'Gelen maç isteği';
+  const state=x.status==='accepted'?'Kabul edildi':x.status==='declined'?'Reddedildi':x.status==='expired'?'Süresi doldu':'Bekliyor';
+  return '<div class="social-row"><span>'+label+'</span><b>'+state+'</b></div>';
+}).join('')||'Henüz maç isteği yok.';
  if(look.data){$('profileAvatar').value=look.data.avatar;$('profileTitle').value=look.data.title;$('mySocialProfile').insertAdjacentHTML('afterbegin','<div class="social-stat"><span class="social-muted">Profil</span><b>'+safe(look.data.avatar)+' '+safe(look.data.title)+'</b></div>');}
  const memberRows=await supabaseClient.from('club_members').select('club_id').eq('user_id',currentUser.id);
  const memberIds=(memberRows.data||[]).map(x=>x.club_id);
@@ -1330,18 +1335,55 @@ $('saveGameSettings').onclick=async()=>{
 };
 $('sendPartyInvite').onclick=async()=>{
  const receiver=$('inviteFriend').value;if(!receiver)return;
- const r=await supabaseClient.from('party_invites').insert({sender_id:currentUser.id,receiver_id:receiver});
- $('socialStatus').textContent=r.error?'Davet gönderilemedi: '+r.error.message:'Arkadaşına oyun daveti bildirimi gönderildi. (Canlı özel oda bağlantısı henüz tamamlanmadı.)';loadNextFeatures();
+ try{
+  const nickname=$('profileNickname')?.value.trim()||currentUser.user_metadata?.nickname||'Gezgin';
+  const {data,error}=await supabaseClient.rpc('send_friend_game_invite',{p_receiver:receiver,p_nickname:nickname});
+  if(error)throw error;
+  $('socialStatus').textContent='Maç isteği gönderildi! Arkadaşın kabul edince maç başlayacak.';
+  watchFriendGameInvite(data.invite_id);loadNextFeatures();
+ }catch(e){$('socialStatus').textContent='Maç isteği gönderilemedi: '+e.message;}
 };
+let friendGameInvitePoll=null;
+async function watchFriendGameInvite(inviteId){
+ if(friendGameInvitePoll)clearInterval(friendGameInvitePoll);
+ friendGameInvitePoll=setInterval(async()=>{
+  try{
+   const {data,error}=await supabaseClient.rpc('get_friend_game_invite_status',{p_invite:inviteId});
+   if(error)throw error;
+   if(data.status==='matched'){
+    clearInterval(friendGameInvitePoll);friendGameInvitePoll=null;
+    $('socialStatus').textContent='Arkadaşın daveti kabul etti. Maç başlıyor!';
+    enterOnlineGame(data);
+   }else if(data.status==='declined'||data.status==='expired'){
+    clearInterval(friendGameInvitePoll);friendGameInvitePoll=null;
+    $('socialStatus').textContent='Arkadaşın maç davetini kabul etmedi.';
+   }
+  }catch(err){console.warn('Maç daveti kontrolü:',err.message);}
+ },1800);
+}
 $('myFriendsList').addEventListener('click',async e=>{
  const b=e.target.closest('[data-friend-invite]');if(!b)return;
- const r=await supabaseClient.from('party_invites').insert({sender_id:currentUser.id,receiver_id:b.dataset.friendInvite});
- $('socialStatus').textContent=r.error?'Davet gönderilemedi: '+r.error.message:'Davet bildirimi gönderildi. Canlı oda bağlantısı sonraki aşamada.';loadNextFeatures();
+ if(!currentUser){$('socialStatus').textContent='Önce giriş yap.';return;}
+ b.disabled=true;
+ try{
+  const nickname=$('profileNickname')?.value.trim()||currentUser.user_metadata?.nickname||'Gezgin';
+  const {data,error}=await supabaseClient.rpc('send_friend_game_invite',{p_receiver:b.dataset.friendInvite,p_nickname:nickname});
+  if(error)throw error;
+  $('socialStatus').textContent='🎮 Maç isteği gönderildi! Arkadaşın kabul edince maç otomatik başlayacak.';
+  watchFriendGameInvite(data.invite_id);loadNextFeatures();
+ }catch(err){$('socialStatus').textContent='Maç isteği gönderilemedi: '+err.message;}
+ finally{b.disabled=false;}
 });
 $('partyInviteList').addEventListener('click',async e=>{
  const b=e.target.closest('[data-accept-party]');if(!b)return;
- const r=await supabaseClient.from('party_invites').update({status:'accepted'}).eq('id',b.dataset.acceptParty).eq('receiver_id',currentUser.id);
- $('socialStatus').textContent=r.error?'Davet yanıtlanamadı: '+r.error.message:'Davet kabul edildi. Canlı oda bağlantısı henüz tamamlanmadı.';loadNextFeatures();
+ b.disabled=true;
+ try{
+  const nickname=$('profileNickname')?.value.trim()||currentUser.user_metadata?.nickname||'Gezgin';
+  const {data,error}=await supabaseClient.rpc('accept_friend_game_invite',{p_invite:b.dataset.acceptParty,p_nickname:nickname});
+  if(error)throw error;
+  $('socialStatus').textContent='🎉 Maç daveti kabul edildi. Oyun açılıyor!';
+  enterOnlineGame(data);
+ }catch(err){$('socialStatus').textContent='Davet kabul edilemedi: '+err.message;b.disabled=false;loadNextFeatures();}
 });
 $('practiceMistakes').onclick=async()=>{
  const r=await supabaseClient.from('country_mistakes').select('country').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);
