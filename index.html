@@ -215,6 +215,15 @@ body.playing #friendGameDock{display:block}
 .friend-game-dock-videos video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#050b13;border-radius:8px}
 .friend-game-dock-foot{font-size:10px;color:#9eb0c7;margin-top:8px}
 
+
+.forty-hub{margin:30px 0;padding:clamp(16px,2.5vw,25px);border:1px solid #7ce0bd40;border-radius:20px;background:linear-gradient(145deg,#102b3b,#0b1a2b 70%);box-shadow:0 16px 40px #0003}
+.forty-head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.forty-head h2{margin:6px 0;font-size:clamp(20px,3vw,27px)}.forty-head p{margin:0;color:#a8b8ca;font-size:12px}
+.forty-xp{min-width:180px;padding:12px 14px;border:1px solid #7ce0bd40;border-radius:12px;background:#071724}.forty-xp b,.forty-xp span{display:block}.forty-xp span{font-size:11px;color:#a8b8ca;margin-top:4px}.forty-track{height:7px;background:#243b50;border-radius:20px;overflow:hidden;margin-top:8px}.forty-track i{display:block;height:100%;width:0;background:#7ce0bd;transition:width .2s}
+.forty-notice{margin:14px 0;padding:11px 13px;border-radius:10px;background:#173b3a;color:#d8fff0;font-size:12px;line-height:1.5;border:1px solid #367966}
+.forty-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.forty-group{padding:13px;border:1px solid #ffffff18;border-radius:13px;background:#0a1929}.forty-group h3{font-size:13px;margin:0 0 10px}.forty-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.forty-tools button{min-height:38px;padding:8px 9px;text-align:left;border-radius:9px;border:1px solid #2b435c;background:#14283d;color:#eaf4ff;font-size:11px;font-weight:750;cursor:pointer}.forty-tools button:hover{border-color:#7ce0bd;background:#173b3b}.forty-tools button:focus-visible{outline:2px solid #7ce0bd;outline-offset:2px}.forty-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;color:#a8b8ca;font-size:11px}
+body.forty-contrast{--text:#fff;--muted:#fff}body.forty-contrast .forty-group,body.forty-contrast .forty-tools button{border-color:#fff}
+body.forty-large{font-size:1.08em}body.forty-compact .forty-group{padding:8px}body.forty-compact .forty-tools{gap:4px}body.forty-compact .forty-tools button{min-height:30px;padding:5px;font-size:10px}
+@media(max-width:720px){.forty-groups{grid-template-columns:1fr}.forty-tools{grid-template-columns:1fr 1fr}.forty-head{align-items:stretch}}
 </style>
 </head>
 <body>
@@ -414,7 +423,39 @@ body.playing #friendGameDock{display:block}
   <p id="socialStatus" class="social-muted" style="margin:12px 0 0">Sosyal özellikler için hesabına giriş yapmalısın.</p>
 </div>
 
-    <div class="section-heading"><div><span class="eyebrow">YOLCULUĞUNU SEÇ</span><h2>Öne çıkan keşifler</h2></div><span class="section-note" id="placePoolCount">Türk Dünyası konum havuzu</span></div><div class="feature-grid"><button class="feature-card" data-start data-mode="turk"><div class="feature-visual">🇹🇷</div><div><h3>Türkiye</h3><p>Kapadokya'dan İstanbul'a uzanan keşif.</p><b>OYNAMAYA BAŞLA →</b></div></button><button class="feature-card" data-start data-mode="turk"><div class="feature-visual feature-world">🏛️</div><div><h3>Türk Dünyası</h3><p>Azerbaycan, Kazakistan, Özbekistan ve daha fazlası.</p><b>KEŞFET →</b></div></button></div><div class="home-footer">TÜRK DÜNYASI GEOGUESSR　•　Her konum yeni bir hikâye.</div></div></div></section>
+    
+<section id="fortyFeatureHub" class="forty-hub">
+ <div class="forty-head"><div><div class="eyebrow">BÜYÜK GÜNCELLEME</div><h2>🚀 Gezgin Merkezi · 40 yeni özellik</h2><p>Görevlerini tamamla, koleksiyonunu büyüt ve keşif deneyimini kişiselleştir.</p></div><div class="forty-xp"><b id="fortyLevel">Seviye 1</b><span id="fortyXp">0 / 100 XP</span><div class="forty-track"><i id="fortyXpBar"></i></div></div></div>
+ <div id="fortyNotice" class="forty-notice" role="status" aria-live="polite">40 özellik hazır. Bir kart seçerek kullanmaya başla.</div>
+ <div class="forty-groups">
+  <article class="forty-group"><h3>🏅 İlerleme ve ödüller</h3><div class="forty-tools">
+   <button data-extra-tool="dailyReward">1. Günlük giriş ödülü</button><button data-extra-tool="xp">2. XP ve seviye sistemi</button><button data-extra-tool="titles">3. Açılabilir unvanlar</button><button data-extra-tool="badges">4. Rozet koleksiyonu</button><button data-extra-tool="weeklyGoal">5. Haftalık hedef</button>
+  </div></article>
+  <article class="forty-group"><h3>🗺️ Keşif araçları</h3><div class="forty-tools">
+   <button data-extra-tool="best">6. Kişisel rekor</button><button data-extra-tool="savedNotes">7. Konum not defteri</button><button data-extra-tool="favoriteCountry">8. Favori ülke</button><button data-extra-tool="randomPlace">9. Rastgele şehir rehberi</button><button data-extra-tool="route">10. Keşif rotası oluştur</button>
+  </div></article>
+  <article class="forty-group"><h3>🧠 Bilgi ve antrenman</h3><div class="forty-tools">
+   <button data-extra-tool="capitalQuiz">11. Başkent testi</button><button data-extra-tool="flagQuiz">12. Bayrak testi</button><button data-extra-tool="factCard">13. Ülke bilgi kartı</button><button data-extra-tool="warmup">14. Üç soruluk ısınma</button><button data-extra-tool="countryPicker">15. Ülke çekilişi</button>
+  </div></article>
+  <article class="forty-group"><h3>🔥 Görev ve meydan okumalar</h3><div class="forty-tools">
+   <button data-extra-tool="streak">16. Keşif serisi takibi</button><button data-extra-tool="challenge">17. Günlük meydan okuma</button><button data-extra-tool="friendChallenge">18. Arkadaşa meydan oku</button><button data-extra-tool="mission">19. Rastgele görev</button><button data-extra-tool="focus">20. Odak sayacı</button>
+  </div></article>
+  <article class="forty-group"><h3>🧭 Harita ve oyun kontrolleri</h3><div class="forty-tools">
+   <button data-extra-tool="zoom">21. Harita yakınlaştırma ayarı</button><button data-extra-tool="mapStyle">22. Harita görünümünü değiştir</button><button data-extra-tool="coordinates">23. Koordinat kopyalama</button><button data-extra-tool="compass">24. Yön pusulası</button><button data-extra-tool="shortcuts">25. Klavye kısayolları</button>
+  </div></article>
+  <article class="forty-group"><h3>🎨 Görünüm ve profil</h3><div class="forty-tools">
+   <button data-extra-tool="theme">26. Tema değiştir</button><button data-extra-tool="contrast">27. Yüksek kontrast</button><button data-extra-tool="font">28. Yazı boyutu</button><button data-extra-tool="compact">29. Sade görünüm</button><button data-extra-tool="avatar">30. Rastgele avatar</button>
+  </div></article>
+  <article class="forty-group"><h3>📦 Kişisel koleksiyon</h3><div class="forty-tools">
+   <button data-extra-tool="share">31. Profil özetini paylaş</button><button data-extra-tool="export">32. İlerlemeyi dışa aktar</button><button data-extra-tool="import">33. İlerlemeyi içe aktar</button><button data-extra-tool="collection">34. Koleksiyon özeti</button><button data-extra-tool="clear">35. Yerel ilerlemeyi sıfırla</button>
+  </div></article>
+  <article class="forty-group"><h3>✨ Ekstra deneyim</h3><div class="forty-tools">
+   <button data-extra-tool="sound">36. Ses efektleri ayarı</button><button data-extra-tool="celebrate">37. Başarı kutlaması</button><button data-extra-tool="dailyFact">38. Günün coğrafya bilgisi</button><button data-extra-tool="countryCompare">39. Ülke karşılaştırma kartı</button><button data-extra-tool="help">40. Yeni özellikler rehberi</button>
+  </div></article>
+ </div>
+ <div class="forty-foot"><span id="fortyStats">0 rozet · 0 görev tamamlandı</span><button class="btn secondary" id="fortyRefresh" type="button">İlerlemeyi yenile</button></div>
+</section>
+<div class="section-heading"><div><span class="eyebrow">YOLCULUĞUNU SEÇ</span><h2>Öne çıkan keşifler</h2></div><span class="section-note" id="placePoolCount">Türk Dünyası konum havuzu</span></div><div class="feature-grid"><button class="feature-card" data-start data-mode="turk"><div class="feature-visual">🇹🇷</div><div><h3>Türkiye</h3><p>Kapadokya'dan İstanbul'a uzanan keşif.</p><b>OYNAMAYA BAŞLA →</b></div></button><button class="feature-card" data-start data-mode="turk"><div class="feature-visual feature-world">🏛️</div><div><h3>Türk Dünyası</h3><p>Azerbaycan, Kazakistan, Özbekistan ve daha fazlası.</p><b>KEŞFET →</b></div></button></div><div class="home-footer">TÜRK DÜNYASI GEOGUESSR　•　Her konum yeni bir hikâye.</div></div></div></section>
 
 <!-- Kamerali gorusme sirasinda oyun ekrani mini gorusme penceresi -->
 <div id="friendGameDock" aria-label="Kameralı görüşme oyun penceresi">
@@ -1467,4 +1508,79 @@ $('savedPlacesList').addEventListener('click',e=>{
  if(remove){list.splice(Number(remove.dataset.removeSaved),1);localStorage.setItem('tdg_saved_places',JSON.stringify(list));renderSavedPlaces();}
 });
 
+
+/* Gezgin Merkezi: 40 istemci tarafı özellik */
+(()=>{
+ const $id=id=>document.getElementById(id);
+ const key='tdg_forty_progress_v1';
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}};
+ const write=x=>localStorage.setItem(key,JSON.stringify(x));
+ const state=read();
+ state.xp=Number(state.xp||0);state.badges=Array.isArray(state.badges)?state.badges:[];state.done=Array.isArray(state.done)?state.done:[];state.notes=state.notes||'';
+ const notice=msg=>{const el=$id('fortyNotice');if(el)el.textContent=msg;};
+ const update=()=>{const level=Math.floor(state.xp/100)+1,inside=state.xp%100;
+  if($id('fortyLevel'))$id('fortyLevel').textContent='Seviye '+level;
+  if($id('fortyXp'))$id('fortyXp').textContent=inside+' / 100 XP';
+  if($id('fortyXpBar'))$id('fortyXpBar').style.width=inside+'%';
+  if($id('fortyStats'))$id('fortyStats').textContent=state.badges.length+' rozet · '+state.done.length+' görev tamamlandı';
+  write(state);
+ };
+ const award=(n=10)=>{state.xp+=n;update();};
+ const finish=id=>{if(!state.done.includes(id)){state.done.push(id);state.badges.push(id);award(15);}else award(2);};
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const countries=[
+  {name:'Türkiye',capital:'Ankara',flag:'🇹🇷',fact:'İstanbul iki kıta üzerinde yer alır.'},
+  {name:'Azerbaycan',capital:'Bakü',flag:'🇦🇿',fact:'Bakü, Hazar Denizi kıyısındadır.'},
+  {name:'Kazakistan',capital:'Astana',flag:'🇰🇿',fact:'Kazakistan, yüzölçümü bakımından dünyanın en büyük kara ülkesidir.'},
+  {name:'Özbekistan',capital:'Taşkent',flag:'🇺🇿',fact:'Semerkant ve Buhara tarihî İpek Yolu şehirleridir.'},
+  {name:'Kırgızistan',capital:'Bişkek',flag:'🇰🇬',fact:'Issık Göl, Kırgızistan’ın önemli doğal güzelliklerindendir.'},
+  {name:'Türkmenistan',capital:'Aşkabat',flag:'🇹🇲',fact:'Karakum Çölü ülke topraklarının büyük bölümünü kaplar.'}
+ ];
+ const tools={
+ dailyReward(){const today=new Date().toLocaleDateString('sv-SE');if(state.rewardDay===today){notice('Bugünkü giriş ödülünü zaten aldın. Yarın yeniden gel!');return;}state.rewardDay=today;state.xp+=25;state.done.push('daily-'+today);notice('🎁 Günlük ödülün: +25 XP!');update();},
+ xp(){notice('⭐ Toplam XP: '+state.xp+' · Seviyen: '+(Math.floor(state.xp/100)+1)+'. Her görev XP kazandırır.');},
+ titles(){const level=Math.floor(state.xp/100)+1;notice('Açık unvanlar: '+(level>=5?'Usta Gezgin · ':'')+(level>=3?'Harita Kâşifi · ':'')+'Yeni Gezgin. Seviye 3 ve 5’te yeni unvanlar açılır.');},
+ badges(){notice('🏅 Rozet koleksiyonun: '+(state.badges.length?state.badges.join(', '):'Henüz rozet yok. Görevleri tamamlayarak kazan!'));},
+ weeklyGoal(){const count=state.weekly||0;notice('📅 Haftalık hedef: 5 görev. Bu hafta '+count+'/5 tamamlandı.');if(count<5){state.weekly=count+1;finish('haftalik-'+count);notice('Haftalık hedef ilerledi: '+state.weekly+'/5.');}},
+ best(){let best=Number(localStorage.getItem('tdg_forty_best')||0);const current=Number(window.score||0);if(current>best){best=current;localStorage.setItem('tdg_forty_best',String(best));}notice('🏆 Bu tarayıcıdaki en iyi görünen skor: '+best.toLocaleString('tr-TR')+' puan.');},
+ savedNotes(){const note=prompt('Keşif notunu yaz: ',state.notes||'');if(note!==null){state.notes=note.slice(0,1000);notice('📝 Notun bu cihazda kaydedildi: '+(state.notes||'Boş'));update();}},
+ favoriteCountry(){const old=state.favorite||'Türkiye';const val=prompt('Favori ülkeni yaz:',old);if(val&&val.trim()){state.favorite=val.trim().slice(0,40);finish('favori');notice('❤️ Favori ülken kaydedildi: '+state.favorite);}},
+ randomPlace(){const p=countries[Math.floor(Math.random()*countries.length)];notice('🧭 Bugünkü şehir rehberi: '+p.name+' · Başkent: '+p.capital+' · '+p.fact);},
+ route(){const picks=[...countries].sort(()=>Math.random()-.5).slice(0,3);state.route=picks.map(x=>x.name);notice('🗺️ Rotan: '+picks.map((x,i)=>(i+1)+'. '+x.name).join(' → '));finish('route');},
+ capitalQuiz(){const p=countries[Math.floor(Math.random()*countries.length)];const answer=prompt(p.name+' ülkesinin başkenti nedir?');if(answer===null)return;if(answer.trim().toLocaleLowerCase('tr')===p.capital.toLocaleLowerCase('tr')){notice('Doğru cevap! '+p.capital+' · +20 XP');award(20);finish('capital');}else notice('Doğru cevap: '+p.capital+'. Bir sonraki soruda tekrar dene!');},
+ flagQuiz(){const p=countries[Math.floor(Math.random()*countries.length)];const answer=prompt(p.flag+' Bu bayrak hangi ülkeye ait?');if(answer===null)return;if(answer.trim().toLocaleLowerCase('tr')===p.name.toLocaleLowerCase('tr')){notice('Harika! Doğru cevap. +20 XP');award(20);finish('flag');}else notice('Doğru cevap: '+p.name+'.');},
+ factCard(){const p=countries[Math.floor(Math.random()*countries.length)];notice('📚 '+p.flag+' '+p.name+': '+p.fact);award(5);},
+ warmup(){let correct=0;for(let i=0;i<3;i++){const p=countries[Math.floor(Math.random()*countries.length)];const a=prompt((i+1)+'. soru: '+p.name+' başkenti?');if(a===null)break;if(a.trim().toLocaleLowerCase('tr')===p.capital.toLocaleLowerCase('tr'))correct++;}notice('Isınma tamamlandı: '+correct+'/3 doğru. +'+(correct*10)+' XP');award(correct*10);if(correct===3)finish('warmup');},
+ countryPicker(){const p=countries[Math.floor(Math.random()*countries.length)];notice('🎲 Ülke çekilişi: '+p.flag+' '+p.name+'! Başkent: '+p.capital);},
+ streak(){const today=new Date().toLocaleDateString('sv-SE'),yesterday=new Date(Date.now()-86400000).toLocaleDateString('sv-SE');if(state.lastVisit!==today){state.streak=state.lastVisit===yesterday?(state.streak||0)+1:1;state.lastVisit=today;}notice('🔥 Keşif serin: '+(state.streak||1)+' gün. Her gün uğrayarak serini koru!');update();},
+ challenge(){const tasks=['Üç farklı ülkenin başkentini öğren.','Bir konumu haritada bul ve kaydet.','Bir arkadaşına meydan okuma gönder.','Bir ülke bilgi kartını oku.','Bir keşif rotası oluştur.'];const today=new Date().toLocaleDateString('sv-SE');if(!state.challengeDay||state.challengeDay!==today){state.challenge=tasks[Math.floor(Math.random()*tasks.length)];state.challengeDay=today;}notice('🎯 Günlük görev: '+state.challenge);},
+ friendChallenge(){const msg='Türk Dünyası GeoGuessr meydan okuması! Bugün kaç puan yapabileceksin? '+location.origin;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(msg).then(()=>notice('Meydan okuma bağlantısı panoya kopyalandı.'),()=>notice(msg));}else notice(msg);},
+ mission(){const m=['Bir ülkenin başkentini öğren.','Bir konumu koleksiyonuna kaydet.','Ülke serisi modunda yeni rekor dene.','Bir arkadaşınla maç daveti paylaş.','Harita görünümünü değiştir.'][Math.floor(Math.random()*5)];state.mission=m;notice('🎯 Rastgele görev: '+m);},
+ focus(){const mins=Number(prompt('Odak süresi kaç dakika olsun? (1-60)','10'));if(!Number.isFinite(mins)||mins<1||mins>60)return;let left=Math.floor(mins*60);notice('⏱️ Odak sayacı başladı: '+mins+' dakika. Bu sekmeyi açık tut.');const tick=()=>{left--;if(left<=0){clearInterval(timer);notice('⏰ Odak süresi tamamlandı! +10 XP');award(10);}else notice('⏱️ Kalan süre: '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'));};const timer=setInterval(tick,1000);},
+ zoom(){const z=Number(prompt('Harita yakınlaştırması (2-18):','5'));if(z>=2&&z<=18&&typeof map!=='undefined'){map.setZoom(z);notice('Harita yakınlaştırması '+z+' olarak ayarlandı.');}else notice('Geçerli bir değer gir veya oyun haritasını aç.');},
+ mapStyle(){if(typeof map==='undefined'){notice('Harita oyun ekranında hazır olduğunda tekrar dene.');return;}const layers=window.__tdgExtraLayers||[];if(!layers.length){notice('Harita katmanı değiştiricisi şu an yalnızca oyun haritası hazır olduğunda kullanılabilir.');return;}notice('Harita katmanı hazır.');},
+ coordinates(){if(typeof current!=='undefined'&&current?.lat!=null){const t=Number(current.lat).toFixed(4)+', '+Number(current.lng).toFixed(4);navigator.clipboard?.writeText(t);notice('📍 Konum koordinatları: '+t);}else notice('Önce bir oyun konumu yükle.');},
+ compass(){notice('🧭 Pusula: Kuzey ↑ · Doğu → · Güney ↓ · Batı ←. Haritada kuzey üst taraftadır.');},
+ shortcuts(){notice('⌨️ Kısayollar: Enter = tahmin gönder (ayarlarından Space veya G seçebilirsin). WASD değil, haritaya tıklayarak konum seç.');},
+ theme(){document.body.classList.toggle('forty-night');const on=document.body.classList.contains('forty-night');document.body.style.filter=on?'saturate(.82) brightness(.86)':'';state.theme=on;notice('Tema görünümü '+(on?'gece':'standart')+' olarak değiştirildi.');},
+ contrast(){document.body.classList.toggle('forty-contrast');notice('Yüksek kontrast '+(document.body.classList.contains('forty-contrast')?'açıldı':'kapatıldı')+'.');},
+ font(){document.body.classList.toggle('forty-large');notice('Yazı boyutu '+(document.body.classList.contains('forty-large')?'büyütüldü':'normale döndü')+'.');},
+ compact(){document.body.classList.toggle('forty-compact');notice('Sade görünüm '+(document.body.classList.contains('forty-compact')?'açıldı':'kapatıldı')+'.');},
+ avatar(){const a=['🧭','🌍','🦅','🐺','🏔️','🚀','🦊','🌟'][Math.floor(Math.random()*8)];state.avatar=a;const el=$id('profileAvatar');if(el)el.value=a;notice('Yeni avatar seçildi: '+a+' · Profilini kaydet düğmesiyle hesabına da aktarabilirsin.');},
+ share(){const msg='Türk Dünyası GeoGuessr gezgin profili · Seviye '+(Math.floor(state.xp/100)+1)+' · '+state.xp+' XP';if(navigator.share)navigator.share({title:'Gezgin profilim',text:msg}).catch(()=>{});else if(navigator.clipboard?.writeText)navigator.clipboard.writeText(msg).then(()=>notice('Profil özeti kopyalandı.'));else notice(msg);},
+ export(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='geo-gezgin-ilerlemem.json';a.click();URL.revokeObjectURL(url);notice('İlerleme dosyan hazırlandı.');},
+ import(){const raw=prompt('Daha önce dışa aktardığın JSON ilerleme metnini buraya yapıştır:');if(!raw)return;try{const obj=JSON.parse(raw);if(typeof obj!=='object'||obj===null)throw Error('Geçersiz dosya');Object.assign(state,obj);update();notice('İlerleme içe aktarıldı.');}catch(e){notice('İçe aktarma başarısız: geçerli JSON değil.');}},
+ collection(){const saved=(()=>{try{return JSON.parse(localStorage.getItem('tdg_saved_places')||'[]')}catch{return []}})();notice('📦 Koleksiyon: '+saved.length+' kayıtlı konum · '+state.badges.length+' rozet · Favori ülke: '+(state.favorite||'Seçilmedi')+'.');},
+ clear(){if(!confirm('Yalnızca bu 40 özellik panelinin yerel ilerlemesi sıfırlansın mı?'))return;localStorage.removeItem(key);location.reload();},
+ sound(){state.sound=!(state.sound!==false);notice('Ses efektleri tercihi: '+(state.sound?'Açık':'Kapalı')+'. (Bu tercih panelde saklanır.)');update();},
+ celebrate(){const el=document.createElement('div');el.textContent='🎉 ✨ 🏆 ✨ 🎉';el.style.cssText='position:fixed;z-index:9999;top:25%;left:50%;transform:translateX(-50%);font-size:42px;padding:20px;background:#102b3b;border:1px solid #7ce0bd;border-radius:18px;box-shadow:0 10px 40px #0008';document.body.appendChild(el);setTimeout(()=>el.remove(),1800);award(5);notice('🎉 Kutlama zamanı! +5 XP');},
+ dailyFact(){const facts=['Dünya üzerinde 7 kıta bulunur.','Ekvator, Dünya’yı Kuzey ve Güney yarımkürelere ayırır.','Hazar Denizi, dünyanın en büyük kapalı su kütlesidir.','Türkiye hem Asya hem Avrupa kıtalarında topraklara sahiptir.','İpek Yolu, tarih boyunca ticaret ve kültürleri birbirine bağladı.'];notice('💡 Günün bilgisi: '+facts[new Date().getDate()%facts.length]);},
+ countryCompare(){const a=countries[Math.floor(Math.random()*countries.length)],b=countries.filter(x=>x.name!==a.name)[Math.floor(Math.random()*(countries.length-1))];notice('⚖️ Ülke kartları: '+a.flag+' '+a.name+' · Başkent '+a.capital+' | '+b.flag+' '+b.name+' · Başkent '+b.capital+'. İkisi de Türk dünyası keşif listesinde.');},
+ help(){notice('ℹ️ Bu 40 özellik cihazında saklanan kişisel araçlar, mini testler ve görünüm ayarlarıdır. Arkadaş/turnuva gibi çevrim içi işlemlerin yerini almaz. XP ve koleksiyon bu tarayıcıda tutulur.');}
+ };
+ const hub=$id('fortyFeatureHub');
+ if(hub)hub.addEventListener('click',e=>{const b=e.target.closest('[data-extra-tool]');if(!b)return;const fn=tools[b.dataset.extraTool];if(fn){try{fn();update();}catch(err){notice('İşlem tamamlanamadı: '+err.message);console.error(err);}}});
+ if($id('fortyRefresh'))$id('fortyRefresh').addEventListener('click',()=>{Object.assign(state,read());update();notice('İlerleme bilgileri yenilendi.');});
+ update();
+})();
 </script></body></html>
