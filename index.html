@@ -505,27 +505,32 @@ function randomGlobalTarget(){
 function shufflePool(){const source=countryFilter==='all'?places:places.filter(x=>x.country===countryFilter);const pool=source.length?source:places;return pool.map(x=>({...x,name:'Rastgele konum'})).sort(()=>Math.random()-.5)}
 async function findImage(place){
  const stableSeed=Math.abs(Math.sin(place.lat*917+place.lng*613));
- const jitterLat=gameMode==='daily'?(stableSeed-.5)*0.018:(Math.random()-.5)*0.018;
- const jitterLng=gameMode==='daily'?(Math.abs(Math.sin(place.lng*733+place.lat*419))-.5)*0.018:(Math.random()-.5)*0.018;
+ const jitterLat=gameMode==='daily'?(stableSeed-.5)*0.008:(Math.random()-.5)*0.008;
+ const jitterLng=gameMode==='daily'?(Math.abs(Math.sin(place.lng*733+place.lat*419))-.5)*0.008:(Math.random()-.5)*0.008;
  const targetLat=Math.max(-85,Math.min(85,place.lat+jitterLat));
  const targetLng=place.lng+jitterLng;
- const half=0.0025;
- const bbox=[targetLng-half,Math.max(-89,targetLat-half),targetLng+half,Math.min(89,targetLat+half)].join(',');
- const params=new URLSearchParams({bbox,limit:"100",fields:"id,computed_geometry,geometry,is_pano,compass_angle,captured_at",access_token:token});
- const response=await fetch("https://graph.mapillary.com/images?"+params.toString());
- if(!response.ok){const detail=await response.text();throw new Error("Mapillary API HTTP "+response.status+" • "+detail.slice(0,220));}
- const json=await response.json();
- const candidates=(json.data||[]).map(item=>{
-  const coords=item.computed_geometry?.coordinates||item.geometry?.coordinates;
-  return coords?{...item,lng:coords[0],lat:coords[1]}:null;
- }).filter(Boolean);
- if(!candidates.length)return null;
- const unique=[...new Map(candidates.map(x=>[String(x.id),x])).values()];
- // Mapillary aynı fotoğrafı yakın koordinatlarda tekrar döndürebilir. Önceki turlarda gösterilenleri ele.
- const fresh=unique.filter(x=>!seenImageIds.has(String(x.id)));
- if(!fresh.length)return null;
- const pool=gameMode==='daily'?[...fresh].sort((a,b)=>String(a.id).localeCompare(String(b.id))):fresh;
- return pool[Math.floor(Math.random()*pool.length)];
+ // Dar kutuda görüntü bulunamazsa kademeli olarak daha geniş çevreyi tara.
+ // Her aşamada en yakın görüntülerden seçim yap; boş koordinat yüzünden turun boşa düşmesini azalt.
+ for(const half of [0.006,0.012,0.02]){
+  const bbox=[targetLng-half,Math.max(-89,targetLat-half),targetLng+half,Math.min(89,targetLat+half)].join(',');
+  const params=new URLSearchParams({bbox,limit:"100",fields:"id,computed_geometry,geometry,is_pano,compass_angle,captured_at",access_token:token});
+  const response=await fetch("https://graph.mapillary.com/images?"+params.toString());
+  if(!response.ok){const detail=await response.text();throw new Error("Mapillary API HTTP "+response.status+" • "+detail.slice(0,220));}
+  const json=await response.json();
+  const candidates=(json.data||[]).map(item=>{
+   const coords=item.computed_geometry?.coordinates||item.geometry?.coordinates;
+   return coords?{...item,lng:coords[0],lat:coords[1]}:null;
+  }).filter(Boolean);
+  const unique=[...new Map(candidates.map(x=>[String(x.id),x])).values()];
+  const fresh=unique.filter(x=>!seenImageIds.has(String(x.id)));
+  if(fresh.length){
+   fresh.sort((a,b)=>distanceKm(targetLat,targetLng,a.lat,a.lng)-distanceKm(targetLat,targetLng,b.lat,b.lng));
+   const nearest=fresh.slice(0,Math.min(30,fresh.length));
+   const pool=gameMode==='daily'?[...nearest].sort((a,b)=>String(a.id).localeCompare(String(b.id))):nearest;
+   return pool[Math.floor(Math.random()*pool.length)];
+  }
+ }
+ return null;
 }
 function distanceKm(lat1,lon1,lat2,lon2){const R=6371,toRad=x=>x*Math.PI/180;const dLat=toRad(lat2-lat1),dLon=toRad(lon2-lon1);const a=Math.sin(dLat/2)**2+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(a))}
 function destroyViewer(){if(viewer){try{viewer.remove()}catch(e){}viewer=null}}
