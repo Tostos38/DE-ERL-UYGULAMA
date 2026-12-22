@@ -189,10 +189,21 @@ input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shado
 .tournament-progress{height:7px;background:#263b52;border-radius:20px;overflow:hidden;margin:11px 0 9px}.tournament-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#4dbb9b,#9be6b7);transition:width .25s}
 .tournament-item-bottom{font-size:11px;color:var(--muted)}.tournament-item-bottom .btn{font-size:11px;padding:7px 11px}.tournament-item-bottom .btn:disabled{opacity:.65;cursor:default}
 @media(max-width:700px){.tournament-item{padding:11px}.tournament-item-bottom{align-items:flex-start}}
+
+/* Kamerali arkadas odasi */
+.friend-video-card{margin:16px 0;padding:16px;border:1px solid #7ce0bd45;border-radius:16px;background:linear-gradient(145deg,#10283b,#0b1929)}
+.friend-video-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.friend-video-controls input{min-width:150px;flex:1;padding:11px;border-radius:9px;border:1px solid #38516e;background:#081321;color:#eef5ff}
+.friend-video-stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.friend-video-stage video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#050b13;border:1px solid #ffffff25;border-radius:12px}
+.friend-video-label{font-size:12px;color:#a8b8ca;margin:0 0 6px}
+.friend-video-status{font-size:13px;color:#b9f3d9;min-height:22px;margin:8px 0}
+@media(max-width:650px){.friend-video-stage{grid-template-columns:1fr}.friend-video-card{padding:12px}}
+
 </style>
 </head>
 <body>
-<section id="homeScreen"><div class="home-top"><div class="home-logo">🌍 <b>TÜRK DÜNYASI <span>GEOGUESSR</span></b></div><nav class="home-nav"><button class="nav-active">ANA SAYFA</button><button data-start data-mode="daily">GÜNLÜK MEYDAN OKUMA</button><button data-start data-mode="world">KEŞFET</button><button id="onlineOpen">ARKADAŞLARLA OYNA</button><button id="socialOpen">SOSYAL MERKEZ</button></nav><div class="profile-chip" id="profileChip">🧭 Misafir</div></div><div class="home-layout"><aside class="home-sidebar"><div class="side-label">OYUN MODLARI</div><button class="side-link selected" data-start data-mode="world">🌐　Dünya Keşfi</button><button class="side-link" data-start data-mode="daily">📅　Günlük Meydan Okuma</button><button class="side-link" data-start data-mode="streak">🔥　Ülke Serisi</button><button class="side-link" data-start>⚔️　Bilge Bot ile Düello</button><div class="side-divider"></div><div class="side-label">TÜRK DÜNYASI</div><button class="side-link" data-start data-mode="turk">🗺️　Türk Dünyası</button><button class="side-link" data-start data-mode="turk">🏙️　Türkiye Sokakları</button><button class="side-link" id="onlineSide">👥　Arkadaşlarla Oyna</button><button class="side-link" id="socialSide">🏅　Sosyal Merkez</button></aside><div class="home-content"><div class="welcome-row"><div><div class="eyebrow">YENİ BİR YOLCULUK BAŞLIYOR</div><h1>Dünyayı keşfet. <span>Tahminini yap.</span></h1><p>Türk dünyasından dünyanın dört bir yanına uzanan gerçek sokak görüntülerini keşfet.</p></div><div class="welcome-compass">🧭</div></div><div class="country-filter"><label for="countryFilter">Türk Dünyası ülke filtresi</label><select id="countryFilter"><option value="all">Tüm ülkeler ve bölgeler</option></select><span id="countryFilterNote">Konum havuzunu ülkeye göre daralt.</span></div><div class="mode-grid"><button class="mode-card" data-start data-mode="world"><div class="mode-art globe-art">🌍</div><div class="mode-copy"><span class="mode-kicker">TEK OYUNCULU</span><h2>Keşif Modu</h2><p>Dünyanın her yerinden mahalle, cadde, köy yolu ve sıradan sokakları keşfet.</p><b>KEŞFET　→</b></div></button><button class="mode-card" data-start data-mode="daily"><div class="mode-art daily-art">⚡</div><div class="mode-copy"><span class="mode-kicker">HER GÜN YENİ BİR KONUM</span><h2>Günlük Meydan Okuma</h2><p>Herkes için aynı günlük rota. Beş turda en yüksek puanı topla.</p><b>OYNA　→</b></div></button><button class="mode-card" data-start data-mode="world"><div class="mode-art duel-art">🏆</div><div class="mode-copy"><span class="mode-kicker">REKABETÇİ</span><h2>Bilge Bot ile Düello</h2><p>Her turda botla yarış, dayanıklılığını koru.</p><b>DÜELLOYA BAŞLA　→</b></div></button><button class="mode-card extra-mode" data-start data-mode="daily"><div class="mode-art daily-art">📅</div><div class="mode-copy"><span class="mode-kicker">HER GÜN YENİ 5 KONUM</span><h2>Günlük Meydan Okuma</h2><p>Herkes için aynı günlük rota. Beş turda en yüksek puanı topla.</p><b>GÜNLÜĞÜ OYNA　→</b></div></button><button class="mode-card extra-mode" data-start data-mode="streak"><div class="mode-art world-art">🔥</div><div class="mode-copy"><span class="mode-kicker">ÜLKE BİLGİNİ DENE</span><h2>Ülke Serisi</h2><p>Sokak görüntüsünün hangi ülkede olduğunu seç. Kaç doğru yapabileceksin?</p><b>SERİYİ BAŞLAT　→</b></div></button></div><div id="onlinePanel" class="setup" style="display:none">
+<section id="homeScreen"><div class="home-top"><div class="home-logo">🌍 <b>TÜRK DÜNYASI <span>GEOGUESSR</span></b></div><nav class="home-nav"><button class="nav-active">ANA SAYFA</button><button data-start data-mode="daily">GÜNLÜK MEYDAN OKUMA</button><button data-start data-mode="world">KEŞFET</button><button id="onlineOpen">ARKADAŞLARLA OYNA</button><button id="socialOpen">SOSYAL MERKEZ</button><button id="videoOpen">📹 KAMERALI ARKADAŞ</button></nav><div class="profile-chip" id="profileChip">🧭 Misafir</div></div><div class="home-layout"><aside class="home-sidebar"><div class="side-label">OYUN MODLARI</div><button class="side-link selected" data-start data-mode="world">🌐　Dünya Keşfi</button><button class="side-link" data-start data-mode="daily">📅　Günlük Meydan Okuma</button><button class="side-link" data-start data-mode="streak">🔥　Ülke Serisi</button><button class="side-link" data-start>⚔️　Bilge Bot ile Düello</button><div class="side-divider"></div><div class="side-label">TÜRK DÜNYASI</div><button class="side-link" data-start data-mode="turk">🗺️　Türk Dünyası</button><button class="side-link" data-start data-mode="turk">🏙️　Türkiye Sokakları</button><button class="side-link" id="onlineSide">👥　Arkadaşlarla Oyna</button><button class="side-link" id="socialSide">🏅　Sosyal Merkez</button></aside><div class="home-content"><div class="welcome-row"><div><div class="eyebrow">YENİ BİR YOLCULUK BAŞLIYOR</div><h1>Dünyayı keşfet. <span>Tahminini yap.</span></h1><p>Türk dünyasından dünyanın dört bir yanına uzanan gerçek sokak görüntülerini keşfet.</p></div><div class="welcome-compass">🧭</div></div><div class="country-filter"><label for="countryFilter">Türk Dünyası ülke filtresi</label><select id="countryFilter"><option value="all">Tüm ülkeler ve bölgeler</option></select><span id="countryFilterNote">Konum havuzunu ülkeye göre daralt.</span></div><div class="mode-grid"><button class="mode-card" data-start data-mode="world"><div class="mode-art globe-art">🌍</div><div class="mode-copy"><span class="mode-kicker">TEK OYUNCULU</span><h2>Keşif Modu</h2><p>Dünyanın her yerinden mahalle, cadde, köy yolu ve sıradan sokakları keşfet.</p><b>KEŞFET　→</b></div></button><button class="mode-card" data-start data-mode="daily"><div class="mode-art daily-art">⚡</div><div class="mode-copy"><span class="mode-kicker">HER GÜN YENİ BİR KONUM</span><h2>Günlük Meydan Okuma</h2><p>Herkes için aynı günlük rota. Beş turda en yüksek puanı topla.</p><b>OYNA　→</b></div></button><button class="mode-card" data-start data-mode="world"><div class="mode-art duel-art">🏆</div><div class="mode-copy"><span class="mode-kicker">REKABETÇİ</span><h2>Bilge Bot ile Düello</h2><p>Her turda botla yarış, dayanıklılığını koru.</p><b>DÜELLOYA BAŞLA　→</b></div></button><button class="mode-card extra-mode" data-start data-mode="daily"><div class="mode-art daily-art">📅</div><div class="mode-copy"><span class="mode-kicker">HER GÜN YENİ 5 KONUM</span><h2>Günlük Meydan Okuma</h2><p>Herkes için aynı günlük rota. Beş turda en yüksek puanı topla.</p><b>GÜNLÜĞÜ OYNA　→</b></div></button><button class="mode-card extra-mode" data-start data-mode="streak"><div class="mode-art world-art">🔥</div><div class="mode-copy"><span class="mode-kicker">ÜLKE BİLGİNİ DENE</span><h2>Ülke Serisi</h2><p>Sokak görüntüsünün hangi ülkede olduğunu seç. Kaç doğru yapabileceksin?</p><b>SERİYİ BAŞLAT　→</b></div></button></div><div id="onlinePanel" class="setup" style="display:none">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
         <div><div class="eyebrow">HESAP & ÇEVRİM İÇİ DÜELLO</div><h2 style="margin:6px 0">Hesabınla giriş yap, rakibinle eşleş</h2></div>
         <button class="btn secondary" id="onlineClose">Kapat</button>
@@ -222,6 +233,28 @@ input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shado
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
     <div><div class="eyebrow">OYUNCU TOPLULUĞU</div><h2 style="margin:6px 0">🏅 Sosyal Merkez</h2><p class="social-muted" style="margin:0">Profilin, arkadaşların ve küresel sıralama.</p></div>
     <button class="btn secondary" id="socialRefresh">Yenile</button>
+  </div>
+
+  <div class="friend-video-card" id="friendVideoPanel">
+    <div class="eyebrow">CANLI GÖRÜŞME</div>
+    <h2 style="margin:6px 0">📹 Kameralı Arkadaş Modu</h2>
+    <p class="social-muted">Bir oda oluştur, kodu yalnızca arkadaşınla paylaş. İkiniz de katılınca kamera ve mikrofon bağlantısı kurulur.</p>
+    <div class="friend-video-controls">
+      <button class="btn" id="videoCreateRoom" type="button">Oda oluştur</button>
+      <input id="videoRoomCode" maxlength="8" autocomplete="off" placeholder="Arkadaşının oda kodu">
+      <button class="btn secondary" id="videoJoinRoom" type="button">Koda katıl</button>
+    </div>
+    <div class="friend-video-status" id="videoStatus" role="status" aria-live="polite">Görüşmeyi başlatmak için oda oluştur veya arkadaşının kodunu gir.</div>
+    <div class="friend-video-controls">
+      <button class="btn secondary" id="videoMicToggle" type="button" disabled>🎙️ Mikrofonu kapat</button>
+      <button class="btn secondary" id="videoCamToggle" type="button" disabled>📷 Kamerayı kapat</button>
+      <button class="btn secondary" id="videoLeave" type="button" disabled>Görüşmeyi bitir</button>
+    </div>
+    <div class="friend-video-stage">
+      <div><p class="friend-video-label">Sen</p><video id="friendLocalVideo" autoplay playsinline muted></video></div>
+      <div><p class="friend-video-label">Arkadaşın</p><video id="friendRemoteVideo" autoplay playsinline></video></div>
+    </div>
+    <p class="small">Güvenlik: Oda kodunu herkese açık paylaşma. Yalnızca tanıdığın arkadaşlarınla görüş. Kamera ve mikrofon izinleri tarayıcı tarafından sorulur.</p>
   </div>
   <div id="mySocialProfile" class="social-stats">
     <div class="social-stat"><span class="social-muted">Toplam puan</span><b>0</b></div>
@@ -641,6 +674,107 @@ function showSocialPanel(){
 $('socialOpen').onclick=showSocialPanel;
 $('socialSide').onclick=showSocialPanel;
 $('socialRefresh').onclick=loadSocialHub;
+
+/* WebRTC kamerali arkadas gorusmesi */
+let friendVideoChannel=null,friendVideoPeer=null,friendLocalStream=null,friendVideoRole=null,friendVideoRoom='',friendVideoSession='';
+let friendPendingIce=[];
+function setFriendVideoStatus(message){const el=$('videoStatus');if(el)el.textContent=message;}
+function friendVideoSignal(type,data){if(!friendVideoChannel)return Promise.resolve();return friendVideoChannel.send({type:'broadcast',event:'signal',payload:{from:friendVideoSession,type,data}});}
+function friendVideoSetButtons(active){
+ $('videoMicToggle').disabled=!active;$('videoCamToggle').disabled=!active;$('videoLeave').disabled=!active;
+ $('videoCreateRoom').disabled=active;$('videoJoinRoom').disabled=active;
+}
+async function friendVideoMakePeer(){
+ if(friendVideoPeer)return friendVideoPeer;
+ friendVideoPeer=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]});
+ friendLocalStream.getTracks().forEach(track=>friendVideoPeer.addTrack(track,friendLocalStream));
+ friendVideoPeer.ontrack=e=>{const stream=e.streams&&e.streams[0];if(stream){$('friendRemoteVideo').srcObject=stream;$('friendRemoteVideo').play().catch(()=>{});setFriendVideoStatus('🎉 Görüntü ve ses bağlantısı kuruldu.');}};
+ friendVideoPeer.onicecandidate=e=>{if(e.candidate)friendVideoSignal('ice',e.candidate.toJSON()).catch(err=>setFriendVideoStatus('Bağlantı sinyali gönderilemedi: '+err.message));};
+ friendVideoPeer.onconnectionstatechange=()=>{if(!friendVideoPeer)return;const st=friendVideoPeer.connectionState;if(st==='connected')setFriendVideoStatus('🎉 Arkadaşınla bağlantı kuruldu!');else if(st==='disconnected')setFriendVideoStatus('Bağlantı kesildi, yeniden bağlanmayı deniyor...');else if(st==='failed')setFriendVideoStatus('Bağlantı kurulamadı. İkiniz de tekrar deneyin.');};
+ return friendVideoPeer;
+}
+async function friendVideoHandleSignal(msg){
+ if(!msg||msg.from===friendVideoSession||!friendVideoPeer)return;
+ if(msg.type==='offer'&&friendVideoRole==='guest'){
+  await friendVideoPeer.setRemoteDescription(new RTCSessionDescription(msg.data));
+  for(const c of friendPendingIce.splice(0))await friendVideoPeer.addIceCandidate(new RTCIceCandidate(c));
+  const answer=await friendVideoPeer.createAnswer();await friendVideoPeer.setLocalDescription(answer);
+  await friendVideoSignal('answer',friendVideoPeer.localDescription.toJSON());
+ }else if(msg.type==='answer'&&friendVideoRole==='host'){
+  await friendVideoPeer.setRemoteDescription(new RTCSessionDescription(msg.data));
+  for(const c of friendPendingIce.splice(0))await friendVideoPeer.addIceCandidate(new RTCIceCandidate(c));
+ }else if(msg.type==='ice'){
+  const candidate=new RTCIceCandidate(msg.data);
+  if(friendVideoPeer.remoteDescription)await friendVideoPeer.addIceCandidate(candidate);else friendPendingIce.push(msg.data);
+ }else if(msg.type==='ready'&&friendVideoRole==='host'){
+  if(friendVideoPeer.signalingState!=='stable')return;
+  const offer=await friendVideoPeer.createOffer();await friendVideoPeer.setLocalDescription(offer);
+  await friendVideoSignal('offer',friendVideoPeer.localDescription.toJSON());
+  setFriendVideoStatus('Arkadaşın bağlandı. Görüşme bağlantısı kuruluyor...');
+ }
+}
+async function friendVideoStart(role,code){
+ if(!currentUser){setFriendVideoStatus('Kameralı görüşme için önce hesabına giriş yap.');return;}
+ if(!navigator.mediaDevices?.getUserMedia){setFriendVideoStatus('Kamera/mikrofon bu tarayıcıda kullanılamıyor. HTTPS üzerinden güncel bir tarayıcı aç.');return;}
+ await friendVideoEnd(false);
+ friendVideoRole=role;friendVideoRoom=code;friendVideoSession=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2);
+ setFriendVideoStatus('Kamera ve mikrofon izni bekleniyor...');
+ try{
+  friendLocalStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:'user'}});
+  $('friendLocalVideo').srcObject=friendLocalStream;$('friendLocalVideo').play().catch(()=>{});
+  friendVideoSetButtons(true);
+  friendVideoChannel=supabaseClient.channel('friend-video:'+code,{config:{broadcast:{self:false},presence:{key:friendVideoSession}}});
+  friendVideoChannel.on('broadcast',{event:'signal'},({payload})=>{friendVideoHandleSignal(payload).catch(err=>setFriendVideoStatus('Görüşme sinyali hatası: '+err.message));});
+  friendVideoChannel.on('presence',{event:'sync'},()=>{if(friendVideoRole==='host'){const peers=Object.values(friendVideoChannel.presenceState()).flat();if(peers.filter(p=>p.role==='guest').length>0)setFriendVideoStatus('Arkadaşın odaya katıldı, bağlantı kuruluyor...');}});
+  await new Promise((resolve,reject)=>{friendVideoChannel.subscribe(status=>{if(status==='SUBSCRIBED')resolve();else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')reject(new Error('Oda bağlantısı kurulamadı.'));});});
+  await friendVideoChannel.track({role, user_id:currentUser.id, nickname:currentUser.user_metadata?.nickname||'Oyuncu'});
+  if(role==='host'){
+   $('videoRoomCode').value=code;
+   setFriendVideoStatus('Oda hazır! Kod: '+code+' · Bu kodu arkadaşına gönder ve bekle.');
+  }else{
+   const peers=Object.values(friendVideoChannel.presenceState()).flat();
+   if(!peers.some(p=>p.role==='host'))throw new Error('Bu oda bulunamadı. Arkadaşından yeni oda kodu iste.');
+   await friendVideoMakePeer();
+   await friendVideoSignal('ready',{});
+   setFriendVideoStatus('Odaya katıldın. Arkadaşının bağlantısı bekleniyor...');
+  }
+ }catch(err){setFriendVideoStatus('Görüşme başlatılamadı: '+(err.message||err));await friendVideoEnd(false);}
+}
+async function friendVideoEnd(showStatus=true){
+ if(friendVideoPeer){friendVideoPeer.ontrack=null;friendVideoPeer.onicecandidate=null;friendVideoPeer.close();friendVideoPeer=null;}
+ if(friendLocalStream){friendLocalStream.getTracks().forEach(t=>t.stop());friendLocalStream=null;}
+ if(friendVideoChannel){const ch=friendVideoChannel;friendVideoChannel=null;try{await supabaseClient.removeChannel(ch);}catch(e){}}
+ friendPendingIce=[];friendVideoRole=null;friendVideoRoom='';friendVideoSession='';
+ if($('friendLocalVideo'))$('friendLocalVideo').srcObject=null;
+ if($('friendRemoteVideo'))$('friendRemoteVideo').srcObject=null;
+ if($('videoRoomCode'))$('videoRoomCode').value='';
+ if($('videoMicToggle'))$('videoMicToggle').textContent='🎙️ Mikrofonu kapat';
+ if($('videoCamToggle'))$('videoCamToggle').textContent='📷 Kamerayı kapat';
+ if($('videoCreateRoom'))friendVideoSetButtons(false);
+ if(showStatus)setFriendVideoStatus('Görüşme sona erdi. Kamera ve mikrofon kapatıldı.');
+}
+$('videoCreateRoom').onclick=async()=>{
+ const bytes=new Uint8Array(4);crypto.getRandomValues(bytes);
+ const code=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+ await friendVideoStart('host',code);
+};
+$('videoJoinRoom').onclick=async()=>{
+ const code=$('videoRoomCode').value.trim().toUpperCase();
+ if(!/^[A-F0-9]{8}$/.test(code)){setFriendVideoStatus('Arkadaşının gönderdiği 8 karakterli oda kodunu gir.');return;}
+ await friendVideoStart('guest',code);
+};
+$('videoMicToggle').onclick=()=>{
+ if(!friendLocalStream)return;const track=friendLocalStream.getAudioTracks()[0];if(!track)return;
+ track.enabled=!track.enabled;$('videoMicToggle').textContent=track.enabled?'🎙️ Mikrofonu kapat':'🔇 Mikrofonu aç';
+};
+$('videoCamToggle').onclick=()=>{
+ if(!friendLocalStream)return;const track=friendLocalStream.getVideoTracks()[0];if(!track)return;
+ track.enabled=!track.enabled;$('videoCamToggle').textContent=track.enabled?'📷 Kamerayı kapat':'📷 Kamerayı aç';
+};
+$('videoLeave').onclick=()=>friendVideoEnd(true);
+$('videoOpen').onclick=()=>{showSocialPanel();setTimeout(()=>$('friendVideoPanel').scrollIntoView({behavior:'smooth',block:'center'}),80);};
+window.addEventListener('beforeunload',()=>{if(friendLocalStream)friendLocalStream.getTracks().forEach(t=>t.stop());if(friendVideoPeer)friendVideoPeer.close();});
+
 async function loadSocialHub(){
  if(!currentUser){$('socialStatus').textContent='Sosyal merkezi kullanmak için önce giriş yap.';return;}
  $('socialStatus').textContent='Bilgiler yükleniyor...';
