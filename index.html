@@ -455,6 +455,26 @@ body.forty-large{font-size:1.08em}body.forty-compact .forty-group{padding:8px}bo
  </div>
  <div class="forty-foot"><span id="fortyStats">0 rozet · 0 görev tamamlandı</span><button class="btn secondary" id="fortyRefresh" type="button">İlerlemeyi yenile</button></div>
 </section>
+<section id="explorerLab" class="forty-hub" style="margin-top:18px">
+ <div class="forty-head"><div><div class="eyebrow">YENİ KEŞİF ARAÇLARI</div><h2>🧪 Keşif Laboratuvarı · 10 yeni araç</h2><p>Mini atlas, coğrafya antrenmanı ve harita yardımcıları.</p></div></div>
+ <div class="forty-groups">
+  <article class="forty-group"><h3>📚 Öğren ve keşfet</h3><div class="forty-tools">
+   <button type="button" data-lab-action="atlas">1. Türk Dünyası mini atlası</button>
+   <button type="button" data-lab-action="capital">2. Başkent kartı</button>
+   <button type="button" data-lab-action="flag">3. Bayrak tahmin oyunu</button>
+   <button type="button" data-lab-action="glossary">4. Coğrafya sözlüğü</button>
+   <button type="button" data-lab-action="region">5. Bölge keşif kartı</button>
+  </div></article>
+  <article class="forty-group"><h3>🧭 Harita yardımcıları</h3><div class="forty-tools">
+   <button type="button" data-lab-action="distance">6. İki nokta arası mesafe</button>
+   <button type="button" data-lab-action="copyCoords">7. Aktif konumu kopyala</button>
+   <button type="button" data-lab-action="route">8. 5 duraklı keşif rotası</button>
+   <button type="button" data-lab-action="quiz">9. Hızlı coğrafya sınavı</button>
+   <button type="button" data-lab-action="progress">10. Laboratuvar başarıların</button>
+  </div></article>
+ </div>
+ <div id="labNotice" class="forty-notice" role="status" aria-live="polite">Laboratuvar hazır. Bir araç seç!</div>
+</section>
 <div class="section-heading"><div><span class="eyebrow">YOLCULUĞUNU SEÇ</span><h2>Öne çıkan keşifler</h2></div><span class="section-note" id="placePoolCount">Türk Dünyası konum havuzu</span></div><div class="feature-grid"><button class="feature-card" data-start data-mode="turk"><div class="feature-visual">🇹🇷</div><div><h3>Türkiye</h3><p>Kapadokya'dan İstanbul'a uzanan keşif.</p><b>OYNAMAYA BAŞLA →</b></div></button><button class="feature-card" data-start data-mode="turk"><div class="feature-visual feature-world">🏛️</div><div><h3>Türk Dünyası</h3><p>Azerbaycan, Kazakistan, Özbekistan ve daha fazlası.</p><b>KEŞFET →</b></div></button></div><div class="home-footer">TÜRK DÜNYASI GEOGUESSR　•　Her konum yeni bir hikâye.</div></div></div></section>
 
 <!-- Kamerali gorusme sirasinda oyun ekrani mini gorusme penceresi -->
@@ -1583,4 +1603,44 @@ $('savedPlacesList').addEventListener('click',e=>{
  if($id('fortyRefresh'))$id('fortyRefresh').addEventListener('click',()=>{Object.assign(state,read());update();notice('İlerleme bilgileri yenilendi.');});
  update();
 })();
+
+/* Keşif Laboratuvarı: tarayıcıda çalışan 10 yardımcı araç */
+(()=>{
+ const root=document.getElementById('explorerLab'),out=document.getElementById('labNotice');
+ if(!root||!out)return;
+ const places=[
+  {name:'Türkiye',capital:'Ankara',flag:'🇹🇷',region:'Anadolu ve Trakya',fact:'İstanbul Boğazı Avrupa ile Asya arasında doğal bir geçiştir.'},
+  {name:'Azerbaycan',capital:'Bakü',flag:'🇦🇿',region:'Kafkasya',fact:'Bakü, Hazar Denizi kıyısında yer alır.'},
+  {name:'Kazakistan',capital:'Astana',flag:'🇰🇿',region:'Orta Asya',fact:'Dünyanın yüzölçümü en büyük kara ülkesidir.'},
+  {name:'Kırgızistan',capital:'Bişkek',flag:'🇰🇬',region:'Orta Asya',fact:'Tanrı Dağları ülkenin coğrafyasında önemli yer tutar.'},
+  {name:'Özbekistan',capital:'Taşkent',flag:'🇺🇿',region:'Orta Asya',fact:'Semerkant ve Buhara tarihî İpek Yolu şehirleridir.'},
+  {name:'Türkmenistan',capital:'Aşkabat',flag:'🇹🇲',region:'Orta Asya',fact:'Karakum Çölü ülkenin geniş bir bölümünü kaplar.'}
+ ];
+ const terms=[
+  ['Enlem','Bir noktanın Ekvator’a göre kuzey-güney konumunu belirtir.'],
+  ['Boylam','Bir noktanın başlangıç meridyenine göre doğu-batı konumunu belirtir.'],
+  ['Yarımada','Üç tarafı sularla çevrili, bir tarafı karaya bağlı kara parçasıdır.'],
+  ['Boğaz','İki denizi birbirine bağlayan dar su geçididir.'],
+  ['Delta','Bir akarsuyun denize veya göle döküldüğü yerde biriktirdiği alüvyonlarla oluşan şekildir.']
+ ];
+ const say=t=>{out.textContent=t;};
+ const safe=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const getStats=()=>{try{return JSON.parse(localStorage.getItem('tdg_lab_stats')||'{"quiz":0,"flags":0}')}catch{return {quiz:0,flags:0}}};
+ const saveStats=x=>localStorage.setItem('tdg_lab_stats',JSON.stringify(x));
+ const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+ const actions={
+  atlas(){say('📚 MİNİ ATLAS · '+places.map(p=>p.flag+' '+p.name+' | Başkent: '+p.capital+' | '+p.region).join('  •  '));},
+  capital(){const p=pick(places);say('🃏 '+p.flag+' '+p.name+'\nBaşkenti: '+p.capital+'\n'+p.fact);},
+  flag(){const p=pick(places),a=prompt(p.flag+' Bayrağı hangi ülkeye ait?');if(a===null)return;const ok=a.trim().toLocaleLowerCase('tr')===p.name.toLocaleLowerCase('tr');const st=getStats();if(ok)st.flags++;saveStats(st);say(ok?'✅ Doğru! '+p.name+' bayrağını bildin.':'↩️ Doğru cevap: '+p.name+'. Toplam doğru bayrak: '+st.flags);},
+  glossary(){const t=pick(terms);say('📖 '+t[0]+': '+t[1]);},
+  region(){const p=pick(places);say('🌏 '+p.name+' · '+p.region+'\n'+p.fact);},
+  distance(){const a=prompt('1. nokta koordinatı (enlem,boylam):','41.0082,28.9784');if(a===null)return;const b=prompt('2. nokta koordinatı (enlem,boylam):','39.9334,32.8597');if(b===null)return;const parse=v=>v.split(',').map(x=>Number(x.trim()));const x=parse(a),y=parse(b);if(x.length!==2||y.length!==2||![...x,...y].every(Number.isFinite)||Math.abs(x[0])>90||Math.abs(y[0])>90||Math.abs(x[1])>180||Math.abs(y[1])>180){say('⚠️ Koordinat biçimi hatalı. Örnek: 41.0082, 28.9784');return;}const r=Math.PI/180,dLat=(y[0]-x[0])*r,dLon=(y[1]-x[1])*r,h=Math.sin(dLat/2)**2+Math.cos(x[0]*r)*Math.cos(y[0]*r)*Math.sin(dLon/2)**2,km=6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));say('📏 İki nokta arasındaki yaklaşık kuş uçuşu mesafe: '+km.toLocaleString('tr-TR',{maximumFractionDigits:1})+' km.');},
+  copyCoords(){if(typeof current==='undefined'||!current||current.lat==null){say('Önce bir oyun konumu yükle.');return;}const v=Number(current.lat).toFixed(5)+', '+Number(current.lng).toFixed(5);if(navigator.clipboard?.writeText)navigator.clipboard.writeText(v).then(()=>say('📍 Koordinat kopyalandı: '+v),()=>say('Koordinat: '+v));else say('Koordinat: '+v);},
+  route(){const arr=[...places].sort(()=>Math.random()-.5).slice(0,5);say('🗺️ 5 DURAKLI ROTA\n'+arr.map((p,i)=>(i+1)+'. '+p.flag+' '+p.name+' ('+p.capital+')').join(' → '));},
+  quiz(){const p=pick(places),a=prompt(p.name+' ülkesinin başkenti nedir?');if(a===null)return;const ok=a.trim().toLocaleLowerCase('tr')===p.capital.toLocaleLowerCase('tr'),st=getStats();if(ok)st.quiz++;saveStats(st);say(ok?'🏆 Doğru! '+p.capital+'.':'↩️ Cevap: '+p.capital+'. Toplam doğru başkent: '+st.quiz);},
+  progress(){const st=getStats();say('🏅 Laboratuvar istatistikleri · Doğru başkent: '+st.quiz+' · Doğru bayrak: '+st.flags+'. Bu kayıtlar yalnızca bu tarayıcıda saklanır.');}
+ };
+ root.addEventListener('click',e=>{const b=e.target.closest('[data-lab-action]');if(!b)return;try{actions[b.dataset.labAction]?.();}catch(err){console.error(err);say('Bu araç şu anda çalıştırılamadı.');}});
+})();
+
 </script></body></html>
