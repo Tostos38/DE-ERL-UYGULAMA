@@ -205,6 +205,16 @@ input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shado
 .friend-presence-dot.online{background:#36d68b;box-shadow:0 0 0 3px #36d68b25}
 .friend-presence-dot.playing{background:#54a8ff;box-shadow:0 0 0 3px #54a8ff25}
 .friend-presence-summary{font-size:12px;color:#a9bacb;margin:8px 0 10px}
+
+#friendGameDock{display:none;position:fixed;right:16px;bottom:16px;width:min(390px,calc(100vw - 24px));z-index:9999;padding:11px;background:#0b1929f2;border:1px solid #7ce0bd88;border-radius:15px;box-shadow:0 14px 45px #0009;backdrop-filter:blur(12px)}
+body.playing #friendGameDock{display:block}
+.friend-game-dock-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;font-size:12px}
+.friend-game-dock-head .btn{padding:7px 9px;font-size:11px}
+.friend-game-dock-videos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.friend-game-dock-videos small{display:block;color:#a8b8ca;font-size:10px;margin-bottom:4px}
+.friend-game-dock-videos video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#050b13;border-radius:8px}
+.friend-game-dock-foot{font-size:10px;color:#9eb0c7;margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -404,6 +414,17 @@ input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shado
 </div>
 
     <div class="section-heading"><div><span class="eyebrow">YOLCULUĞUNU SEÇ</span><h2>Öne çıkan keşifler</h2></div><span class="section-note" id="placePoolCount">Türk Dünyası konum havuzu</span></div><div class="feature-grid"><button class="feature-card" data-start data-mode="turk"><div class="feature-visual">🇹🇷</div><div><h3>Türkiye</h3><p>Kapadokya'dan İstanbul'a uzanan keşif.</p><b>OYNAMAYA BAŞLA →</b></div></button><button class="feature-card" data-start data-mode="turk"><div class="feature-visual feature-world">🏛️</div><div><h3>Türk Dünyası</h3><p>Azerbaycan, Kazakistan, Özbekistan ve daha fazlası.</p><b>KEŞFET →</b></div></button></div><div class="home-footer">TÜRK DÜNYASI GEOGUESSR　•　Her konum yeni bir hikâye.</div></div></div></section>
+
+<!-- Kamerali gorusme sirasinda oyun ekrani mini gorusme penceresi -->
+<div id="friendGameDock" aria-label="Kameralı görüşme oyun penceresi">
+ <div class="friend-game-dock-head"><b>📹 Arkadaşınla görüşme</b><button type="button" id="friendGameReturn" class="btn secondary">Görüşmeye dön</button></div>
+ <div class="friend-game-dock-videos">
+  <div><small>Sen</small><video id="friendGameLocal" autoplay playsinline muted></video></div>
+  <div><small>Arkadaşın</small><video id="friendGameRemote" autoplay playsinline></video></div>
+ </div>
+ <div class="friend-game-dock-foot">Oyun ekranındayken kamera ve mikrofon bağlantısı açık kalır.</div>
+</div>
+
 <header><div class="brand">🌍 TÜRK DÜNYASI <span>GEOGUESSR</span></div><button class="btn secondary" style="padding:8px 11px" onclick="document.body.classList.remove('playing');window.scrollTo(0,0)">⌂ Ana Sayfa</button><div class="stats"><div class="pill">Tur: <b id="round">0</b></div><div class="pill">Puan: <b id="score">0</b></div><div class="pill">🤖 Bot: <b id="botScore">0</b></div><div class="pill">⏱ <b id="headerTime">--</b></div></div></header>
 <main>
 <section class="intro"><div><h1>Dünyayı keşfet!</h1><p>İstersen Türk dünyasını gez, istersen Dünya Rastgele modunda her kıtadan konumlar bul.</p></div><div class="controls"><span id="onlineGameInfo" class="pill" style="display:none">⚔️ Çevrim içi düello</span><button class="btn secondary" id="hostStartRound" style="display:none">Yeni çevrim içi tur</button><button class="btn secondary" id="newGame">Yeni oyun</button><button class="btn" id="next" disabled>Sonraki konum →</button></div></section>
@@ -506,7 +527,7 @@ function updateModeBanner(){const op=$('opponentLabel');if(op)op.textContent=onl
 function showCountryChoices(){const wrap=$('countryChoices');wrap.innerHTML='';wrap.style.display='flex';$('guess').style.display='none';$('picked').textContent='Haritadaki konumu değil, ülkeyi tahmin et.';const correct=current.country;const others=[...new Set(allKnownPlaces.map(p=>p.country))].filter(x=>x!==correct).sort(()=>Math.random()-.5).slice(0,3);const options=[correct,...others].sort(()=>Math.random()-.5);options.forEach(country=>{const b=document.createElement('button');b.type='button';b.textContent=country;b.onclick=()=>submitCountryAnswer(country);wrap.appendChild(b);});}
 function submitCountryAnswer(answer){if(countryChoicesLocked||!current)return;countryChoicesLocked=true;[...$('countryChoices').querySelectorAll('button')].forEach(b=>b.disabled=true);const correct=answer===current.country;if(correct){countryStreak++;score+=5000;round++;$('score').textContent=score.toLocaleString('tr-TR');$('round').textContent=round;$('result').innerHTML='<b class="historic">Doğru! +5.000 puan 🎉</b><br>Ülke: '+current.country+'<br>Serin: '+countryStreak;$('next').disabled=false;setStatus('Harika! Sonraki ülkeyi bulmak için Sonraki konum düğmesine bas.');}else{const best=Math.max(Number(localStorage.getItem('tdg_country_streak_best')||0),countryStreak);localStorage.setItem('tdg_country_streak_best',String(best));$('result').innerHTML='<b>Seri sona erdi.</b><br>Doğru cevap: '+current.country+'<br>Serin: '+countryStreak+' · Rekorun: '+best;$('next').disabled=true;setStatus('Ülke serisi tamamlandı. Yeni oyun ile tekrar deneyebilirsin.');recordGameOnce();}updateModeBanner();}
 
-function enterGame(mode='world'){gameMode=mode;document.body.classList.remove('game-active');document.body.classList.add('playing');window.scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{map.invalidateSize({pan:false});map.setView([20,0],2); }));$('newGame').click();}
+function enterGame(mode='world'){gameMode=mode;document.body.classList.remove('game-active');document.body.classList.add('playing');syncFriendGameDock();window.scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{map.invalidateSize({pan:false});map.setView([20,0],2); }));$('newGame').click();}
 document.querySelectorAll('[data-start]').forEach(el=>el.addEventListener('click',()=>enterGame(el.dataset.mode||'world')));
 let map=L.map('map',{worldCopyJump:true}).setView([20,0],2);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);window.addEventListener('resize',()=>map.invalidateSize({debounceMoveend:true}));
@@ -685,6 +706,13 @@ $('socialRefresh').onclick=loadSocialHub;
 let friendVideoChannel=null,friendVideoPeer=null,friendLocalStream=null,friendVideoRole=null,friendVideoRoom='',friendVideoSession='';
 let friendPendingIce=[];
 function setFriendVideoStatus(message){const el=$('videoStatus');if(el)el.textContent=message;}
+function syncFriendGameDock(){
+ const local=$('friendGameLocal'),remote=$('friendGameRemote');
+ if(local&&friendLocalStream){local.srcObject=friendLocalStream;local.play().catch(()=>{});}
+ if(remote&&$('friendRemoteVideo')?.srcObject){remote.srcObject=$('friendRemoteVideo').srcObject;remote.play().catch(()=>{});}
+}
+$('friendGameReturn').onclick=()=>{document.body.classList.remove('playing','game-active');showSocialPanel();setTimeout(()=> $('friendVideoPanel')?.scrollIntoView({behavior:'smooth',block:'center'}),100);};
+
 function friendVideoSignal(type,data){if(!friendVideoChannel)return Promise.resolve();return friendVideoChannel.send({type:'broadcast',event:'signal',payload:{from:friendVideoSession,type,data}});}
 function friendVideoSetButtons(active){
  $('videoMicToggle').disabled=!active;$('videoCamToggle').disabled=!active;$('videoLeave').disabled=!active;
@@ -694,7 +722,7 @@ async function friendVideoMakePeer(){
  if(friendVideoPeer)return friendVideoPeer;
  friendVideoPeer=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]});
  friendLocalStream.getTracks().forEach(track=>friendVideoPeer.addTrack(track,friendLocalStream));
- friendVideoPeer.ontrack=e=>{const stream=e.streams&&e.streams[0];if(stream){$('friendRemoteVideo').srcObject=stream;$('friendRemoteVideo').play().catch(()=>{});setFriendVideoStatus('🎉 Görüntü ve ses bağlantısı kuruldu.');}};
+ friendVideoPeer.ontrack=e=>{const stream=e.streams&&e.streams[0];if(stream){$('friendRemoteVideo').srcObject=stream;$('friendRemoteVideo').play().catch(()=>{});syncFriendGameDock();setFriendVideoStatus('🎉 Görüntü ve ses bağlantısı kuruldu.');}};
  friendVideoPeer.onicecandidate=e=>{if(e.candidate)friendVideoSignal('ice',e.candidate.toJSON()).catch(err=>setFriendVideoStatus('Bağlantı sinyali gönderilemedi: '+err.message));};
  friendVideoPeer.onconnectionstatechange=()=>{if(!friendVideoPeer)return;const st=friendVideoPeer.connectionState;if(st==='connected')setFriendVideoStatus('🎉 Arkadaşınla bağlantı kuruldu!');else if(st==='disconnected')setFriendVideoStatus('Bağlantı kesildi, yeniden bağlanmayı deniyor...');else if(st==='failed')setFriendVideoStatus('Bağlantı kurulamadı. İkiniz de tekrar deneyin.');};
  return friendVideoPeer;
@@ -727,7 +755,7 @@ async function friendVideoStart(role,code){
  setFriendVideoStatus('Kamera ve mikrofon izni bekleniyor...');
  try{
   friendLocalStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:'user'}});
-  $('friendLocalVideo').srcObject=friendLocalStream;$('friendLocalVideo').play().catch(()=>{});
+  $('friendLocalVideo').srcObject=friendLocalStream;$('friendLocalVideo').play().catch(()=>{});syncFriendGameDock();
   friendVideoSetButtons(true);
   friendVideoChannel=supabaseClient.channel('friend-video:'+code,{config:{broadcast:{self:false},presence:{key:friendVideoSession}}});
   friendVideoChannel.on('broadcast',{event:'signal'},({payload})=>{friendVideoHandleSignal(payload).catch(err=>setFriendVideoStatus('Görüşme sinyali hatası: '+err.message));});
