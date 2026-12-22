@@ -200,6 +200,11 @@ input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shado
 .friend-video-status{font-size:13px;color:#b9f3d9;min-height:22px;margin:8px 0}
 @media(max-width:650px){.friend-video-stage{grid-template-columns:1fr}.friend-video-card{padding:12px}}
 
+/* Arkadas listesinde anlik cevrim ici gostergesi */
+.friend-presence-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#778397;box-shadow:0 0 0 3px #77839720;vertical-align:middle}
+.friend-presence-dot.online{background:#36d68b;box-shadow:0 0 0 3px #36d68b25}
+.friend-presence-dot.playing{background:#54a8ff;box-shadow:0 0 0 3px #54a8ff25}
+.friend-presence-summary{font-size:12px;color:#a9bacb;margin:8px 0 10px}
 </style>
 </head>
 <body>
@@ -271,6 +276,7 @@ input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shado
     </div>
     <div class="social-card">
       <h3>🌐 Arkadaşlarım</h3>
+      <div id="friendPresenceSummary" class="friend-presence-summary">Çevrim içi durumlar yükleniyor...</div>
       <div id="myFriendsList" class="social-muted">Hesabına giriş yaptığında yüklenecek.</div>
     </div>
     <div class="social-card" style="grid-column:1/-1">
@@ -776,6 +782,8 @@ $('videoLeave').onclick=()=>friendVideoEnd(true);
 $('videoOpen').onclick=()=>{showSocialPanel();setTimeout(()=>$('friendVideoPanel').scrollIntoView({behavior:'smooth',block:'center'}),80);};
 window.addEventListener('beforeunload',()=>{if(friendLocalStream)friendLocalStream.getTracks().forEach(t=>t.stop());if(friendVideoPeer)friendVideoPeer.close();});
 
+let friendPresenceRefreshTimer=null;
+function startFriendPresenceRefresh(){if(friendPresenceRefreshTimer)clearInterval(friendPresenceRefreshTimer);if(currentUser&&$('socialPanel')?.style.display==='block'){friendPresenceRefreshTimer=setInterval(()=>{if(currentUser&&$('socialPanel')?.style.display==='block')loadSocialHub();},20000);}}
 async function loadSocialHub(){
  if(!currentUser){$('socialStatus').textContent='Sosyal merkezi kullanmak için önce giriş yap.';return;}
  $('socialStatus').textContent='Bilgiler yükleniyor...';
@@ -792,7 +800,11 @@ async function loadSocialHub(){
   const friendIds=(friendRes.data||[]).map(x=>x.friend_id);
   let friends=[];
   if(friendIds.length){const q=await supabaseClient.from('profiles').select('id,nickname,total_score').in('id',friendIds);if(q.error)throw q.error;friends=q.data||[];}
-  $('myFriendsList').innerHTML=friends.length?friends.map(x=>'<div class="social-row"><span>🧭 '+escapeOnlineText(x.nickname)+'</span><span><b>'+Number(x.total_score||0).toLocaleString('tr-TR')+' puan</b> <button class="btn secondary" data-friend-invite="'+x.id+'">Davet</button></span></div>').join(''):'Henüz arkadaşın yok. Oyuncu adıyla arkadaş ekleyebilirsin.';
+  let friendPresence={};
+  if(friendIds.length){const presenceRes=await supabaseClient.from('player_presence').select('user_id,status,game_mode,last_seen').in('user_id',friendIds);if(!presenceRes.error)friendPresence=Object.fromEntries((presenceRes.data||[]).map(p=>[p.user_id,p]));}
+  let onlineFriends=0;
+  $('myFriendsList').innerHTML=friends.length?friends.map(x=>{const p=friendPresence[x.id],online=!!p&&Date.now()-new Date(p.last_seen).getTime()<90000;if(online)onlineFriends++;const playing=online&&p.status==='in_game';const state=online?(playing?'🎮 Oyunda':'🟢 Çevrim içi'):'⚫ Çevrim dışı';const dot=online?(playing?'playing':'online'):'';return '<div class="social-row"><span><i class="friend-presence-dot '+dot+'"></i>🧭 '+escapeOnlineText(x.nickname)+'<small style="display:block;color:#9fb0c3;margin:3px 0 0 20px">'+state+(playing&&p.game_mode?' · '+escapeOnlineText(p.game_mode):'')+'</small></span><span><b>'+Number(x.total_score||0).toLocaleString('tr-TR')+' puan</b> <button class="btn secondary" data-friend-invite="'+x.id+'">Davet</button></span></div>';}).join(''):'Henüz arkadaşın yok. Oyuncu adıyla arkadaş ekleyebilirsin.';
+  $('friendPresenceSummary').textContent=friends.length?onlineFriends+' / '+friends.length+' arkadaşın çevrim içi':'Arkadaş eklediğinde çevrim içi durumları burada görünür.';
   const reqs=requestRes.data||[];
   let senders=[];
   if(reqs.length){const q=await supabaseClient.from('profiles').select('id,nickname').in('id',reqs.map(x=>x.sender_id));if(q.error)throw q.error;senders=q.data||[];}
