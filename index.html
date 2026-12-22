@@ -241,7 +241,7 @@ input:focus,select:focus,textarea:focus{border-color:#7ce0bd!important;box-shado
     <p class="social-muted">Bir oda oluştur, kodu yalnızca arkadaşınla paylaş. İkiniz de katılınca kamera ve mikrofon bağlantısı kurulur.</p>
     <div class="friend-video-controls">
       <button class="btn" id="videoCreateRoom" type="button">Oda oluştur</button>
-      <input id="videoRoomCode" maxlength="8" autocomplete="off" placeholder="Arkadaşının oda kodu">
+      <input id="videoRoomCode" maxlength="16" autocomplete="off" placeholder="Arkadaşının oda kodu">
       <button class="btn secondary" id="videoJoinRoom" type="button">Koda katıl</button>
     </div>
     <div class="friend-video-status" id="videoStatus" role="status" aria-live="polite">Görüşmeyi başlatmak için oda oluştur veya arkadaşının kodunu gir.</div>
@@ -729,6 +729,7 @@ async function friendVideoStart(role,code){
   await new Promise((resolve,reject)=>{friendVideoChannel.subscribe(status=>{if(status==='SUBSCRIBED')resolve();else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')reject(new Error('Oda bağlantısı kurulamadı.'));});});
   await friendVideoChannel.track({role, user_id:currentUser.id, nickname:currentUser.user_metadata?.nickname||'Oyuncu'});
   if(role==='host'){
+   await friendVideoMakePeer();
    $('videoRoomCode').value=code;
    setFriendVideoStatus('Oda hazır! Kod: '+code+' · Bu kodu arkadaşına gönder ve bekle.');
   }else{
@@ -754,13 +755,13 @@ async function friendVideoEnd(showStatus=true){
  if(showStatus)setFriendVideoStatus('Görüşme sona erdi. Kamera ve mikrofon kapatıldı.');
 }
 $('videoCreateRoom').onclick=async()=>{
- const bytes=new Uint8Array(4);crypto.getRandomValues(bytes);
+ const bytes=new Uint8Array(8);crypto.getRandomValues(bytes);
  const code=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
  await friendVideoStart('host',code);
 };
 $('videoJoinRoom').onclick=async()=>{
  const code=$('videoRoomCode').value.trim().toUpperCase();
- if(!/^[A-F0-9]{8}$/.test(code)){setFriendVideoStatus('Arkadaşının gönderdiği 8 karakterli oda kodunu gir.');return;}
+ if(!/^[A-F0-9]{16}$/.test(code)){setFriendVideoStatus('Arkadaşının gönderdiği 16 karakterli oda kodunu gir.');return;}
  await friendVideoStart('guest',code);
 };
 $('videoMicToggle').onclick=()=>{
