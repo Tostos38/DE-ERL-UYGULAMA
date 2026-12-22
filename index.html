@@ -455,6 +455,18 @@ body.forty-large{font-size:1.08em}body.forty-compact .forty-group{padding:8px}bo
  </div>
  <div class="forty-foot"><span id="fortyStats">0 rozet · 0 görev tamamlandı</span><button class="btn secondary" id="fortyRefresh" type="button">İlerlemeyi yenile</button></div>
 </section>
+<section id="socialProjectMode" class="forty-hub" style="margin-top:18px">
+ <div class="forty-head"><div><div class="eyebrow">EĞİTİM VE KÜLTÜR PROJESİ</div><h2>🌍 Sosyal Proje Modu · Türk Dünyasının Turistik Yerleri</h2><p>Türk dünyasını tanı, kültürel mirası keşfet ve okul projen için çalışma hazırla.</p></div></div>
+ <div class="forty-groups">
+  <article class="forty-group"><h3>🧭 Turistik yerleri keşfet</h3>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><select id="spCountry" aria-label="Ülkeye göre filtrele" style="padding:10px;border-radius:10px"><option value="all">Bütün ülkeler</option><option>Türkiye</option><option>Azerbaycan</option><option>Kazakistan</option><option>Kırgızistan</option><option>Özbekistan</option><option>Türkmenistan</option></select><input id="spSearch" type="search" placeholder="Yer veya şehir ara..." style="padding:10px;border-radius:10px;min-width:180px;flex:1"></div>
+   <div id="spPlaces" class="forty-tools" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"></div>
+  </article>
+  <article class="forty-group"><h3>📘 Sosyal proje hazırlayıcısı</h3><p>Seçtiğin turistik yerlerden okul sunumun için kısa bir proje taslağı oluştur.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="spMakeProject">Proje taslağı oluştur</button><button type="button" id="spCopyProject">Taslağı kopyala</button></div><div id="spProjectOutput" class="forty-notice" style="margin-top:12px" aria-live="polite">Önce turistik yerleri incele ve projene ekle!</div></article>
+  <article class="forty-group"><h3>✅ Proje görevleri</h3><p>Çalışmanı adım adım tamamla. İşaretlediğin görevler bu tarayıcıda saklanır.</p><div id="spTasks" class="forty-tools" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px"></div><p id="spTaskProgress" class="social-muted" style="margin-top:10px">0 / 6 görev tamamlandı</p></article>
+  <article class="forty-group"><h3>🧠 Türk Dünyası bilgi yarışması</h3><p id="spQuizQuestion">Başlamak için aşağıdaki düğmeye dokun.</p><div id="spQuizAnswers" class="forty-tools" style="display:flex;flex-wrap:wrap;gap:8px"></div><button type="button" id="spNextQuiz" style="margin-top:10px">Soruyu getir</button><p id="spQuizFeedback" class="social-muted" aria-live="polite"></p></article>
+ </div>
+</section>
 <section id="explorerLab" class="forty-hub" style="margin-top:18px">
  <div class="forty-head"><div><div class="eyebrow">YENİ KEŞİF ARAÇLARI</div><h2>🧪 Keşif Laboratuvarı · 10 yeni araç</h2><p>Mini atlas, coğrafya antrenmanı ve harita yardımcıları.</p></div></div>
  <div class="forty-groups">
@@ -1643,4 +1655,39 @@ $('savedPlacesList').addEventListener('click',e=>{
  root.addEventListener('click',e=>{const b=e.target.closest('[data-lab-action]');if(!b)return;try{actions[b.dataset.labAction]?.();}catch(err){console.error(err);say('Bu araç şu anda çalıştırılamadı.');}});
 })();
 
+
+/* Türk Dünyası Sosyal Proje Modu */
+(()=>{
+ const root=document.getElementById('socialProjectMode'); if(!root)return;
+ const places=[
+  {name:'Ayasofya',city:'İstanbul',country:'Türkiye',desc:'Farklı tarihî dönemlere tanıklık etmiş, mimarisiyle öne çıkan yapı.',kind:'Tarih ve mimari'},
+  {name:'Kapadokya',city:'Nevşehir',country:'Türkiye',desc:'Peribacaları, kaya oluşumları ve tarihî yerleşimleriyle tanınan bölge.',kind:'Doğa ve kültür'},
+  {name:'Ani Ören Yeri',city:'Kars',country:'Türkiye',desc:'Orta Çağ’dan kalan anıtsal yapılarıyla tanınan UNESCO Dünya Mirası alanı.',kind:'Arkeoloji'},
+  {name:'Kız Kulesi',city:'İstanbul',country:'Türkiye',desc:'Boğazın girişindeki küçük adacık üzerinde yer alan tarihî kule.',kind:'Tarih'},
+  {name:'İçerişehir ve Kız Kalesi',city:'Bakü',country:'Azerbaycan',desc:'Bakü’nün tarihî merkezinde surlar, dar sokaklar ve Kız Kalesi bulunur.',kind:'Tarih ve mimari'},
+  {name:'Gobustan Millî Parkı',city:'Bakü yakınları',country:'Azerbaycan',desc:'Kaya resimleri ve arkeolojik kalıntılarıyla tanınan UNESCO alanı.',kind:'Arkeoloji ve doğa'},
+  {name:'Hoca Ahmed Yesevi Türbesi',city:'Türkistan',country:'Kazakistan',desc:'Timurlu dönemi mimarisinin önemli eserlerinden ve UNESCO alanlarından biridir.',kind:'Kültürel miras'},
+  {name:'Çarın Kanyonu',city:'Almatı Bölgesi',country:'Kazakistan',desc:'Renkli kaya oluşumları ve etkileyici kanyon manzaralarıyla bilinir.',kind:'Doğa'},
+  {name:'Issık Göl',city:'Issık Göl Bölgesi',country:'Kırgızistan',desc:'Dağlarla çevrili büyük göl; doğal güzelliğiyle tanınır.',kind:'Doğa'},
+  {name:'Burana Kulesi',city:'Tokmok yakınları',country:'Kırgızistan',desc:'Balasagun antik kentinden günümüze ulaşan tarihî minare ve arkeolojik alan.',kind:'Tarih ve arkeoloji'},
+  {name:'Registan Meydanı',city:'Semerkant',country:'Özbekistan',desc:'Üç büyük medresesiyle Orta Asya mimarisinin tanınmış meydanlarından biridir.',kind:'Mimari'},
+  {name:'İçan-Kale',city:'Hive',country:'Özbekistan',desc:'Surlarla çevrili tarihî şehir merkezi; UNESCO Dünya Mirası alanıdır.',kind:'Tarih ve mimari'},
+  {name:'Köneürgenç',city:'Daşoğuz Bölgesi',country:'Türkmenistan',desc:'Orta Çağ’dan kalan türbe ve minareleriyle bilinen UNESCO alanı.',kind:'Arkeoloji'},
+  {name:'Aşkabat Anıtları',city:'Aşkabat',country:'Türkmenistan',desc:'Anıtları ve çağdaş mimarisiyle ülkenin başkentini tanıtır.',kind:'Şehir mimarisi'}
+ ];
+ const tasks=['Türk dünyasından en az 3 ülke seç.','Seçtiğin 3 turistik yerin tarihini araştır.','Her yer için bir fotoğraf veya çizim bul.','Yerlerin bulunduğu şehirleri haritada işaretle.','Kültürel mirası korumanın önemini anlat.','Kaynaklarını yaz ve sunumunu tamamla.'];
+ const $=id=>document.getElementById(id), esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let selected=new Set(),projectText='';
+ function renderPlaces(){const country=$('spCountry').value,q=$('spSearch').value.trim().toLocaleLowerCase('tr');const list=places.filter(p=>(country==='all'||p.country===country)&&(!q||(p.name+' '+p.city+' '+p.desc).toLocaleLowerCase('tr').includes(q)));$('spPlaces').innerHTML=list.map(p=>'<div style="border:1px solid var(--border,rgba(128,128,128,.3));border-radius:12px;padding:12px"><b>'+esc(p.name)+'</b><div class="social-muted">'+esc(p.city)+' · '+esc(p.country)+'</div><p style="margin:8px 0">'+esc(p.desc)+'</p><small>'+esc(p.kind)+'</small><div style="margin-top:8px"><button type="button" data-sp-select="'+esc(p.name)+'">'+(selected.has(p.name)?'✓ Seçildi':'Projeme ekle')+'</button></div></div>').join('')||'<p>Aramana uygun yer bulunamadı.</p>';}
+ $('spPlaces').addEventListener('click',e=>{const b=e.target.closest('[data-sp-select]');if(!b)return;const n=b.dataset.spSelect;selected.has(n)?selected.delete(n):selected.add(n);renderPlaces();});
+ $('spCountry').addEventListener('change',renderPlaces);$('spSearch').addEventListener('input',renderPlaces);
+ function renderTasks(){const done=JSON.parse(localStorage.getItem('tdg_sp_tasks')||'[]');$('spTasks').innerHTML=tasks.map((t,i)=>'<label style="display:flex;align-items:flex-start;gap:8px;padding:8px;border:1px solid var(--border,rgba(128,128,128,.3));border-radius:10px"><input type="checkbox" data-sp-task="'+i+'" '+(done.includes(i)?'checked':'')+'><span>'+esc(t)+'</span></label>').join('');$('spTaskProgress').textContent=done.length+' / '+tasks.length+' görev tamamlandı';}
+ $('spTasks').addEventListener('change',e=>{if(!e.target.matches('[data-sp-task]'))return;let done=JSON.parse(localStorage.getItem('tdg_sp_tasks')||'[]'),i=Number(e.target.dataset.spTask);done=e.target.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);localStorage.setItem('tdg_sp_tasks',JSON.stringify(done));renderTasks();});
+ $('spMakeProject').addEventListener('click',()=>{const chosen=places.filter(p=>selected.has(p.name));if(!chosen.length){$('spProjectOutput').textContent='Önce listeden en az bir turistik yer seç.';return;}projectText='PROJE BAŞLIĞI: Türk Dünyasının Turistik ve Kültürel Mirası\n\nAMAÇ: Türk dünyasındaki tarihî ve doğal güzellikleri tanıtmak, kültürel mirasın korunmasına dikkat çekmek.\n\nSEÇİLEN YERLER:\n'+chosen.map((p,i)=>(i+1)+'. '+p.name+' ('+p.city+', '+p.country+')\n'+p.desc).join('\n\n')+'\n\nSONUÇ: Bu yerler, Türk dünyasının tarihî birikimini ve doğal zenginliklerini gösterir. Turistik alanları korumak ve gelecek kuşaklara aktarmak hepimizin sorumluluğudur.\n\nNOT: Sunumunu tamamlamadan önce bilgileri güvenilir kaynaklardan kontrol et.';$('spProjectOutput').textContent=projectText;});
+ $('spCopyProject').addEventListener('click',async()=>{if(!projectText){$('spProjectOutput').textContent='Önce proje taslağını oluştur.';return;}try{await navigator.clipboard.writeText(projectText);$('spProjectOutput').textContent='Proje taslağı panoya kopyalandı!';}catch(e){$('spProjectOutput').textContent=projectText+'\n\nKopyalama engellendi; metni seçerek kopyalayabilirsin.';}});
+ const quiz=[{q:'Registan Meydanı hangi ülkededir?',a:['Özbekistan','Kazakistan','Azerbaycan'],c:0},{q:'Hoca Ahmed Yesevi Türbesi hangi şehirdedir?',a:['Bakü','Türkistan','Hive'],c:1},{q:'Gobustan kaya resimleri hangi ülkededir?',a:['Kırgızistan','Türkiye','Azerbaycan'],c:2},{q:'Issık Göl hangi ülkededir?',a:['Kırgızistan','Türkmenistan','Özbekistan'],c:0},{q:'Ani Ören Yeri Türkiye’nin hangi ilindedir?',a:['Rize','Kars','Antalya'],c:1},{q:'İçan-Kale hangi şehirle tanınır?',a:['Hive','Semerkant','Aşkabat'],c:0}];
+ let qi=-1,answered=false;function nextQuiz(){qi=(qi+1)%quiz.length;answered=false;const q=quiz[qi];$('spQuizQuestion').textContent=q.q;$('spQuizAnswers').innerHTML=q.a.map((a,i)=>'<button type="button" data-sp-answer="'+i+'">'+esc(a)+'</button>').join('');$('spQuizFeedback').textContent='';}
+ $('spNextQuiz').addEventListener('click',nextQuiz);$('spQuizAnswers').addEventListener('click',e=>{const b=e.target.closest('[data-sp-answer]');if(!b||answered||qi<0)return;answered=true;const ok=Number(b.dataset.spAnswer)===quiz[qi].c;$('spQuizFeedback').textContent=ok?'🎉 Doğru cevap!':'Bu kez olmadı. Doğru cevap: '+quiz[qi].a[quiz[qi].c];});
+ renderPlaces();renderTasks();
+})();
 </script></body></html>
